@@ -582,6 +582,18 @@
     document.querySelectorAll('.photo-band, .closing-section').forEach(function (b) { onView(b, function () { b.classList.add('in'); }, 0.2); });
     var hero = document.querySelector('.hero-copy'); if (hero) requestAnimationFrame(function () { hero.classList.add('in'); });
   }
+  // 모바일(700px 이하)에서는 세부 설명을 접고, 데스크톱에서는 항상 펼쳐 둔다
+  function setupFolds() {
+    var mq = window.matchMedia('(max-width:700px)');
+    var folds = document.querySelectorAll('details.mfold');
+    function apply() { folds.forEach(function (d) { if (mq.matches) d.removeAttribute('open'); else d.setAttribute('open', ''); }); }
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
+    document.querySelectorAll('.m-steps button').forEach(function (b) {
+      b.addEventListener('click', function () { selectVillage(b.dataset.v); setTimeout(function () { var ex = document.getElementById('explorer'); if (ex) ex.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }, 60); });
+    });
+    folds.forEach(function (d) { d.querySelector('summary').addEventListener('click', function (e) { if (!mq.matches) e.preventDefault(); }); });
+  }
   function drawStatus() {
     var box = document.getElementById('status-table'); if (!box) return;
     var head = '<thead><tr><th scope="col">마을·구역</th><th scope="col">단계</th><th scope="col">주민 이주</th><th scope="col">건물 철거</th><th scope="col">정비사업</th><th scope="col">기준일</th></tr></thead>';
@@ -656,7 +668,7 @@
   drawMap(); drawOriginList(); drawPeriods(); autoStartRoute();
   setupExplorer();
   setupHouse();
-  drawAxis(); drawStatus(); drawPromises(); setupPromiseUI(); drawFactors(); setupMotion();
+  drawAxis(); drawStatus(); drawPromises(); setupPromiseUI(); drawFactors(); setupFolds(); setupMotion();
   drawCompare();
   reveal(); progressAndNav();
 })();

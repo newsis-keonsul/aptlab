@@ -786,3 +786,71 @@ button.pc-dot:focus-visible{outline:2px solid var(--slate);outline-offset:3px}
   .pc-tip.inline::before{display:none}
   .pc-axis .y2025{display:none}
 }
+
+/* ===== v10 — 모바일 가독성: 세부 설명 접기 · 짧은 안내 · 여백 (데스크톱은 그대로) ===== */
+.m-only{display:none!important}
+details.mfold{display:block}
+details.mfold>summary{display:none}
+.mfold-copy .body-copy{margin-top:14px}
+.people-box li p{font-size:inherit;line-height:inherit;color:inherit}
+.people-box li .mfold p{margin-top:6px}
+@media (max-width:700px){
+  .d-only{display:none!important}
+  span.m-only{display:inline!important}
+  p.note.m-only{display:flex!important}
+  /* 접기 단추 */
+  details.mfold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:13px 16px;min-height:48px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);color:var(--ink);font-size:14.5px;font-weight:800;line-height:1.45;letter-spacing:-.03em;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+  details.mfold>summary::-webkit-details-marker{display:none}
+  details.mfold>summary::after{content:"+";flex:none;font:500 20px/1 var(--mono);color:var(--near)}
+  details.mfold[open]>summary::after{content:"−"}
+  details.mfold[open]>summary{margin-bottom:6px;border-color:var(--olive)}
+  details.mfold[open]>:not(summary){animation:foldIn .3s ease-out}
+  details.mfold-in>summary{display:inline-flex;justify-content:flex-start;gap:6px;margin-top:6px;padding:4px 0;min-height:36px;border:0;background:none;font-size:13.5px;color:var(--near)}
+  details.mfold-in>summary::after{font-size:16px}
+  .mfold-copy .body-copy{margin-top:8px}
+  .mfold .origin-list{margin-top:8px}
+  .mfold .axis-explain{margin-top:10px}
+  .mfold .legend-inline{margin-top:10px}
+
+  /* 여백과 문단 리듬: 글자는 줄이지 않고 섹션 사이를 넉넉하게 */
+  .section{padding-top:88px;padding-bottom:88px}
+  .section h2{font-size:clamp(30px,8.6vw,36px)}
+  .body-copy{margin-top:18px;line-height:1.85}
+  .hint{margin-top:20px}
+  .stage-part{margin-top:64px;padding-top:24px}
+  .stage-part:first-of-type{margin-top:40px}
+  .stage-part .panel-lead{margin-bottom:4px}
+  .status-title{margin-top:18px}
+
+  /* 02 네 마을 단계 한눈에 */
+  ul.m-steps{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+  .m-steps button{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:12px 12px 11px;background:var(--paper);border:0;border-radius:4px;cursor:pointer}
+  .m-steps button:active{background:var(--paper-3)}
+  .m-steps button::before{content:"";height:4px;margin-bottom:6px;border-radius:2px;background:linear-gradient(90deg,var(--green) calc(var(--n)*25%),var(--line) 0)}
+  .m-steps button::before{content:"";align-self:stretch}.m-steps li.s1{--n:1}.m-steps li.s2{--n:2}.m-steps li.s3{--n:3}.m-steps li.s4{--n:4}
+  .m-steps b{font-size:16px;letter-spacing:-.03em;color:var(--ink)}
+  .m-steps span{font-size:13.5px;line-height:1.45;color:var(--text-2)}
+
+  /* 인터랙티브 요소: 화면 폭을 끝까지 쓰고 누르기 쉽게 */
+  .map-figure{margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter));border-left:0;border-right:0}
+  .map-figure figcaption{padding:0 var(--gutter)}
+  .period-band button,.pc-filter button,.compare-tabs button{min-height:40px}
+  .compare-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter));padding:0 var(--gutter) 2px}
+  .compare-tabs::-webkit-scrollbar{display:none}
+  .compare-tabs button{flex:none;white-space:nowrap}
+  .compare{margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter))}
+  .compare-labels,.compare-caption{padding-left:var(--gutter);padding-right:var(--gutter)}
+  .compare-stage{aspect-ratio:4/3.4}
+  .cmp-divider span{width:44px;height:44px}
+  .pc-filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .pc-filter button{flex:none}
+
+  /* 시간표 목록: 항목 이름과 내용이 겹치므로 내용만 */
+  .pc-list i{display:none}
+  .pc-list{gap:5px;font-size:13.5px}
+  /* 05 사람들: 핵심 문장만 먼저 */
+  .people-box{margin-top:64px}
+  .people-box li{padding:14px 16px 8px}
+}
+@keyframes foldIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){details.mfold[open]>:not(summary){animation:none}}

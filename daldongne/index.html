@@ -42,8 +42,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261130-40">
-  <script src="js/main.js?v=20261130-42" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261130-41">
+  <script src="js/main.js?v=20261130-43" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#story">본문으로 바로가기</a>
@@ -83,20 +83,28 @@
     <section class="section far-section" id="route" aria-labelledby="route-title">
       <div class="section-marker"><span>01 · 이주 경로</span><span>THE ROUTE</span></div>
       <h2 id="route-title" class="reveal">도심 판자촌에서 산비탈로</h2>
-      <p class="body-copy reveal">달동네는 어떻게 생겨났을까. 서울이 개발되던 시기, 도심의 판자촌이 철거되면서 거처를 옮겨야 했던 사람들이 산비탈에 집을 짓고 마을을 이뤘다. 취재한 네 마을의 형성에도 이런 철거와 이주의 역사가 얽혀 있다. 사람들은 어디에서 왔을까. 청계천·영등포·용산·청량리·왕십리의 판자촌에서, 1980년대에는 강남 개발 지역에서 사람들이 산자락으로 옮겨 왔다.</p>
-      <p class="hint">시기를 누르면 사람들이 떠나온 옛 판자촌에서 마을로 선이 이어진다. 마을 이름을 누르면 그 마을로 간다.</p>
+      <p class="body-copy reveal">달동네는 어떻게 생겨났을까. 서울이 개발되던 시기, 도심의 판자촌이 철거되면서 거처를 옮겨야 했던 사람들이 산비탈에 집을 짓고 마을을 이뤘다.</p>
+      <details class="mfold mfold-copy" open>
+        <summary>형성 배경 자세히 보기</summary>
+        <p class="body-copy">취재한 네 마을의 형성에도 이런 철거와 이주의 역사가 얽혀 있다. 사람들은 어디에서 왔을까. 청계천·영등포·용산·청량리·왕십리의 판자촌에서, 1980년대에는 강남 개발 지역에서 사람들이 산자락으로 옮겨 왔다.</p>
+      </details>
+      <p class="hint"><span>시기를 누르면 옛 판자촌에서 마을로 선이 이어진다.<span class="d-only"> 마을 이름을 누르면 그 마을로 간다.</span></span></p>
       <div class="route-layout">
         <figure class="map-figure">
           <svg id="seoul-map" viewBox="0 0 600 650" role="img" aria-labelledby="map-svg-title map-svg-desc">
             <title id="map-svg-title">취재 마을과 주민들이 떠나온 곳</title>
             <desc id="map-svg-desc">옛 도심 판자촌에서 각 마을로 이어지는 선. 오른쪽 목록에 같은 내용이 있습니다.</desc>
           </svg>
-          <figcaption class="note map-legend"><span class="ml"><i class="ml-solid"></i>실선: 여러 기록에서 확인되는 경로</span><span class="ml"><i class="ml-dash"></i>점선: 일부 기록에만 나오거나 형성 배경이 분명하지 않은 경로</span><span class="ml-note">경로는 문헌과 취재 자료를 바탕으로 한 개략도이며, 위치는 대략적이다.</span></figcaption>
+          <figcaption class="note map-legend"><span class="ml"><i class="ml-solid"></i>실선: 여러 기록에서 확인되는 경로</span><span class="ml"><i class="ml-dash"></i>점선: 일부 기록에만 나오거나 형성 배경이 분명하지 않은 경로</span><span class="ml-note d-only">경로는 문헌과 취재 자료를 바탕으로 한 개략도이며, 위치는 대략적이다.</span></figcaption>
         </figure>
         <div class="route-side">
           <div class="period-band" role="group" aria-label="시기 선택" id="period-band"></div>
           <div class="period-viewport"><p class="period-caption" id="period-caption" aria-live="polite"></p></div>
-          <dl class="origin-list" id="origin-list"></dl>
+          <details class="mfold" open>
+            <summary>마을별 이동 경로 자세히 보기</summary>
+            <dl class="origin-list" id="origin-list"></dl>
+            <p class="note m-only">경로는 문헌과 취재 자료를 바탕으로 한 개략도이며, 위치는 대략적이다.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -111,8 +119,14 @@
     <section class="section near-section explore-section" id="explore" aria-labelledby="explore-title">
       <div class="section-marker"><span>02 · 현장</span><span>THE VILLAGES</span></div>
       <h2 id="explore-title" class="reveal">지금도 사는 곳, 바뀌고 있는 곳</h2>
-      <p class="body-copy reveal">그렇게 세워진 마을들은 지금 어떤 모습일까. 2026년 11월, 취재진이 네 마을을 직접 걸었다. 네 마을은 지금 서로 다른 단계에 있다. 희망촌은 지금도 주민들이 살고 있고, 구룡마을은 이주가 진행 중이고, 정릉골은 이주가 대부분 끝났으며, 백사마을은 철거가 끝났다.</p>
-      <p class="hint">마을을 고르고 사진을 넘겨 보자. 화살표나 키보드 ← →, 휴대폰에서는 밀어서 넘긴다.</p>
+      <p class="body-copy reveal">그렇게 세워진 마을들은 지금 어떤 모습일까. 2026년 11월, 취재진이 네 마을을 직접 걸었다. 네 마을은 지금 서로 다른 단계에 있다.<span class="d-only"> 희망촌은 지금도 주민들이 살고 있고, 구룡마을은 이주가 진행 중이고, 정릉골은 이주가 대부분 끝났으며, 백사마을은 철거가 끝났다.</span></p>
+      <ul class="m-steps m-only" aria-label="네 마을의 현재 단계">
+        <li class="s1"><button type="button" data-v="sanggye"><b>희망촌</b><span>지금도 주민들이 산다</span></button></li>
+        <li class="s2"><button type="button" data-v="guryong"><b>구룡마을</b><span>이주 진행 중</span></button></li>
+        <li class="s3"><button type="button" data-v="jeongneung"><b>정릉골</b><span>이주 대부분 끝남</span></button></li>
+        <li class="s4"><button type="button" data-v="baeksa"><b>백사마을</b><span>철거 끝남</span></button></li>
+      </ul>
+      <p class="hint"><span><span class="d-only">마을을 고르고 사진을 넘겨 보자. 화살표나 키보드 ← →, 휴대폰에서는 밀어서 넘긴다.</span><span class="m-only">마을을 고르고 사진을 밀어 넘겨 보자.</span></span></p>
       <div class="explorer" id="explorer">
         <div class="ex-tabs" role="tablist" aria-label="마을 선택" id="ex-tabs"></div>
         <div class="ex-media" id="ex-media" aria-live="polite"></div>
@@ -161,25 +175,31 @@
         <p class="hint">이름을 누르면 02의 그 마을 사진으로 간다.</p>
         <div class="stage-axis" id="stage-axis"></div>
         <p class="axis-ends" aria-hidden="true"><span>← 남아 있음</span><span>사라짐 →</span></p>
-        <div class="axis-explain">
-          <p><b>단계 이름은 마을이 얼마나 비고 헐렸는지를 거칠게 나눈 것이다.</b> 실제로는 세 가지가 따로 움직인다. <b>주민 이주</b>는 사람이 떠났는지, <b>건물 철거</b>는 집이 헐렸는지, <b>정비사업</b>은 구역 지정·조합 인가·착공 같은 행정 절차가 어디까지 왔는지다. 정릉골은 주민 대부분이 떠났지만 집은 남아 있고, 백사마을은 철거가 끝났지만 아파트는 이제 짓기 시작했다.</p>
-        </div>
-        <h4 class="status-title">마을별 현재 상태와 기준일</h4>
-        <div class="status-table" id="status-table"></div>
-        <p class="note">마을·구역 이름을 누르면 02의 그 마을로 간다.</p>
+        <details class="mfold" open>
+          <summary>단계를 나눈 세 가지 기준과 마을별 상태</summary>
+          <div class="axis-explain">
+            <p><b>단계 이름은 마을이 얼마나 비고 헐렸는지를 거칠게 나눈 것이다.</b> 실제로는 세 가지가 따로 움직인다. <b>주민 이주</b>는 사람이 떠났는지, <b>건물 철거</b>는 집이 헐렸는지, <b>정비사업</b>은 구역 지정·조합 인가·착공 같은 행정 절차가 어디까지 왔는지다. 정릉골은 주민 대부분이 떠났지만 집은 남아 있고, 백사마을은 철거가 끝났지만 아파트는 이제 짓기 시작했다.</p>
+          </div>
+          <h4 class="status-title">마을별 현재 상태와 기준일</h4>
+          <div class="status-table" id="status-table"></div>
+          <p class="note d-only">마을·구역 이름을 누르면 02의 그 마을로 간다.</p>
+        </details>
       </div>
       <div class="stage-part" aria-labelledby="part-promise">
         <h3 class="part-title" id="part-promise">마을별 정비사업의 주요 시점과 현재 계획</h3>
-        <p class="panel-lead">구역 지정, 조합 인가, 이주, 철거, 착공, 준공·입주를 한 줄에 놓았다. 이미 일어난 일과 앞으로의 계획을 구분했다.</p>
+        <p class="panel-lead"><span class="d-only">구역 지정, 조합 인가, 이주, 철거, 착공, 준공·입주를 한 줄에 놓았다. </span>이미 일어난 일과 앞으로의 계획을 구분했다.</p>
         <div class="pc-filter" id="pc-filter" role="group" aria-label="시간표에서 볼 항목">
           <button type="button" data-f="all" aria-pressed="true">전체</button>
           <button type="button" data-f="fact" aria-pressed="false">확정된 사실만</button>
           <button type="button" data-f="goal" aria-pressed="false">계획·목표만</button>
         </div>
-        <p class="hint">점을 누르거나 가리키면 그 시점에 무슨 일이 있었는지 나온다.</p>
+        <p class="hint"><span><span class="d-only">점을 누르거나 가리키면 그 시점에 무슨 일이 있었는지 나온다.</span><span class="m-only">점을 누르면 설명이 나온다.</span></span></p>
         <div class="promise-chart" id="promise-chart"></div>
-        <p class="legend-inline"><span class="pdot fact"></span>확정된 사실 <span class="pdot goal"></span>계획·목표 <span class="pdot minor"></span>정비사업 착수가 아닌 일(건의 등) <span class="pline fact"></span>지나온 기간 <span class="pline open"></span>계획 기간</p>
-        <p class="note">* 구룡마을 착공·준공 목표는 전체가 아닌 M·B2 블록(2,120세대) 기준이다. 희망촌은 2024년 노원구가 서울시에 주거환경개선사업 추진을 건의한 상태로, 정비사업이 시작되거나 확정된 것은 아니다. 일정이 정해지지 않은 곳은 화살표로 열어 두었다.</p>
+        <details class="mfold" open>
+          <summary>범례와 주석 보기 (* 구룡마을 목표 기준 등)</summary>
+          <p class="legend-inline"><span class="pdot fact"></span>확정된 사실 <span class="pdot goal"></span>계획·목표 <span class="pdot minor"></span>정비사업 착수가 아닌 일(건의 등) <span class="pline fact"></span>지나온 기간 <span class="pline open"></span>계획 기간</p>
+          <p class="note">* 구룡마을 착공·준공 목표는 전체가 아닌 M·B2 블록(2,120세대) 기준이다. 희망촌은 2024년 노원구가 서울시에 주거환경개선사업 추진을 건의한 상태로, 정비사업이 시작되거나 확정된 것은 아니다. 일정이 정해지지 않은 곳은 화살표로 열어 두었다.</p>
+        </details>
       </div>
       <div class="stage-part" aria-labelledby="part-factors">
         <h3 class="part-title" id="part-factors">길을 가른 네 가지</h3>
@@ -193,9 +213,9 @@
     <section class="section near-section" id="then" aria-labelledby="then-title">
       <div class="section-marker"><span>05 · 비교</span><span>SIDE BY SIDE</span></div>
       <h2 id="then-title" class="reveal">남은 풍경, 바뀐 풍경</h2>
-      <p class="body-copy reveal">정비사업이 진행되면 풍경은 이렇게 달라진다. 정릉골에는 주민 대부분이 이주한 뒤에도 집이 남아 있고, 백사마을에는 흙이 드러난 공사장만 남았다.</p>
+      <p class="body-copy reveal">정비사업이 진행되면 풍경은 이렇게 달라진다.<span class="d-only"> 정릉골에는 주민 대부분이 이주한 뒤에도 집이 남아 있고, 백사마을에는 흙이 드러난 공사장만 남았다.</span></p>
       <p class="note">같은 장소의 전후가 아니라, 서로 다른 단계에 있는 마을을 겹쳐 놓았다.</p>
-      <p class="hint">위에서 장면을 고르고, 가운데 손잡이를 좌우로 밀어 비교한다.</p>
+      <p class="hint"><span><span class="d-only">위에서 장면을 고르고, 가운데 손잡이를 좌우로 밀어 비교한다.</span><span class="m-only">장면을 고르고 손잡이를 밀어 비교한다.</span></span></p>
       <div class="compare-tabs" role="group" aria-label="비교할 장면 선택" id="compare-tabs"></div>
       <div class="compare">
         <div class="compare-labels"><span id="cmp-before-label"></span><span id="cmp-after-label"></span></div>
@@ -213,8 +233,10 @@
         <h3 id="people-title">마을의 변화, 사람들의 선택</h3>
         <p>정비사업을 앞둔 마을에서 주민들의 선택은 한 가지가 아니다. 새 아파트를 기다리는 사람도, 임시 거처로 옮겼다 돌아오려는 사람도, 보상 문제로 떠나지 못한 사람도 있다. 보도로 확인되는 두 마을의 사례다.</p>
         <ul>
-          <li><b>백사마을</b> 주민대표회의는 이주와 철거가 모두 끝났다고 밝혔고, 공사 현장 인근에 착공을 축하하는 현수막을 내걸었다. 주민대표회의 위원장은 “하루빨리 재개발이 이뤄져 편안한 주거 환경에서 살 수 있기를 주민 모두가 바라고 있다”고 말했다.</li>
-          <li><b>구룡마을</b>에서는 SH 자료 기준 기존 거주 1,107세대 가운데 87세대가 아직 이주하지 않았다. 임시 이주 주택으로 옮겼다가 재개발이 끝나면 다시 정착하겠다는 주민이 있는 반면, 보상금으로는 갈 곳이 없다며 남아 있는 주민도 있다. SH는 임시 이주 주택의 임대보증금을 면제하고 자격에 따라 월 임대료를 60~100% 감면한다. 목재·패널·비닐 등으로 지은 거주지는 비주택으로 보고 분양주택 공급 대상에서 제외했다.</li>
+          <li><p><b>백사마을</b> 주민대표회의는 이주와 철거가 모두 끝났다고 밝혔고, 공사 현장 인근에 착공을 축하하는 현수막을 내걸었다.</p>
+            <details class="mfold mfold-in" open><summary>주민대표회의 위원장의 말</summary><p>주민대표회의 위원장은 “하루빨리 재개발이 이뤄져 편안한 주거 환경에서 살 수 있기를 주민 모두가 바라고 있다”고 말했다.</p></details></li>
+          <li><p><b>구룡마을</b>에서는 SH 자료 기준 기존 거주 1,107세대 가운데 87세대가 아직 이주하지 않았다.</p>
+            <details class="mfold mfold-in" open><summary>재정착 계획과 SH 지원 기준</summary><p>임시 이주 주택으로 옮겼다가 재개발이 끝나면 다시 정착하겠다는 주민이 있는 반면, 보상금으로는 갈 곳이 없다며 남아 있는 주민도 있다. SH는 임시 이주 주택의 임대보증금을 면제하고 자격에 따라 월 임대료를 60~100% 감면한다. 목재·패널·비닐 등으로 지은 거주지는 비주택으로 보고 분양주택 공급 대상에서 제외했다.</p></details></li>
         </ul>
         <p class="note">이주한 주민의 거처와 재정착 규모에 대한 공개 통계는 확인되지 않았다.</p>
       </div>
@@ -244,7 +266,7 @@
         <li><a class="rel-card" href="https://www.newsis.com/view/NISX20240816_0002852627" target="_blank" rel="noopener"><img src="https://img1.newsis.com/2024/08/16/NISI20240816_0001630299_web.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><span class="rel-copy"><b>서울시, '노·도·강' 정비 속도 높인다…찾아가는 소통 회의</b><time>2024.08.18 11:15</time><span>이재은 기자</span></span></a></li>
         <li><a class="rel-card rel-more" href="https://www.newsis.com/economy/list?cid=10400&amp;scid=10405" target="_blank" rel="noopener"><b>건설·부동산<br>기사 더 보기 →</b></a></li>
       </ul>
-      <p class="hint">좌우로 밀어 관련 기사를 더 볼 수 있다. 기사는 뉴시스 홈페이지에서 새 창으로 열린다.</p>
+      <p class="hint"><span>좌우로 밀어 관련 기사를 더 볼 수 있다.<span class="d-only"> 기사는 뉴시스 홈페이지에서 새 창으로 열린다.</span></span></p>
     </section>
 
     <footer class="credits">
