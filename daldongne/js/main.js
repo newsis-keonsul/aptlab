@@ -9,10 +9,10 @@
 
   /* ================= 데이터 ================= */
   var VILLAGES = {
-    baeksa: { name: '백사마을', lat: 37.6443, lon: 127.0833, label: 'right', origin: '1960년대 도심에서 밀려난 철거민들이 불암산 자락에 모여 살면서 형성' },
-    sanggye: { name: '희망촌', lat: 37.6690, lon: 127.0770, label: 'left', origin: '희망촌이 있는 상계3·4동 일대에는 1960년대 말 청량리·왕십리 등 판자촌 철거민이 집단 이주했다. 희망촌은 청계천·마포 철거민 정착 기록도 있다' },
-    jeongneung: { name: '정릉골', lat: 37.6162, lon: 127.0031, label: 'right', origin: '1960~70년대 청계천 일대 무허가주택 철거로 살 곳을 잃은 사람들이 모여 형성' },
-    guryong: { name: '구룡마을', lat: 37.4690, lon: 127.0745, label: 'right', origin: '1980년대 강남 개발 과정에서 밀려난 철거민들이 구룡산 아래에 무허가 주거지를 이뤄 형성' },
+    baeksa: { name: '백사마을', lat: 37.6443, lon: 127.0833, label: 'right', origin: '1967년 청계천·영등포·용산 등 도심 개발로 집이 철거된 주민들이 불암산 자락에 자리 잡으며 형성' },
+    sanggye: { name: '희망촌', lat: 37.6690, lon: 127.0770, label: 'left', origin: '1960년대 도심 정비로 생긴 철거민들이 모여 형성. 청량리·왕십리 판자촌에서 옮겨 왔다는 기록과 청계천·마포에서 왔다는 기록이 함께 있다' },
+    jeongneung: { name: '정릉골', lat: 37.6162, lon: 127.0031, label: 'right', origin: '1960~70년대 청계천·북아현동 일대 판자촌 철거로 옮겨 온 사람들이 모여 형성' },
+    guryong: { name: '구룡마을', lat: 37.4690, lon: 127.0745, label: 'right', origin: '1980년대 강남 개발 과정에서 철거민 등이 구룡산 아래에 모여 형성한 무허가 주거지' },
   };
   var ORDER = ['baeksa', 'sanggye', 'jeongneung', 'guryong'];
 
@@ -22,22 +22,23 @@
     cheongnyangni: { name: '청량리', lon: 127.047, lat: 37.5800, label: 'right' },
     wangsimni: { name: '왕십리', lon: 127.037, lat: 37.5610, label: 'right' },
     mapo: { name: '마포', lon: 126.945, lat: 37.5480, label: 'below' },
+    yongsan: { name: '용산', lon: 126.972, lat: 37.5390, label: 'right' },
     gaepo: { name: '강남 개발지', lon: 127.048, lat: 37.4920, label: 'left' }
   };
   var ROUTES = [
-    { from: 'cheonggye', to: 'baeksa', p: ['1960'] }, { from: 'yeongdeungpo', to: 'baeksa', p: ['1960'] },
+    { from: 'cheonggye', to: 'baeksa', p: ['1960'] }, { from: 'yeongdeungpo', to: 'baeksa', p: ['1960'] }, { from: 'yongsan', to: 'baeksa', p: ['1960'] },
     { from: 'cheonggye', to: 'jeongneung', p: ['1960', '1970'] },
     { from: 'cheongnyangni', to: 'sanggye', p: ['1960'] }, { from: 'wangsimni', to: 'sanggye', p: ['1960'] },
     { from: 'mapo', to: 'sanggye', p: ['1960'], dashed: true }, { from: 'cheonggye', to: 'sanggye', p: ['1960'], dashed: true },
     { from: 'gaepo', to: 'guryong', p: ['1988'] }
   ];
   var PERIODS = [
-    { id: 'all', label: '전체', sub: '네 마을', villages: ORDER, routes: 'all', cap: '취재한 네 마을은 모두 도심에서 밀려난 사람들이 세웠다. 점선은 일부 기록에만 나오는 경로다.' },
-    { id: '1960', label: '1960년대', sub: '도심 개발', villages: ['baeksa', 'sanggye', 'jeongneung'], cap: '청계천·영등포·청량리·왕십리의 판자촌이 철거됐다. 사람들은 불암산과 북한산 자락으로 옮겨 가 마을을 세웠다.' },
-    { id: '1970', label: '1970년대', sub: '이주정착촌', villages: ['jeongneung', 'sanggye'], cap: '정릉골은 1960~70년대 청계천 일대 철거민이 모여 형성됐다. 상계1구역도 1970년대 철거민 이주정착촌으로 알려져 있다.' },
-    { id: '1988', label: '1980년대', sub: '강남 개발', villages: ['guryong'], cap: '강남 개발 과정에서 밀려난 철거민들이 구룡산 아래에 무허가 주거지를 이뤘다. 구룡마을의 시작이다.' },
-    { id: '2000', label: '2000년대', sub: '뉴타운', villages: ['sanggye'], routes: [], cap: '2005년 상계뉴타운이 출범하며 희망촌과 상계3구역도 함께 개발이 추진됐다. 두 곳은 2014년 주민 동의로 함께 해제됐고, 이후 상계3구역만 공공재개발로 다시 추진되면서 희망촌은 빠졌다.' },
-    { id: 'now', label: '지금', sub: '다시 재개발', villages: ORDER, routes: [], cap: '철거가 만든 마을이 다시 재개발로 사라지고 있다.' }
+    { id: 'all', label: '전체', sub: '네 마을', villages: ORDER, routes: 'all', cap: '취재한 네 마을은 모두 도심 개발과 철거, 이주의 역사 속에서 형성됐다. 실선은 여러 기록에서, 점선은 일부 기록에만 나오는 경로다.' },
+    { id: '1960', label: '1960년대', sub: '도심 개발', villages: ['baeksa', 'sanggye', 'jeongneung'], cap: '청계천·영등포·용산·청량리·왕십리 일대 판자촌이 철거되던 시기다. 이곳 주민들이 불암산과 북한산 자락으로 옮겨 가 마을을 이뤘다. 백사마을은 1967년 철거민 거주지로 조성됐다.' },
+    { id: '1970', label: '1970년대', sub: '이주정착촌', villages: ['jeongneung', 'sanggye'], cap: '정릉골은 1960~70년대 청계천·북아현동 일대 판자촌 철거로 옮겨 온 사람들이 모여 형성됐다. 상계1구역도 철거민 이주정착촌으로, 정착 시기는 1960년대 말과 1970년대로 자료마다 다르다.' },
+    { id: '1988', label: '1980년대', sub: '강남 개발', villages: ['guryong'], cap: '구룡마을은 1980년대 강남 개발 과정에서 철거민 등이 구룡산 아래에 모여 형성한 무허가 주거지다.' },
+    { id: '2000', label: '2000년대', sub: '뉴타운', villages: ['sanggye'], routes: [], cap: '2005년 상계뉴타운이 출범하며 희망촌과 상계3구역도 함께 개발이 추진됐다. 2014년 주민 찬성으로 이 사업은 해지됐고, 상계3구역은 2021년부터 공공재개발로 다시 추진됐다. 희망촌과의 연계 개발은 무산됐다.' },
+    { id: 'now', label: '지금', sub: '다시 재개발', villages: ORDER, routes: [], cap: '철거와 이주 속에서 생겨난 마을들이 지금은 저마다 다른 길을 가고 있다. 재개발이 끝난 곳도, 사업이 정해지지 않은 채 생활이 이어지는 곳도 있다.' }
   ];
   var MOUNTS = [
     { name: '불암산', lon: 127.097, lat: 37.661, label: 'right' }, { name: '북한산', lon: 126.985, lat: 37.645, label: 'left' },
@@ -57,7 +58,8 @@
       { f: 'baeksa-0506.jpg', c: '마을로 오르던 길은 공사장 진입로가 됐다.', a: '녹색 가림막이 늘어선 진입로' }
     ],
     jeongneung: [
-      { f: 'jeongneung-0665.jpg', c: '북한산 자락 소나무 아래 낮은 지붕들. 주민은 모두 이주했지만 집은 남아 있다.', a: '소나무 아래 낮은 지붕의 집들' },
+      { f: 'jeongneung-0665.jpg', c: '북한산 자락 소나무 아래 낮은 지붕들. 주민 대부분이 이주했지만 집은 남아 있다.', a: '소나무 아래 낮은 지붕의 집들' },
+      { f: 'jeongneung-hill.jpg', c: '언덕을 따라 기와와 슬레이트 지붕의 집들이 이어진다.', a: '언덕을 따라 붉은 기와지붕과 슬레이트 지붕 집들이 이어진 정릉골' },
       { f: 'jeongneung-0656.jpg', c: '마을 바로 뒤로 고층 아파트가 맞닿아 있다.', a: '단층 주택 골목 뒤로 솟은 고층 아파트' },
       { f: 'jeongneung-0668.jpg', c: '비탈을 따라 이어지는 골목.', a: '비탈길 양옆 낮은 집들' },
       { f: 'jeongneung-0711.jpg', c: '주민들이 오르내리던 계단.', a: '은행잎이 떨어진 좁은 계단' },
@@ -71,10 +73,10 @@
     ],
     huimang: [
       { f: 'huimang-0784.jpg', c: '언덕에서 내려다본 희망촌. 방수포와 폐타이어, 태양광 패널이 지붕을 덮고 있다.', a: '방수포와 타이어가 얹힌 희망촌 지붕들' },
-      { f: 'huimang-0783.jpg', c: '희망촌의 지붕들.', a: '파란 방수포와 태양광 패널이 덮인 지붕들' },
+      { f: 'huimang-0779.jpg', c: '희망촌 골목. 지금도 사람들이 사는 동네다.', a: '흰 벽 집들 사이 골목' },
       { f: 'huimang-0776.jpg', c: '성암사 옆 계단길. 간판 연락처는 가렸다.', a: '그림이 그려진 흰 담을 따라 이어지는 계단길' },
       { f: 'huimang-0782.jpg', c: '“이곳 희망촌은 서울시 ‘골목길 가꾸기’ 사업으로 … 조성한 주민참여 시민녹화지역입니다.”', a: '골목길 가꾸기 사업 안내판' },
-      { f: 'huimang-0779.jpg', c: '희망촌 골목. 아직 사람이 사는 동네다.', a: '흰 벽 집들 사이 골목' }
+      { f: 'huimang-0783.jpg', c: '희망촌의 지붕들.', a: '파란 방수포와 태양광 패널이 덮인 지붕들' }
     ],
     guryong: [
       { f: 'guryong-24.jpg', c: '구룡산 아래 자리 잡은 마을.', a: '구룡산 아래 낮은 집들' },
@@ -90,25 +92,25 @@
   // 마을 탐험 (stage: 단계 축 번호, media: MEDIA 키, zones: 희망촌처럼 이웃 구역을 함께 볼 때)
   var EXPLORE = {
     baeksa: { name: '백사마을', stage: 4, stageName: '사라진', where: '노원구 중계본동 · 2026.11.11', media: 'baeksa',
-      lead: '불암산 자락의 집들은 모두 헐렸다. 그 자리는 흙이 드러난 공사장이 됐다.',
-      facts: [['형성', '1960년대 · 도심에서 밀려난 철거민'], ['지금', '이주·철거 완료(2025년 여름 시작, 연말 마무리) · 토목공사 중'], ['계획', '3,178가구 아파트 · 2030년 입주 예상'], ['경과', '2009 정비구역 지정 → 2016 LH 철수(사업성 악화) → 2017 SH 인계']],
-      src: '뉴시스 2026.11.24(주민대표회의 인용) · 현장 2026.11.11' },
+      lead: '불암산 자락의 집들은 모두 헐렸고, 그 자리는 흙이 드러난 공사장이 됐다. 주민대표회의는 마을 입구에 새 아파트를 알리는 현수막을 내걸었다.',
+      facts: [['형성', '1967년 · 청계천·영등포·용산 등의 철거민'], ['지금', '이주·철거 완료(2025년 여름 시작, 연말 마무리) · 토목공사 중'], ['계획', '3,178가구 아파트 · 2030년 입주 예상'], ['경과', '2009 정비구역 지정 → 2016 LH 철수(사업성 악화) → 2017 SH 인계']],
+      src: '현장 2026.11.11 · 사업 현황 2026.11' },
     jeongneung: { name: '정릉골', stage: 3, stageName: '비워진', where: '성북구 정릉동 · 2026.11.18', media: 'jeongneung',
       lead: '주민 대부분이 이주했지만 집은 아직 남아 있다. 철거를 기다리는 마을이다.',
       facts: [['규모', '약 20만㎡ · 1,411세대 주택재개발(조합)'], ['지금', '대부분 이주 완료(2026.9 기준) · 철거신고 전 · ‘철거예정구역’ 현수막(2026.11.18 현장)'], ['경과', '2012 정비구역 지정 → 2017 조합설립인가 → 2021 사업시행인가 → 2024 관리처분인가·이주 시작 → 2026.9 학군단 부지 이주 합의']],
-      src: '뉴시스 2026.9.18(성북구 발표) · 서울시 정비사업 정보몽땅(2026.11.30 조회) · 현장 2026.11.18' },
+      src: '현장 2026.11.18 · 이주 현황 2026.9 · 사업 단계 2026.11.30' },
     sanggye: { name: '희망촌', stage: 1, stageName: '멈춰 있는', where: '노원구 상계동 · 2026.11.19',
-      lead: '상계3구역 재개발에서 빠진 채 남은 마을이다. 길 건너 상계1구역에서는 이주가 한창이다.',
+      lead: '지금도 사람들이 사는 마을이다. 지붕마다 방수포와 타이어, 태양광 패널을 얹어 손보며 살고 있다. 상계3구역 공공재개발에서는 빠졌고, 길 건너 상계1구역에서는 이주가 진행 중이다.',
       facts: [['구역', '상계4-1구역(희망촌)'], ['사업', '주거환경개선사업 추진이 건의된 상태(2024.8 노원구 → 서울시) · 확정된 정비사업 없음'], ['지명', '당고개역은 불암산역으로 이름이 바뀌었다']],
-      src: '희망촌 뉴시스 2024.8.18 · 상계1구역 서울시 정비사업 정보몽땅(2026.11.30 조회) · 현장 2026.11.19',
+      src: '현장 2026.11.19 · 상계1구역 사업 단계 2026.11.30',
       zones: [
         { id: 'zh', t: '희망촌', s: 1, media: 'huimang', text: '상계3구역 공공재개발에서 빠진 채 남았다. 노원구가 2024년 8월 서울시에 ‘상계4-1구역(희망촌) 주거환경개선사업’ 추진을 위한 행정지원을 건의한 상태로, 정비사업이 확정된 것은 아니다.' },
         { id: 'z1', t: '길 건너 상계1구역', s: 2, media: 'sanggye1', text: '이주 진행 중. 상계1재정비촉진구역 주택재개발정비사업으로 2013년 조합설립인가, 2020년 사업시행인가, 2025년 12월 관리처분인가를 받았다. 철거신고는 아직이다.' }
       ] },
     guryong: { name: '구룡마을', stage: 2, stageName: '비워지는', where: '강남구 개포동 · 2026.11.11 · 사진 이소현 인턴기자', media: 'guryong',
-      lead: '천막과 판자로 지은 집들이 남은, 지금도 판자촌이라 부를 수 있는 곳이다.',
+      lead: '주민들이 판자와 패널, 천막으로 짓고 고쳐 온 집들이 남아 있다. 지금도 판자촌이라 부를 수 있는 곳으로, 이주가 진행 중이다.',
       facts: [['형성', '1980년대 · 강남 개발 과정의 철거민 등'], ['지금', '이주 진행 중 · 기존 거주 1,107세대 중 87세대 미이주(SH 자료) · 1월 16일·10월 27일·11월 11일 화재'], ['계획', '2016 도시개발구역 지정 · SH 시행 · 3,739세대(임대 2,798·분양 941) · M·B2 블록(2,120세대) 2027 착공·2031 준공 목표']],
-      src: '뉴시스 2026.11.11·11.22(SH 자료) · 현장 2026.11.11' }
+      src: '현장 2026.11.11 · 이주 현황 2026.11' }
   };
   // 남은 곳 → 비워지는 곳 → 사라진 곳 순서. 철거가 끝난 백사마을을 마지막에 둡니다.
   var EX_ORDER = ['sanggye', 'guryong', 'jeongneung', 'baeksa'];
@@ -135,39 +137,39 @@
 
   // 마을별 현재 상태: 주민 이주 · 건물 철거 · 정비사업은 서로 다른 기준이다. '출처 확인 필요'는 근거를 찾지 못한 칸.
   var STATUS = [
-    { v: 'sanggye', z: 'zh', t: '희망촌', s: 1, move: '주민이 살고 있다', demo: '철거 없음', biz: '주거환경개선사업 추진 건의 상태(2024.8) · 확정된 사업 없음', date: '2026.11.19 현장', src: '뉴시스 2024.8.18' },
-    { v: 'sanggye', z: 'z1', t: '상계1구역', s: 2, move: '이주 진행 중', demo: '철거신고 전', biz: '조합 주택재개발 · 2025.12 관리처분인가', date: '2026.11.19 현장 · 2026.11.30 조회', src: '서울시 정비사업 정보몽땅' },
-    { v: 'guryong', t: '구룡마을', s: 2, move: '1,107세대 중 87세대 미이주', demo: '빈집 폐쇄 · 화재로 무너진 집 남음', biz: 'SH 도시개발사업 · 2027 착공 목표(M·B2 블록)', date: '2026.11.11 현장', src: '뉴시스 2026.11.22(SH 자료)' },
-    { v: 'jeongneung', t: '정릉골', s: 3, move: '대부분 이주 완료', demo: '철거신고 전 · 철거 예정(현장 현수막)', biz: '조합 주택재개발 · 2024.1 관리처분인가', date: '2026.9 기준 · 2026.11.18 현장', src: '뉴시스 2026.9.18 · 서울시 정비사업 정보몽땅' },
-    { v: 'baeksa', t: '백사마을', s: 4, move: '이주 완료', demo: '철거 완료(2025년 말)', biz: 'SH 재개발 · 토목공사 중 · 2030 입주 예상', date: '2026.11.11 현장', src: '뉴시스 2026.11.24' }
+    { v: 'sanggye', z: 'zh', t: '희망촌', s: 1, move: '주민이 살고 있다', demo: '철거 없음', biz: '주거환경개선사업 추진 건의 상태(2024.8) · 확정된 사업 없음', date: '2026.11.19 현장' },
+    { v: 'sanggye', z: 'z1', t: '상계1구역', s: 2, move: '이주 진행 중', demo: '철거신고 전', biz: '조합 주택재개발 · 2025.12 관리처분인가', date: '2026.11.19 현장 · 2026.11.30 조회' },
+    { v: 'guryong', t: '구룡마을', s: 2, move: '1,107세대 중 87세대 미이주', demo: '빈집 폐쇄 · 화재로 무너진 집 남음', biz: 'SH 도시개발사업 · 2027 착공 목표(M·B2 블록)', date: '2026.11.11 현장' },
+    { v: 'jeongneung', t: '정릉골', s: 3, move: '대부분 이주 완료', demo: '철거신고 전 · 철거 예정(현장 현수막)', biz: '조합 주택재개발 · 2024.1 관리처분인가', date: '2026.9 기준 · 2026.11.18 현장' },
+    { v: 'baeksa', t: '백사마을', s: 4, move: '이주 완료', demo: '철거 완료(2025년 말)', biz: 'SH 재개발 · 토목공사 중 · 2030 입주 예상', date: '2026.11.11 현장' }
   ];
 
   // 마을별 정비사업의 주요 시점과 현재 계획. f: 1 확정된 사실, 0 계획·목표, minor: 정비사업 착수가 아닌 일(건의 등)
   var TIMELINE = [
     { name: '백사마을', sub: '3,178가구 · SH 시행', src: '뉴시스 2026.11.24', ev: [
-      { y: 2009, k: '구역 지정', t: '2009 정비구역 지정', f: 1 },
-      { y: 2017, k: '시행자 변경', t: '2017 LH→SH 인계', f: 1 },
-      { y: 2025.9, k: '이주·철거', t: '2025 이주·철거 완료', f: 1 },
-      { y: 2030, k: '입주', t: '2030 입주 예상', f: 0 } ] },
+      { y: 2009, k: '구역 지정', t: '2009 정비구역 지정', d: '재개발 정비구역으로 지정됐다.', f: 1 },
+      { y: 2017, k: '시행자 변경', t: '2017 LH→SH 인계', d: '사업시행자였던 LH가 2016년 사업성 악화를 이유로 손을 뗐고, 이듬해 SH가 시행을 넘겨받았다.', f: 1 },
+      { y: 2025.9, k: '이주·철거', t: '2025 이주·철거 완료', d: '2025년 여름 시작된 철거가 연말 마무리됐다. 지금은 토목공사가 진행 중이다.', f: 1 },
+      { y: 2030, k: '입주', t: '2030 입주 예상', d: '지하 4층~지상 35층, 26개 동, 3,178가구 규모로 지어질 예정이다.', f: 0 } ] },
     { name: '구룡마을', sub: '3,739세대 · SH 시행', src: '뉴시스 2026.11.22', ev: [
-      { y: 2016, k: '구역 지정', t: '2016 도시개발구역 지정', f: 1 },
-      { y: 2026.85, k: '이주', t: '이주 진행 중 · 87세대 남음', f: 1, pos: 'below right' },
-      { y: 2027.4, k: '착공', t: '2027 착공 목표*', f: 0, pos: 'above' },
-      { y: 2031, k: '준공', t: '2031 준공 목표*', f: 0, pos: 'below right' } ] },
+      { y: 2016, k: '구역 지정', t: '2016 도시개발구역 지정', d: '도시개발구역으로 지정된 뒤 SH가 사업을 추진하고 있다.', f: 1 },
+      { y: 2026.85, k: '이주', t: '이주 진행 중 · 87세대 남음', d: 'SH에 따르면 기존 거주 1,107세대 가운데 87세대가 아직 이주하지 않았다(2026.11).', f: 1, pos: 'below right' },
+      { y: 2027.4, k: '착공', t: '2027 착공 목표*', d: 'M·B2 블록(2,120세대) 기준 착공 목표다.', f: 0, pos: 'above' },
+      { y: 2031, k: '준공', t: '2031 준공 목표*', d: '같은 블록 기준 준공 목표다. 전체 계획은 3,739세대(임대 2,798·분양 941)다.', f: 0, pos: 'below right' } ] },
     { name: '정릉골', sub: '1,411세대 · 조합 시행', src: '서울시 정비사업 정보몽땅 · 뉴시스 2026.9.18', ev: [
-      { y: 2012.6, k: '구역 지정', t: '2012 정비구역 지정', f: 1, pos: 'above' },
-      { y: 2017.4, k: '조합 인가', t: '2017 조합설립인가', f: 1, pos: 'above' },
-      { y: 2022, k: '사업시행인가', t: '2021 사업시행인가', f: 1, pos: 'above' },
-      { y: 2024.06, k: '관리처분인가·이주', t: '2024 관리처분인가 · 이주 시작', f: 1, pos: 'below right' },
-      { y: null, k: '철거', t: '철거신고 전 · 일정 미정', f: 0 } ] },
+      { y: 2012.6, k: '구역 지정', t: '2012 정비구역 지정', d: '정비구역 지정 고시(2012.8).', f: 1, pos: 'above' },
+      { y: 2017.4, k: '조합 인가', t: '2017 조합설립인가', d: '조합설립인가(2017.6).', f: 1, pos: 'above' },
+      { y: 2022, k: '사업시행인가', t: '2021 사업시행인가', d: '사업시행인가(2021.12).', f: 1, pos: 'above' },
+      { y: 2024.06, k: '관리처분인가·이주', t: '2024 관리처분인가 · 이주 시작', d: '관리처분인가(2024.1) 뒤 이주가 시작돼, 2026년 9월 기준 대부분 끝났다.', f: 1, pos: 'below right' },
+      { y: null, k: '철거', t: '철거신고 전 · 일정 미정', d: '철거신고 전이다. 현장에는 ‘철거예정구역’ 현수막이 걸려 있다(2026.11.18).', f: 0 } ] },
     { name: '상계1구역', sub: '조합 시행', src: '서울시 정비사업 정보몽땅', ev: [
-      { y: 2005.95, k: '구역 지정', t: '2005 정비구역 지정', f: 1 },
-      { y: 2013.65, k: '조합 인가', t: '2013 조합설립인가', f: 1 },
-      { y: 2020.8, k: '사업시행인가', t: '2020 사업시행인가', f: 1 },
-      { y: 2025.97, k: '관리처분인가', t: '2025 관리처분인가 · 이주 중', f: 1, pos: 'below right' } ] },
+      { y: 2005.95, k: '구역 지정', t: '2005 정비구역 지정', d: '정비구역 지정(2005.12).', f: 1 },
+      { y: 2013.65, k: '조합 인가', t: '2013 조합설립인가', d: '조합설립인가(2013.8).', f: 1 },
+      { y: 2020.8, k: '사업시행인가', t: '2020 사업시행인가', d: '사업시행인가(2020.10).', f: 1 },
+      { y: 2025.97, k: '관리처분인가', t: '2025 관리처분인가 · 이주 중', d: '관리처분인가(2025.12). 이주가 진행 중이고 철거신고는 아직이다.', f: 1, pos: 'below right' } ] },
     { name: '희망촌', sub: '상계4-1구역 · 사업 미확정', src: '뉴시스 2024.8.18', ev: [
-      { y: 2024.6, k: '건의', t: '2024 노원구, 서울시에 행정지원 건의', f: 1, minor: true },
-      { y: null, k: '', t: '확정된 정비사업 없음', f: 0, none: true } ] }
+      { y: 2024.6, k: '건의', t: '2024 노원구, 서울시에 행정지원 건의', d: '노원구가 서울시에 주거환경개선사업 추진을 위한 행정지원을 건의했다. 정비사업이 확정된 것은 아니다.', f: 1, minor: true },
+      { y: null, k: '', t: '확정된 정비사업 없음', d: '상계3구역 공공재개발에서 빠졌고, 아직 정해진 정비사업 일정은 없다.', f: 0, none: true } ] }
   ];
   var Y0 = 2004, Y1 = 2034, NOW = 2026.9;
 
@@ -233,10 +235,15 @@
       var L = labelAt(p, m.label, 18);
       el('text', { class: 'mount-label', x: L.x, y: m.label === 'above' ? p[1] - 14 : L.y, 'text-anchor': L.a }, svg).textContent = m.name;
     });
+    var defs = el('defs', {}, svg), mk = el('marker', { id: 'route-arrow', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' }, defs);
+    el('path', { d: 'M0 0 L10 5 L0 10 z', class: 'route-arrow' }, mk);
     ROUTES.forEach(function (r) {
       var a = P(VILLAGES[r.to].lon, VILLAGES[r.to].lat), b = P(ORIGINS[r.from].lon, ORIGINS[r.from].lat);
       var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
-      routeEls.push({ r: r, el: el('path', { class: 'route' + (r.dashed ? ' dashed' : ''), d: 'M' + a[0] + ' ' + a[1] + ' Q' + (mx - dy * 0.22) + ' ' + (my + dx * 0.22) + ' ' + b[0] + ' ' + b[1] }, svg) });
+      // 옛 판자촌(b)에서 마을(a)로 그린다. 화살촉이 마을 점에 가리지 않게 끝을 조금 당긴다.
+      var cx = mx - dy * 0.22, cy = my + dx * 0.22, ux = a[0] - cx, uy = a[1] - cy, ul = Math.sqrt(ux * ux + uy * uy) || 1;
+      var ex = a[0] - ux / ul * 13, ey = a[1] - uy / ul * 13;
+      routeEls.push({ r: r, el: el('path', { class: 'route' + (r.dashed ? ' dashed' : ''), 'marker-end': 'url(#route-arrow)', d: 'M' + b[0] + ' ' + b[1] + ' Q' + cx + ' ' + cy + ' ' + ex + ' ' + ey }, svg) });
     });
     Object.keys(ORIGINS).forEach(function (k) {
       var o = ORIGINS[k], p = P(o.lon, o.lat), g = el('g', { class: 'origin' }, svg);
@@ -378,7 +385,7 @@
         '<p class="zone-text"><b>' + z.t + ' · ' + z.s + '단계</b> ' + z.text + '</p>';
     }
     html += '<dl class="ex-facts">' + d.facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>';
-    if (d.src) html += '<p class="ex-src">출처 · 기준: ' + d.src + '</p>';
+    if (d.src) html += '<p class="ex-src">기준: ' + d.src + '</p>';
     exInfo.innerHTML = html;
     exInfo.querySelectorAll('.zone-chips button').forEach(function (b) { b.addEventListener('click', function () { ex.zone = b.dataset.z; ex.i = 0; renderMedia(); renderInfo(); }); });
   }
@@ -469,15 +476,15 @@
     box.style.setProperty('--pc-label', narrow ? '88px' : '150px');
     var pct = function (y) { return ((y - Y0) / (Y1 - Y0) * 100) + '%'; };
     var axisEl = h('div', 'pc-axis');
-    [2005, 2010, 2015, 2020, 2025, 2030].forEach(function (y) { var s = h('span', null, y); s.style.left = pct(y); axisEl.appendChild(s); });
+    [2005, 2010, 2015, 2020, 2025, 2030].forEach(function (y) { var s = h('span', 'y' + y, y); s.style.left = pct(y); axisEl.appendChild(s); });
     box.appendChild(axisEl);
     TIMELINE.forEach(function (row, i) {
-      var r = h('div', 'pc-row'); r.appendChild(h('div', 'pc-name', row.name + '<small>' + row.sub + '</small><small class="pc-src">' + row.src + '</small>'));
+      var r = h('div', 'pc-row'); r.appendChild(h('div', 'pc-name', row.name + '<small>' + row.sub + '</small>'));
       var tr = h('div', 'pc-track'), nl = h('div', 'pc-now-line'); nl.style.left = pct(NOW); tr.appendChild(nl);
       if (i === 0) { var lab = h('span', 'pc-now-label', '지금'); lab.style.left = pct(NOW); tr.appendChild(lab); }
       var dated = row.ev.filter(function (e) { return e.y != null && !e.minor; });
       var facts = dated.filter(function (e) { return e.f; }), plans = dated.filter(function (e) { return !e.f; });
-      var seg = function (a, b, cls) { var g = h('div', 'pc-gap ' + cls); g.style.left = pct(a); g.style.width = 'calc(' + pct(b) + ' - ' + pct(a) + ')'; tr.appendChild(g); };
+      var seg = function (a, b, cls) { var g = h('div', 'pc-gap ' + cls); g.style.setProperty('--d', (i * 0.18 + (cls === 'fact' ? 0.2 : 0.9)) + 's'); g.style.left = pct(a); g.style.width = 'calc(' + pct(b) + ' - ' + pct(a) + ')'; tr.appendChild(g); };
       var lastFact = facts.length ? facts[facts.length - 1].y : null;
       if (facts.length > 1) seg(facts[0].y, lastFact, 'fact');
       if (lastFact != null && plans.length) seg(lastFact, plans[plans.length - 1].y, 'open');
@@ -486,12 +493,15 @@
       var k = 0;
       row.ev.forEach(function (e) {
         var lbl = (e.k ? '<i>' + e.k + '</i>' : '') + e.t;
-        if (e.y == null) { var t = h('span', 'pc-tag ' + (e.none ? 'none' : 'plan-t') + ' right below', lbl + ' →'); t.style.left = pct(Y1); tr.appendChild(t); return; }
-        var d = h('span', 'pc-dot ' + (e.minor ? 'minor' : e.f ? 'fact' : 'goal')); d.style.left = pct(e.y); d.title = e.t; tr.appendChild(d);
+        if (e.y == null) { var t = h('span', 'pc-tag ' + (e.none ? 'none' : 'plan-t') + ' right below', lbl + ' →'); t.style.left = pct(Y1); t.style.setProperty('--d', (i * 0.18 + 1.1) + 's'); tr.appendChild(t); return; }
+        var d = h('button', 'pc-dot ' + (e.minor ? 'minor' : e.f ? 'fact' : 'goal')); d.type = 'button'; d.style.left = pct(e.y);
+        d.style.setProperty('--d', (i * 0.18 + k * 0.22 + 0.3) + 's');
+        d.setAttribute('aria-label', row.name + ' · ' + e.t + ' · ' + (e.minor ? '정비사업 착수 아님' : e.f ? '확정된 사실' : '계획·목표'));
+        bindTip(d, row, e, tr); tr.appendChild(d);
         var t2 = h('span', 'pc-tag ' + (e.minor ? 'minor-t' : e.f ? 'fact-t' : 'plan-t') + ' ' + (e.pos || (k % 2 ? 'below' : 'above')), lbl);
         t2.style.left = pct(e.y);
         if (!e.pos) { if (e.y > 2027.5) t2.classList.add('right'); else if (e.y < 2010) t2.classList.add('left'); }
-        tr.appendChild(t2); k++;
+        t2.style.setProperty('--d', (i * 0.18 + k * 0.22 + 0.45) + 's'); tr.appendChild(t2); k++;
       });
       r.appendChild(tr);
       // 좁은 화면용 목록(같은 내용): 트랙 위 글자 대신 보인다
@@ -502,15 +512,83 @@
       box.appendChild(r);
     });
   }
+  // 시간표: 점을 누르거나 가리키면 설명 카드가 뜬다
+  var openTip = null;
+  function bindTip(btn, row, e, tr) {
+    var show = function () {
+      if (openTip && openTip.btn === btn) return;
+      hideTip();
+      var tip = h('div', 'pc-tip' + (e.f ? '' : ' goal') + (e.minor ? ' minor' : ''), '<span class="pc-tip-k">' + (e.minor ? '정비사업 착수 아님' : e.f ? '확정된 사실' : '계획·목표') + (e.k ? ' · ' + e.k : '') + '</span><b>' + row.name + ' · ' + e.t.replace('*', '') + '</b>' + (e.d ? '<p>' + e.d + '</p>' : ''));
+      tip.setAttribute('role', 'tooltip'); tip.id = 'pc-tip';
+      if (matchMedia('(max-width:700px)').matches) {
+        // 좁은 화면: 카드를 줄 안에 끼워 넣어 아래 목록을 가리지 않는다
+        tip.classList.add('inline'); tr.parentNode.insertBefore(tip, tr.nextSibling);
+      } else {
+        var x = parseFloat(btn.style.left); tip.style.left = btn.style.left;
+        if (x > 62) tip.classList.add('to-left'); else if (x < 25) tip.classList.add('to-right');
+        tr.appendChild(tip);
+      } btn.setAttribute('aria-describedby', 'pc-tip'); btn.classList.add('on');
+      tr.closest('.pc-row').classList.add('focus');
+      openTip = { tip: tip, btn: btn };
+    };
+    btn.addEventListener('mouseenter', show); btn.addEventListener('focus', show);
+    // 누르면 고정, 고정된 것을 다시 누르면 닫힘
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (openTip && openTip.btn === btn && openTip.pinned) { hideTip(); return; }
+      show(); if (openTip) openTip.pinned = true;
+    });
+    btn.addEventListener('mouseleave', function () { if (openTip && openTip.btn === btn && !openTip.pinned && document.activeElement !== btn) hideTip(); });
+    btn.addEventListener('blur', function () { if (openTip && openTip.btn === btn && !openTip.pinned) hideTip(); });
+  }
+  function hideTip() {
+    if (!openTip) return;
+    openTip.tip.remove(); openTip.btn.removeAttribute('aria-describedby'); openTip.btn.classList.remove('on');
+    document.querySelectorAll('.pc-row.focus').forEach(function (r) { r.classList.remove('focus'); });
+    openTip = null;
+  }
+  document.addEventListener('click', hideTip);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+  function setupPromiseUI() {
+    var box = document.getElementById('promise-chart'), bar = document.getElementById('pc-filter'); if (!box) return;
+    if (bar) bar.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        box.dataset.f = b.dataset.f; hideTip();
+      });
+    });
+    onView(box, function () { box.classList.add('in'); }, 0.25);
+  }
+  // 화면에 들어오면 한 번 실행
+  function onView(el, cb, th) {
+    if (!el) return;
+    if (REDUCED || !('IntersectionObserver' in window)) { cb(); return; }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { cb(); io.disconnect(); } }, { threshold: th || 0.15 });
+    io.observe(el);
+  }
+  // 목록·카드가 차례로 나타난다
+  function stagger(sel, step) {
+    document.querySelectorAll(sel).forEach(function (box) {
+      box.classList.add('stg');
+      Array.prototype.forEach.call(box.children, function (c, n) { c.style.setProperty('--sd', Math.min(n * (step || 0.08), 0.8) + 's'); });
+      onView(box, function () { box.classList.add('stg-in'); }, 0.1);
+    });
+  }
+  function setupMotion() {
+    stagger('#stage-axis', 0.12); stagger('.status-tbl tbody', 0.08); stagger('#factor-cards', 0.1);
+    stagger('.people-box ul', 0.15); stagger('#origin-list', 0.08); stagger('.rel-strip', 0.07); stagger('#hp-layers', 0.06);
+    document.querySelectorAll('.photo-band, .closing-section').forEach(function (b) { onView(b, function () { b.classList.add('in'); }, 0.2); });
+    var hero = document.querySelector('.hero-copy'); if (hero) requestAnimationFrame(function () { hero.classList.add('in'); });
+  }
   function drawStatus() {
     var box = document.getElementById('status-table'); if (!box) return;
-    var head = '<thead><tr><th scope="col">마을·구역</th><th scope="col">단계</th><th scope="col">주민 이주</th><th scope="col">건물 철거</th><th scope="col">정비사업</th><th scope="col">기준일 · 출처</th></tr></thead>';
+    var head = '<thead><tr><th scope="col">마을·구역</th><th scope="col">단계</th><th scope="col">주민 이주</th><th scope="col">건물 철거</th><th scope="col">정비사업</th><th scope="col">기준일</th></tr></thead>';
     var need = function (x) { return /출처 확인 필요/.test(x) ? x.replace('출처 확인 필요', '<em class="need">출처 확인 필요</em>') : x; };
     var body = STATUS.map(function (r) {
       return '<tr><th scope="row"><button type="button" class="st-go" data-v="' + r.v + '"' + (r.z ? ' data-z="' + r.z + '"' : '') + '>' + r.t + '</button></th>' +
         '<td data-k="단계"><span><span class="st-badge s' + r.s + '">' + r.s + ' · ' + STAGES[r.s - 1].name + '</span></span></td>' +
         '<td data-k="주민 이주"><span>' + need(r.move) + '</span></td><td data-k="건물 철거"><span>' + need(r.demo) + '</span></td><td data-k="정비사업"><span>' + need(r.biz) + '</span></td>' +
-        '<td data-k="기준일 · 출처" class="st-src"><span>' + r.date + '<br>' + r.src + '</span></td></tr>';
+        '<td data-k="기준일" class="st-src"><span>' + r.date + '</span></td></tr>';
     }).join('');
     box.innerHTML = '<table class="status-tbl">' + head + '<tbody>' + body + '</tbody></table>';
     box.querySelectorAll('.st-go').forEach(function (b) { b.addEventListener('click', function () { selectVillage(b.dataset.v, b.dataset.z); goTo('explore'); }); });
@@ -574,7 +652,7 @@
   drawMap(); drawOriginList(); drawPeriods(); autoStartRoute();
   setupExplorer();
   setupHouse();
-  drawAxis(); drawStatus(); drawPromises(); drawFactors();
+  drawAxis(); drawStatus(); drawPromises(); setupPromiseUI(); drawFactors(); setupMotion();
   drawCompare();
   reveal(); progressAndNav();
 })();

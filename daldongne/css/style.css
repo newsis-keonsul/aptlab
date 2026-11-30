@@ -714,3 +714,75 @@ em.need{font-style:normal;font-weight:700;color:#8a3b12;background:#fbe9c9;paddi
   .pc-list i{font:600 10.5px var(--mono);font-style:normal;color:var(--muted);flex:none;min-width:54px}
   .pc-now-label{top:-18px}
 }
+
+.map-legend::before{content:none;display:none}
+
+/* ===== v9 — 시간표 인터랙션 · 등장 애니메이션 ===== */
+.pc-filter{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.pc-filter button{border:1px solid var(--line);background:var(--paper);color:var(--text-2);font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pc-filter button:hover{border-color:var(--olive)}
+.pc-filter button[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:var(--cream)}
+.pc-row{transition:background .25s}
+.pc-row.focus{background:var(--paper-2)}
+button.pc-dot{padding:0;cursor:pointer;font:inherit}
+button.pc-dot::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+button.pc-dot:hover,button.pc-dot.on{box-shadow:0 0 0 5px rgba(137,152,109,.28)}
+button.pc-dot:focus-visible{outline:2px solid var(--slate);outline-offset:3px}
+.pc-tip{position:absolute;z-index:6;top:56px;transform:translateX(-50%);width:max-content;max-width:280px;padding:11px 14px 12px;background:var(--slate);color:var(--cream);border-radius:4px;box-shadow:0 10px 24px rgba(31,39,45,.28);font-size:13px;line-height:1.6;animation:tipIn .18s ease-out;pointer-events:none;white-space:normal}
+.pc-tip::before{content:"";position:absolute;top:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--slate)}
+.pc-tip.to-left{transform:translateX(calc(-100% + 22px))}.pc-tip.to-left::before{left:auto;right:16px}
+.pc-tip.to-right{transform:translateX(-22px)}.pc-tip.to-right::before{left:22px}
+.pc-tip-k{display:block;font:600 11px var(--mono);letter-spacing:.04em;color:var(--green);margin-bottom:2px}
+.pc-tip.goal .pc-tip-k{color:#e6e2cc}.pc-tip.minor .pc-tip-k{color:#d6dcd8}
+.pc-tip b{display:block;font-size:14px;margin-bottom:3px}
+.pc-tip p{margin:0;color:#e8e3cc}
+@keyframes tipIn{from{opacity:0;margin-top:6px}to{opacity:1;margin-top:0}}
+/* 필터: 해당하지 않는 항목은 흐리게 */
+.promise-chart .pc-dot,.promise-chart .pc-tag,.promise-chart .pc-gap{transition:opacity .3s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.promise-chart[data-f="fact"] .pc-dot.goal,.promise-chart[data-f="fact"] .pc-tag.plan-t,.promise-chart[data-f="fact"] .pc-tag.none,.promise-chart[data-f="fact"] .pc-gap.open,.promise-chart[data-f="fact"] .pc-dot.minor,.promise-chart[data-f="fact"] .pc-tag.minor-t{opacity:.12}
+.promise-chart[data-f="goal"] .pc-dot.fact,.promise-chart[data-f="goal"] .pc-tag.fact-t,.promise-chart[data-f="goal"] .pc-gap.fact,.promise-chart[data-f="goal"] .pc-dot.minor,.promise-chart[data-f="goal"] .pc-tag.minor-t{opacity:.12}
+/* 그려지기: 화면에 들어오면 선이 왼쪽부터 자라고 점·글자가 차례로 뜬다 */
+.promise-chart:not(.in) .pc-gap{transform:scaleX(0)}
+.promise-chart .pc-gap{transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1) var(--d,0s),opacity .3s}
+.promise-chart:not(.in) .pc-dot{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+.promise-chart:not(.in) .pc-dot.minor{transform:translate(-50%,-50%) rotate(45deg) scale(.2)}
+.promise-chart.in .pc-dot{transition:opacity .35s ease var(--d,0s),transform .45s cubic-bezier(.3,1.6,.5,1) var(--d,0s),box-shadow .2s}
+.promise-chart:not(.in) .pc-tag{opacity:0;translate:0 6px}
+.promise-chart.in .pc-tag{transition:opacity .4s ease var(--d,0s),translate .4s ease var(--d,0s)}
+.promise-chart[data-f] .pc-tag,.promise-chart[data-f] .pc-dot,.promise-chart[data-f] .pc-gap{transition-delay:0s}
+.promise-chart:not(.in) .pc-now-line{transform:scaleY(0)}
+.pc-now-line{transform-origin:top;transition:transform 1s ease .1s}
+.pc-now-label{animation:nowPulse 2.4s ease-in-out infinite}
+@keyframes nowPulse{50%{opacity:.45}}
+/* 차례로 나타나기 */
+.stg>*{opacity:0;transform:translateY(18px);transition:opacity .55s ease var(--sd,0s),transform .6s cubic-bezier(.2,.7,.2,1) var(--sd,0s)}
+.stg.stg-in>*{opacity:1;transform:none}
+/* 전폭 사진: 화면에 들어오며 천천히 당겨지고 설명이 올라온다 */
+.photo-band img,.closing-section .closing-bg{transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.6,.2,1)}
+.photo-band.in img,.closing-section.in .closing-bg{transform:scale(1)}
+.photo-band figcaption{opacity:0;transform:translateY(14px);transition:opacity .8s ease .5s,transform .8s ease .5s}
+.photo-band.in figcaption{opacity:1;transform:none}
+/* 표지: 글이 차례로 올라온다 */
+.hero-copy>*{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.hero-copy.in>*{opacity:1;transform:none}
+.hero-copy.in>*:nth-child(2){transition-delay:.15s}.hero-copy.in>*:nth-child(3){transition-delay:.35s}.hero-copy.in>*:nth-child(4){transition-delay:.55s}.hero-copy.in>*:nth-child(5){transition-delay:.7s}
+/* 카드 살짝 떠오르기 */
+.factor,.chip,.status-tbl tbody tr{transition:transform .25s ease,box-shadow .25s ease,background .25s}
+.factor:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(59,73,83,.1)}
+.status-tbl tbody tr:hover{background:var(--paper-2)}
+@media (max-width:700px){.pc-tip{max-width:230px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){
+  .stg>*,.photo-band img,.closing-section .closing-bg,.photo-band figcaption,.hero-copy>*,.promise-chart .pc-gap,.promise-chart .pc-dot,.promise-chart .pc-tag,.pc-now-line{opacity:1!important;transform:none!important;translate:none!important;transition:none!important}
+  .promise-chart .pc-dot.minor{transform:translate(-50%,-50%) rotate(45deg)!important}
+  .promise-chart .pc-dot:not(.minor){transform:translate(-50%,-50%)!important}
+  .pc-now-label,.pc-tip{animation:none}
+}
+@media (max-width:700px){.pc-tip{top:40px}}
+.pc-row{position:relative;z-index:1}.pc-row.focus{z-index:5}
+#seoul-map .route-arrow{fill:var(--far)}
+
+@media (max-width:700px){
+  .pc-tip.inline{position:static;transform:none;grid-column:1/-1;max-width:none;width:auto;margin:2px 0 10px;animation:tipIn .18s ease-out}
+  .pc-tip.inline::before{display:none}
+  .pc-axis .y2025{display:none}
+}
