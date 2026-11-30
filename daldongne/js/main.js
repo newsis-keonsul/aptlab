@@ -1,5 +1,5 @@
 /* 서울 달동네, 사라지는 풍경과 남겨진 사람들 — v5 (짧고 인터랙티브하게)
-   구성: 표지 영상 · 01 이주 경로(지도) · 02 현장(마을 탐험 뷰어) · 03 주거(집 한 채) · 04 정비 단계(단계 축·지정에서 입주까지·네 가지) · 05 비교(슬라이더)
+   구성: 표지 영상 · 01 비교(슬라이더) · 02 네 마을 카드뉴스 · 03 사진 지도(뷰어+촬영 위치) · 04 형성 배경(이주 경로·집 한 채) · 05 정비 단계 · 06 사람들
    내용 수정은 아래 데이터(VILLAGES, ORIGINS, ROUTES, PERIODS, MEDIA, EXPLORE, HOTSPOTS, STAGES, STATUS, TIMELINE, FACTORS, COMPARES)에서 합니다.
    현황 기준일 2026.11.18. <mark class="verify">는 사실 확인이 필요한 부분입니다. */
 (function () {
@@ -10,9 +10,9 @@
   /* ================= 데이터 ================= */
   var VILLAGES = {
     baeksa: { name: '백사마을', lat: 37.6443, lon: 127.0833, label: 'right', origin: '1967년 청계천·영등포·용산 등 도심 개발로 집이 철거된 주민들이 불암산 자락에 자리 잡으며 형성' },
-    sanggye: { name: '희망촌', lat: 37.6690, lon: 127.0770, label: 'left', origin: '1960년대 도심 정비로 생긴 철거민들이 모여 형성. 청량리·왕십리 판자촌에서 옮겨 왔다는 기록과 청계천·마포에서 왔다는 기록이 함께 있다' },
+    sanggye: { name: '희망촌', lat: 37.6715, lon: 127.0857, label: 'left', origin: '1960년대 도심 정비로 생긴 철거민들이 모여 형성. 청량리·왕십리 판자촌에서 옮겨 왔다는 기록과 청계천·마포에서 왔다는 기록이 함께 있다' },
     jeongneung: { name: '정릉골', lat: 37.6162, lon: 127.0031, label: 'right', origin: '1960~70년대 청계천·북아현동 일대 판자촌 철거로 옮겨 온 사람들이 모여 형성' },
-    guryong: { name: '구룡마을', lat: 37.4690, lon: 127.0745, label: 'right', origin: '1980년대 강남 개발 과정에서 철거민 등이 구룡산 아래에 모여 형성한 무허가 주거지' },
+    guryong: { name: '구룡마을', lat: 37.4769, lon: 127.0652, label: 'right', origin: '1980년대 강남 개발 과정에서 철거민 등이 구룡산 아래에 모여 형성한 무허가 주거지' },
   };
   var ORDER = ['baeksa', 'sanggye', 'jeongneung', 'guryong'];
 
@@ -91,26 +91,26 @@
 
   // 마을 탐험 (stage: 단계 축 번호, media: MEDIA 키, zones: 희망촌처럼 이웃 구역을 함께 볼 때)
   var EXPLORE = {
-    baeksa: { name: '백사마을', stage: 4, stageName: '사라진', where: '노원구 중계본동 · 2026.11.11', media: 'baeksa',
+    baeksa: { name: '백사마을', stage: 4, stageName: '사라진', where: '노원구 중계본동 · 2026.11', media: 'baeksa',
       lead: '불암산 자락의 집들은 모두 헐렸고, 그 자리는 흙이 드러난 공사장이 됐다. 주민대표회의는 마을 입구에 새 아파트를 알리는 현수막을 내걸었다.',
       facts: [['형성', '1967년 · 청계천·영등포·용산 등의 철거민'], ['지금', '이주·철거 완료(2025년 여름 시작, 연말 마무리) · 토목공사 중'], ['계획', '3,178가구 아파트 · 2030년 입주 예상'], ['경과', '2009 정비구역 지정 → 2016 LH 철수(사업성 악화) → 2017 SH 인계']],
-      src: '현장 2026.11.11 · 사업 현황 2026.11' },
-    jeongneung: { name: '정릉골', stage: 3, stageName: '비워진', where: '성북구 정릉동 · 2026.11.18', media: 'jeongneung',
+      src: '현장 2026.11 · 사업 현황 2026.11' },
+    jeongneung: { name: '정릉골', stage: 3, stageName: '비워진', where: '성북구 정릉동 · 2026.11', media: 'jeongneung',
       lead: '주민 대부분이 이주했지만 집은 아직 남아 있다. 철거를 기다리는 마을이다.',
-      facts: [['규모', '약 20만㎡ · 1,411세대 주택재개발(조합)'], ['지금', '대부분 이주 완료(2026.9 기준) · 철거신고 전 · ‘철거예정구역’ 현수막(2026.11.18 현장)'], ['경과', '2012 정비구역 지정 → 2017 조합설립인가 → 2021 사업시행인가 → 2024 관리처분인가·이주 시작 → 2026.9 학군단 부지 이주 합의']],
-      src: '현장 2026.11.18 · 이주 현황 2026.9 · 사업 단계 2026.11.30' },
-    sanggye: { name: '희망촌', stage: 1, stageName: '멈춰 있는', where: '노원구 상계동 · 2026.11.19',
-      lead: '지금도 사람들이 사는 마을이다. 지붕마다 방수포와 타이어, 태양광 패널을 얹어 손보며 살고 있다. 상계3구역 공공재개발에서는 빠졌고, 길 건너 상계1구역에서는 이주가 진행 중이다.',
+      facts: [['규모', '약 20만㎡ · 1,411세대 주택재개발(조합)'], ['지금', '대부분 이주 완료(2026.9 기준) · 철거신고 전 · ‘철거예정구역’ 현수막(2026.11 현장)'], ['경과', '2012 정비구역 지정 → 2017 조합설립인가 → 2021 사업시행인가 → 2024 관리처분인가·이주 시작 → 2026.9 학군단 부지 이주 합의']],
+      src: '현장 2026.11 · 이주 현황 2026.9 · 사업 단계 2026.11.30' },
+    sanggye: { name: '희망촌', stage: 1, stageName: '멈춰 있는', where: '노원구 상계동 · 2026.11',
+      lead: '지금도 사람들이 사는 마을이다. 지붕마다 방수포와 타이어, 태양광 패널을 얹어 손보며 살고 있다.',
       facts: [['구역', '상계4-1구역(희망촌)'], ['사업', '주거환경개선사업 추진이 건의된 상태(2024.8 노원구 → 서울시) · 확정된 정비사업 없음'], ['지명', '당고개역은 불암산역으로 이름이 바뀌었다']],
-      src: '현장 2026.11.19 · 상계1구역 사업 단계 2026.11.30',
+      src: '현장 2026.11 · 상계1구역 사업 단계 2026.11.30',
       zones: [
         { id: 'zh', t: '희망촌', s: 1, media: 'huimang', text: '상계3구역 공공재개발에서 빠진 채 남았다. 노원구가 2024년 8월 서울시에 ‘상계4-1구역(희망촌) 주거환경개선사업’ 추진을 위한 행정지원을 건의한 상태로, 정비사업이 확정된 것은 아니다.' },
         { id: 'z1', t: '길 건너 상계1구역', s: 2, media: 'sanggye1', text: '이주 진행 중. 상계1재정비촉진구역 주택재개발정비사업으로 2013년 조합설립인가, 2020년 사업시행인가, 2025년 12월 관리처분인가를 받았다. 철거신고는 아직이다.' }
       ] },
-    guryong: { name: '구룡마을', stage: 2, stageName: '비워지는', where: '강남구 개포동 · 2026.11.11 · 사진 이소현 인턴기자', media: 'guryong',
+    guryong: { name: '구룡마을', stage: 2, stageName: '비워지는', where: '강남구 개포동 · 2026.11 · 사진 이소현 인턴기자', media: 'guryong',
       lead: '주민들이 판자와 패널, 천막으로 짓고 고쳐 온 집들이 남아 있다. 지금도 판자촌이라 부를 수 있는 곳으로, 이주가 진행 중이다.',
       facts: [['형성', '1980년대 · 강남 개발 과정의 철거민 등'], ['지금', '이주 진행 중 · 기존 거주 1,107세대 중 87세대 미이주(SH 자료) · 1월 16일·10월 27일·11월 11일 화재'], ['계획', '2016 도시개발구역 지정 · SH 시행 · 3,739세대(임대 2,798·분양 941) · M·B2 블록(2,120세대) 2027 착공·2031 준공 목표']],
-      src: '현장 2026.11.11 · 이주 현황 2026.11' }
+      src: '현장 2026.11 · 이주 현황 2026.11' }
   };
   // 남은 곳 → 비워지는 곳 → 사라진 곳 순서. 철거가 끝난 백사마을을 마지막에 둡니다.
   var EX_ORDER = ['sanggye', 'guryong', 'jeongneung', 'baeksa'];
@@ -137,11 +137,11 @@
 
   // 마을별 현재 상태: 주민 이주 · 건물 철거 · 정비사업은 서로 다른 기준이다. '출처 확인 필요'는 근거를 찾지 못한 칸.
   var STATUS = [
-    { v: 'sanggye', z: 'zh', t: '희망촌', s: 1, move: '주민이 살고 있다', demo: '철거 없음', biz: '주거환경개선사업 추진 건의 상태(2024.8) · 확정된 사업 없음', date: '2026.11.19 현장' },
-    { v: 'sanggye', z: 'z1', t: '상계1구역', s: 2, move: '이주 진행 중', demo: '철거신고 전', biz: '조합 주택재개발 · 2025.12 관리처분인가', date: '2026.11.19 현장 · 2026.11.30 조회' },
-    { v: 'guryong', t: '구룡마을', s: 2, move: '1,107세대 중 87세대 미이주', demo: '빈집 폐쇄 · 화재로 무너진 집 남음', biz: 'SH 도시개발사업 · 2027 착공 목표(M·B2 블록)', date: '2026.11.11 현장' },
-    { v: 'jeongneung', t: '정릉골', s: 3, move: '대부분 이주 완료', demo: '철거신고 전 · 철거 예정(현장 현수막)', biz: '조합 주택재개발 · 2024.1 관리처분인가', date: '2026.9 기준 · 2026.11.18 현장' },
-    { v: 'baeksa', t: '백사마을', s: 4, move: '이주 완료', demo: '철거 완료(2025년 말)', biz: 'SH 재개발 · 토목공사 중 · 2030 입주 예상', date: '2026.11.11 현장' }
+    { v: 'sanggye', z: 'zh', t: '희망촌', s: 1, move: '주민이 살고 있다', demo: '철거 없음', biz: '주거환경개선사업 추진 건의 상태(2024.8) · 확정된 사업 없음', date: '2026.11 현장' },
+    { v: 'sanggye', z: 'z1', t: '상계1구역', s: 2, move: '이주 진행 중', demo: '철거신고 전', biz: '조합 주택재개발 · 2025.12 관리처분인가', date: '2026.11 현장 · 2026.11.30 조회' },
+    { v: 'guryong', t: '구룡마을', s: 2, move: '1,107세대 중 87세대 미이주', demo: '빈집 폐쇄 · 화재로 무너진 집 남음', biz: 'SH 도시개발사업 · 2027 착공 목표(M·B2 블록)', date: '2026.11 현장' },
+    { v: 'jeongneung', t: '정릉골', s: 3, move: '대부분 이주 완료', demo: '철거신고 전 · 철거 예정(현장 현수막)', biz: '조합 주택재개발 · 2024.1 관리처분인가', date: '2026.9 기준 · 2026.11 현장' },
+    { v: 'baeksa', t: '백사마을', s: 4, move: '이주 완료', demo: '철거 완료(2025년 말)', biz: 'SH 재개발 · 토목공사 중 · 2030 입주 예상', date: '2026.11 현장' }
   ];
 
   // 마을별 정비사업의 주요 시점과 현재 계획. f: 1 확정된 사실, 0 계획·목표, minor: 정비사업 착수가 아닌 일(건의 등)
@@ -161,7 +161,7 @@
       { y: 2017.4, k: '조합 인가', t: '2017 조합설립인가', d: '조합설립인가(2017.6).', f: 1, pos: 'above' },
       { y: 2022, k: '사업시행인가', t: '2021 사업시행인가', d: '사업시행인가(2021.12).', f: 1, pos: 'above' },
       { y: 2024.06, k: '관리처분인가·이주', t: '2024 관리처분인가 · 이주 시작', d: '관리처분인가(2024.1) 뒤 이주가 시작돼, 2026년 9월 기준 대부분 끝났다.', f: 1, pos: 'below right' },
-      { y: null, k: '철거', t: '철거신고 전 · 일정 미정', d: '철거신고 전이다. 현장에는 ‘철거예정구역’ 현수막이 걸려 있다(2026.11.18).', f: 0 } ] },
+      { y: null, k: '철거', t: '철거신고 전 · 일정 미정', d: '철거신고 전이다. 현장에는 ‘철거예정구역’ 현수막이 걸려 있다(2026.11 현장).', f: 0 } ] },
     { name: '상계1구역', sub: '조합 시행', src: '서울시 정비사업 정보몽땅', ev: [
       { y: 2005.95, k: '구역 지정', t: '2005 정비구역 지정', d: '정비구역 지정(2005.12).', f: 1 },
       { y: 2013.65, k: '조합 인가', t: '2013 조합설립인가', d: '조합설립인가(2013.8).', f: 1 },
@@ -174,22 +174,31 @@
   var Y0 = 2004, Y1 = 2034, NOW = 2026.9;
 
   var FACTORS = [
-    { t: '사업 방식', q: '누가, 어떤 방식으로 개발하나', a: '구룡마을은 SH가 시행하는 도시개발사업, 정릉골과 상계2구역은 조합이 시행하는 재개발, 상계3구역은 LH가 참여하는 공공재개발이다. 희망촌은 상계3구역 공공재개발에서 빠진 채 주거환경개선사업 추진이 건의된 상태다.', v: ['guryong', 'jeongneung', 'sanggye'] },
-    { t: '집의 권리', q: '사는 집으로 인정받는가', a: '무허가 주거지에서는 실제 거주를 인정받는지가 보상을 가른다. 구룡마을에서는 SH의 비주거 판단과 이주비 지급을 두고 갈등이 이어지고 있다.', v: ['guryong'] },
-    { t: '규제', q: '무엇을 지을 수 있는 땅인가', a: '산자락 마을은 고도제한과 구릉지 지형이 사업을 묶는다. 노원구는 공원·녹지 확보 기준 완화 등을 국토교통부에 건의했다.', v: ['sanggye', 'baeksa'] },
-    { t: '사업성', q: '지어서 남는가', a: '백사마을은 2009년 정비구역으로 지정됐지만 2016년 사업성 악화로 LH가 손을 뗐고, 2017년 SH가 사업을 넘겨받았다.', v: ['baeksa'] }
+    { t: '사업 방식', ic: '<svg viewBox="0 0 48 48"><path d="M10 42V8h4l18 6v4M14 8l8 34M10 14h30M34 14v10"/><path d="M31 24h6v6h-6z"/><path d="M6 42h36"/></svg>', q: '누가, 어떤 방식으로 개발하나', a: '구룡마을은 SH가 시행하는 도시개발사업, 정릉골과 상계2구역은 조합이 시행하는 재개발, 상계3구역은 LH가 참여하는 공공재개발이다. 희망촌은 상계3구역 공공재개발에서 빠진 채 주거환경개선사업 추진이 건의된 상태다.', v: ['guryong', 'jeongneung', 'sanggye'] },
+    { t: '집의 권리', ic: '<svg viewBox="0 0 48 48"><path d="M6 22 24 8l18 14"/><path d="M11 19v21h26V19"/><path d="m18 30 4 4 8-9"/></svg>', q: '사는 집으로 인정받는가', a: '무허가 주거지에서는 실제 거주를 인정받는지가 보상을 가른다. 구룡마을에서는 SH의 비주거 판단과 이주비 지급을 두고 갈등이 이어지고 있다.', v: ['guryong'] },
+    { t: '규제', ic: '<svg viewBox="0 0 48 48"><path d="M4 40 18 18l8 10 6-8 12 20z"/><path d="M4 11h40" stroke-dasharray="4 3"/><path d="M38 6v10M35 9l3-3 3 3"/></svg>', q: '무엇을 지을 수 있는 땅인가', a: '산자락 마을은 고도제한과 구릉지 지형이 사업을 묶는다. 노원구는 공원·녹지 확보 기준 완화 등을 국토교통부에 건의했다.', v: ['sanggye', 'baeksa'] },
+    { t: '사업성', ic: '<svg viewBox="0 0 48 48"><ellipse cx="18" cy="34" rx="10" ry="4"/><path d="M8 34v-6c0 2.2 4.5 4 10 4s10-1.8 10-4v6"/><path d="M8 28v-6c0 2.2 4.5 4 10 4s10-1.8 10-4v6"/><ellipse cx="18" cy="22" rx="10" ry="4"/><path d="M32 20l6-8 4 4"/><path d="M34 12h4v4"/></svg>', q: '지어서 남는가', a: '백사마을은 2009년 정비구역으로 지정됐지만 2016년 사업성 악화로 LH가 손을 뗐고, 2017년 SH가 사업을 넘겨받았다.', v: ['baeksa'] }
   ];
 
   var COMPARES = [
-    { tab: '비워진 마을 ↔ 사라진 마을', before: { f: 'jeongneung-hill.jpg', label: '정릉골 · 2026.11.18', alt: '언덕을 따라 붉은 기와지붕과 슬레이트 지붕 집들이 남아 있는 정릉골. 앞쪽으로 전신주와 녹슨 컨테이너가 보인다' },
-      after: 'baeksa-0522.jpg', afterLabel: '백사마을 · 2026.11.11', afterAlt: '흙이 드러난 백사마을 부지',
+    { tab: '비워진 마을 ↔ 사라진 마을', before: { f: 'jeongneung-hill.jpg', label: '정릉골 · 2026.11', alt: '언덕을 따라 붉은 기와지붕과 슬레이트 지붕 집들이 남아 있는 정릉골. 앞쪽으로 전신주와 녹슨 컨테이너가 보인다' },
+      after: 'baeksa-0522.jpg', afterLabel: '백사마을 · 2026.11', afterAlt: '흙이 드러난 백사마을 부지',
       cap: '왼쪽 정릉골(3단계 · 비워진)은 주민 대부분이 이주했지만 집은 남아 있다. 오른쪽 백사마을(4단계 · 사라진)은 2025년 말 철거가 끝나 흙이 드러났다.' },
-    { tab: '마을 길 ↔ 공사장 길', before: { f: 'jeongneung-0668.jpg', label: '정릉골 골목 · 2026.11.18', alt: '정릉골 비탈 골목' },
-      after: 'baeksa-0506.jpg', afterLabel: '백사마을 진입로 · 2026.11.11', afterAlt: '가림막 사이 공사장 진입로',
+    { tab: '마을 길 ↔ 공사장 길', before: { f: 'jeongneung-0668.jpg', label: '정릉골 골목 · 2026.11', alt: '정릉골 비탈 골목' },
+      after: 'baeksa-0506.jpg', afterLabel: '백사마을 진입로 · 2026.11', afterAlt: '가림막 사이 공사장 진입로',
       cap: '왼쪽은 집 사이로 난 정릉골(3단계 · 비워진)의 비탈길, 오른쪽은 마을이 헐린 뒤 가림막 사이로 난 백사마을(4단계 · 사라진)의 공사장 진입로다.' },
-    { tab: '남은 지붕 ↔ 사라진 지붕', before: { f: 'huimang-0784.jpg', label: '희망촌 · 2026.11.19', alt: '방수포와 타이어가 얹힌 희망촌 지붕들' },
-      after: 'baeksa-0555.jpg', afterLabel: '백사마을 · 2026.11.11', afterAlt: '흙이 드러난 부지의 굴착기',
+    { tab: '남은 지붕 ↔ 사라진 지붕', before: { f: 'huimang-0784.jpg', label: '희망촌 · 2026.11', alt: '방수포와 타이어가 얹힌 희망촌 지붕들' },
+      after: 'baeksa-0555.jpg', afterLabel: '백사마을 · 2026.11', afterAlt: '흙이 드러난 부지의 굴착기',
       cap: '왼쪽은 상계3구역 재개발에서 빠진 채 지붕마다 방수포와 타이어를 얹은 희망촌(1단계 · 멈춰 있는), 오른쪽은 지붕이 모두 사라진 백사마을(4단계 · 사라진)이다.' }
+  ];
+
+  // 02 네 마을의 현재: 카드뉴스 (사진 · 제목 · 짧은 문장 1~2개). 자세한 정보는 03 사진 지도에서.
+  var CARDS = [
+    { v: 'sanggye', z: 'zh', f: 'huimang-0779.jpg', s: 1, t: '희망촌', where: '노원구 상계동 · 2026.11', p: '지금도 사람들이 사는 마을이다. 상계3구역 공공재개발에서 빠졌고, 확정된 정비사업은 없다.' },
+    { v: 'sanggye', z: 'z1', f: 'sanggye1-0733.jpg', s: 2, t: '상계1구역', where: '노원구 상계동 · 2026.11', p: '희망촌 길 건너편이다. 2025년 12월 관리처분인가를 받았고 이주가 진행 중이다.' },
+    { v: 'guryong', f: 'guryong-21.jpg', s: 2, t: '구룡마을', where: '강남구 개포동 · 2026.11 · 사진 이소현 인턴기자', p: '판자와 패널, 천막으로 지은 집들이 남아 있다. 기존 거주 1,107세대 중 87세대가 아직 이주하지 않았다(SH 자료).' },
+    { v: 'jeongneung', f: 'jeongneung-0665.jpg', s: 3, t: '정릉골', where: '성북구 정릉동 · 2026.11', p: '주민 대부분이 이주했지만 집은 아직 남아 있다. 철거를 기다리는 마을이다.' },
+    { v: 'baeksa', f: 'baeksa-hero.jpg', s: 4, t: '백사마을', where: '노원구 중계본동 · 2026.11', p: '집들은 모두 헐리고 흙이 드러난 공사장이 됐다. 3,178가구 아파트는 2030년 입주 예상이다.' }
   ];
 
   /* ================= 공통 ================= */
@@ -315,7 +324,7 @@
     io.observe(fig);
   }
 
-  /* ================= 02 마을 탐험 ================= */
+  /* ================= 03 사진 지도 (마을 탐험 뷰어 + 촬영 위치) ================= */
   var exTabs = document.getElementById('ex-tabs'), exMedia = document.getElementById('ex-media'), exInfo = document.getElementById('ex-info');
   var ex = { id: 'baeksa', zone: null, mode: 'photos', i: 0, spot: 0 }, tabBtns = {};
   function currentList() {
@@ -343,7 +352,7 @@
     ex.id = id; ex.mode = 'photos'; ex.i = 0;
     ex.zone = EXPLORE[id].zones ? (zone || EXPLORE[id].zones[0].id) : null;
     Object.keys(tabBtns).forEach(function (k) { tabBtns[k].setAttribute('aria-selected', String(k === id)); tabBtns[k].tabIndex = k === id ? 0 : -1; });
-    renderMedia(); renderInfo();
+    renderMedia(); renderInfo(); renderMap();
   }
   function renderMedia() {
     stopVideos();
@@ -360,7 +369,7 @@
     exMedia.innerHTML = '<div class="ex-frame">' + media +
       (list.length > 1 ? '<button type="button" class="ex-nav prev" aria-label="이전 사진">‹</button><button type="button" class="ex-nav next" aria-label="다음 사진">›</button>' : '') +
       '<span class="ex-count">' + (ex.i + 1) + ' / ' + list.length + (it.v ? ' · 영상' : '') + '</span></div>' +
-      '<p class="ex-cap">' + it.c + '</p>' +
+      '<p class="ex-cap">' + it.c + '</p>' + locLine(it) +
       '<ol class="ex-dots" aria-label="사진 목록">' + list.map(function (x, k) { return '<li><button type="button" data-k="' + k + '" aria-label="' + (k + 1) + '번' + (x.v ? ' 영상' : ' 사진') + '"' + (k === ex.i ? ' aria-current="true"' : '') + '><img src="image/' + (x.v ? x.poster : x.f) + '" alt="" loading="lazy" decoding="async"></button></li>'; }).join('') + '</ol>';
     var vid = exMedia.querySelector('video'); if (vid && REDUCED) { vid.removeAttribute('autoplay'); vid.controls = true; }
     if (vid && !REDUCED) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
@@ -381,15 +390,70 @@
     var d = EXPLORE[ex.id];
     var badge = d.stage ? '<span class="ex-stage' + (d.stage <= 2 ? ' light' : '') + '" style="background:' + STAGE_COLOR[d.stage] + '">' + d.stage + '단계 · ' + d.stageName + '</span>' : '<span class="ex-stage mixed">구역마다 다른 시간</span>';
     var html = badge + '<h3>' + d.name + '</h3><p class="ex-where">' + d.where + '</p><p class="ex-lead">' + d.lead + '</p>';
+    var more = '';
     if (d.zones) {
       var z = zoneOf();
-      html += '<div class="zone-chips" role="group" aria-label="구역 선택">' + d.zones.map(function (x) { return '<button type="button" data-z="' + x.id + '" aria-pressed="' + (x.id === z.id) + '"><i style="background:' + STAGE_COLOR[x.s] + '"></i>' + x.t + '</button>'; }).join('') + '</div>' +
-        '<p class="zone-text"><b>' + z.t + ' · ' + z.s + '단계</b> ' + z.text + '</p>';
+      html += '<div class="zone-chips" role="group" aria-label="구역 선택">' + d.zones.map(function (x) { return '<button type="button" data-z="' + x.id + '" aria-pressed="' + (x.id === z.id) + '"><i style="background:' + STAGE_COLOR[x.s] + '"></i>' + x.t + '</button>'; }).join('') + '</div>';
+      more += '<p class="zone-text"><b>' + z.t + ' · ' + z.s + '단계</b> ' + z.text + '</p>';
     }
-    html += '<dl class="ex-facts">' + d.facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>';
-    if (d.src) html += '<p class="ex-src">기준: ' + d.src + '</p>';
+    more += '<dl class="ex-facts">' + d.facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>';
+    if (d.src) more += '<p class="ex-src">기준: ' + d.src + '</p>';
+    html += '<details class="mfold fold-all ex-more"><summary>마을 정보 보기 (규모·경과·기준일)</summary>' + more + '</details>';
     exInfo.innerHTML = html;
     exInfo.querySelectorAll('.zone-chips button').forEach(function (b) { b.addEventListener('click', function () { ex.zone = b.dataset.z; ex.i = 0; renderMedia(); renderInfo(); }); });
+  }
+  function isNarrow() { return window.matchMedia('(max-width:700px)').matches; }
+
+  /* ---------- 03 지도: 서울 전체 → 마을 확대(촬영 위치 핀) ---------- */
+  var exMap = document.getElementById('ex-map');
+  function photoCount(id) {
+    var d = EXPLORE[id];
+    return d.zones ? d.zones.reduce(function (n, z) { return n + (z.media ? MEDIA[z.media].length : 0); }, 0) : MEDIA[d.media].length;
+  }
+  function locLine() { return ''; }
+  // 서울 전체 지도(경계·한강: OpenStreetMap). 마을 점은 VILLAGES 좌표(대략적 위치). 마을을 누르면 그 마을 사진을 보여 준다.
+  function seoulHTML() {
+    var SM = window.PHOTO_MAPS_SEOUL; if (!SM) return '';
+    var Q = function (lon, lat) { return [(lon - SM.b.west) / (SM.b.east - SM.b.west) * SM.w, (SM.b.north - lat) / (SM.b.north - SM.b.south) * SM.h]; };
+    var mounts = MOUNTS.map(function (m) { var p = Q(m.lon, m.lat); return '<path class="mount" d="M' + (p[0] - 11) + ' ' + (p[1] + 6) + ' L' + p[0] + ' ' + (p[1] - 8) + ' L' + (p[0] + 11) + ' ' + (p[1] + 6) + ' Z"/>'; }).join('');
+    var rl = Q(126.90, 37.528);
+    var svg = '<svg viewBox="0 0 ' + SM.w + ' ' + SM.h + '" aria-hidden="true" focusable="false"><path class="xm-city" d="' + SM.outline + '"/><path class="xm-river" d="' + SM.river + '"/>' +
+      '<text class="river-label" x="' + rl[0] + '" y="' + rl[1] + '">한강</text>' + mounts + '<text class="xm-seoul-k" x="18" y="34">서울</text></svg>';
+    var marks = EX_ORDER.map(function (id) {
+      var v = VILLAGES[id], p = Q(v.lon, v.lat), d = EXPLORE[id];
+      return '<button type="button" class="xm-v v-' + id + (id === ex.id ? ' on' : '') + (id === 'sanggye' || id === 'jeongneung' ? ' to-left' : '') + '" data-v="' + id + '" aria-pressed="' + (id === ex.id) + '" style="left:' + (p[0] / SM.w * 100) + '%;top:' + (p[1] / SM.h * 100) + '%">' +
+        '<i></i><span><b>' + d.name + '</b><small>' + d.stage + '단계 · 사진 ' + photoCount(id) + '장</small></span></button>';
+    }).join('');
+    return '<div class="xm xm-seoul"><div class="xm-stage" style="aspect-ratio:' + SM.w + '/' + SM.h + '">' + svg + marks + '</div></div>';
+  }
+  function renderMap() {
+    if (!exMap) return;
+    exMap.innerHTML = seoulHTML();
+    exMap.querySelectorAll('.xm-v').forEach(function (b) { b.addEventListener('click', function () { selectVillage(b.dataset.v); }); });
+  }
+
+  /* ---------- 02 카드뉴스 ---------- */
+  function setupCards() {
+    var track = document.getElementById('cards-track'); if (!track) return;
+    track.innerHTML = CARDS.map(function (c, i) {
+      return '<li class="card" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + CARDS.length + '">' +
+        '<div class="card-ph"><img src="image/' + c.f + '" alt="" loading="lazy" decoding="async"><span class="card-stage s' + c.s + '">' + c.s + '단계 · ' + STAGES[c.s - 1].name + '</span></div>' +
+        '<div class="card-body"><h3>' + c.t + '</h3><p class="card-where">' + c.where + '</p><p class="card-p">' + c.p + '</p>' +
+        '<button type="button" class="card-go" data-k="' + i + '">사진 더 보기 →</button></div></li>';
+    }).join('');
+    track.querySelectorAll('.card-go').forEach(function (b) { b.addEventListener('click', function () { var c = CARDS[Number(b.dataset.k)]; selectVillage(c.v, c.z); goTo('explore'); }); });
+    var spacer = document.createElement('li'); spacer.className = 'card-spacer'; spacer.setAttribute('aria-hidden', 'true'); track.appendChild(spacer);
+    var cards = Array.prototype.slice.call(track.querySelectorAll('.card')), prev = document.getElementById('cards-prev'), next = document.getElementById('cards-next'), count = document.getElementById('cards-count');
+    function idx() { var best = 0, d = Infinity; cards.forEach(function (c, i) { var x = Math.abs(c.offsetLeft - cards[0].offsetLeft - track.scrollLeft); if (x < d) { d = x; best = i; } }); return best; }
+    function update() { var i = idx(); if (count) count.textContent = (i + 1) + ' / ' + cards.length; prev.disabled = track.scrollLeft < 4; next.disabled = i >= cards.length - 1; }
+    var target = 0, lastGo = 0;
+    function go(d) { var base = Date.now() - lastGo < 700 ? target : idx(); var i = Math.max(0, Math.min(cards.length - 1, base + d)); target = i; lastGo = Date.now(); track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: REDUCED ? 'auto' : 'smooth' }); }
+    prev.addEventListener('click', function () { go(-1); }); next.addEventListener('click', function () { go(1); });
+    track.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    // 마지막 카드까지 맨 앞으로 넘길 수 있게 끝에 빈 공간을 둔다
+    function pad() { var w = track.clientWidth - cards[0].offsetWidth - 16; spacer.style.flex = '0 0 ' + Math.max(0, w) + 'px'; update(); }
+    track.tabIndex = 0; pad(); window.addEventListener('resize', pad);
   }
   /* ================= 03 덧댄 흔적 (집 한 채 해부도, 사진은 정릉골) ================= */
   // 점(또는 재료 이름)을 누르면 사진 위 말풍선에 설명이 뜹니다. 모바일에서는 사진 바로 아래에 펼쳐집니다.
@@ -578,21 +642,18 @@
   }
   function setupMotion() {
     stagger('#stage-axis', 0.12); stagger('.status-tbl tbody', 0.08); stagger('#factor-cards', 0.1);
-    stagger('.people-box ul', 0.15); stagger('#origin-list', 0.08); stagger('.rel-strip', 0.07); stagger('#hp-layers', 0.06);
+    stagger('.people-box ul', 0.15); stagger('#origin-list', 0.08); stagger('.rel-strip', 0.07); stagger('#hp-layers', 0.06); stagger('#cards-track', 0.08);
     document.querySelectorAll('.photo-band, .closing-section').forEach(function (b) { onView(b, function () { b.classList.add('in'); }, 0.2); });
     var hero = document.querySelector('.hero-copy'); if (hero) requestAnimationFrame(function () { hero.classList.add('in'); });
   }
   // 모바일(700px 이하)에서는 세부 설명을 접고, 데스크톱에서는 항상 펼쳐 둔다
   function setupFolds() {
     var mq = window.matchMedia('(max-width:700px)');
-    var folds = document.querySelectorAll('details.mfold');
-    function apply() { folds.forEach(function (d) { if (mq.matches) d.removeAttribute('open'); else d.setAttribute('open', ''); }); }
+    // mfold: 모바일에서만 접는다 / fold-all: 모든 화면에서 접어 두고 눌러서 펼친다
+    function apply() { document.querySelectorAll('details.mfold:not(.fold-all)').forEach(function (d) { if (mq.matches) d.removeAttribute('open'); else d.setAttribute('open', ''); }); }
     apply();
     if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
-    document.querySelectorAll('.m-steps button').forEach(function (b) {
-      b.addEventListener('click', function () { selectVillage(b.dataset.v); setTimeout(function () { var ex = document.getElementById('explorer'); if (ex) ex.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }, 60); });
-    });
-    folds.forEach(function (d) { d.querySelector('summary').addEventListener('click', function (e) { if (!mq.matches) e.preventDefault(); }); });
+    document.addEventListener('click', function (e) { var sm = e.target.closest && e.target.closest('details.mfold:not(.fold-all) > summary'); if (sm && !mq.matches) e.preventDefault(); });
   }
   function drawStatus() {
     var box = document.getElementById('status-table'); if (!box) return;
@@ -611,7 +672,7 @@
     var box = document.getElementById('factor-cards'); if (!box) return;
     FACTORS.forEach(function (f, i) {
       var card = h('div', 'factor');
-      var btn = h('button', 'factor-q', '<span class="f-num">0' + (i + 1) + '</span><b>' + f.t + '</b><span class="f-q">' + f.q + '</span><span class="f-plus" aria-hidden="true">+</span>');
+      var btn = h('button', 'factor-q', '<span class="f-ic" aria-hidden="true">' + (f.ic || '') + '</span><b>' + f.t + '</b><span class="f-q">' + f.q + '</span><span class="f-plus" aria-hidden="true">+</span>');
       btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'factor-a-' + i);
       var ans = h('div', 'factor-a', '<p>' + f.a + '</p><p class="f-links">' + f.v.map(function (v) { return '<button type="button" data-v="' + v + '">' + EXPLORE[v].name + ' 보기 →</button>'; }).join('') + '</p>');
       ans.id = 'factor-a-' + i; ans.hidden = true;
@@ -668,7 +729,7 @@
   drawMap(); drawOriginList(); drawPeriods(); autoStartRoute();
   setupExplorer();
   setupHouse();
-  drawAxis(); drawStatus(); drawPromises(); setupPromiseUI(); drawFactors(); setupFolds(); setupMotion();
+  drawAxis(); drawStatus(); drawPromises(); setupPromiseUI(); drawFactors(); setupFolds(); setupCards(); setupMotion();
   drawCompare();
   reveal(); progressAndNav();
 })();
