@@ -3,7 +3,7 @@
   /* 팔레트: 차가운 오프화이트 바탕 + 잉크색 + 강조색 하나(벽돌)·보조색 하나(슬레이트) */
   /* 팔레트(지정): #F6F0D7 크림 · #C5D89D 연두 · #89986D 올리브 · #3B4953 슬레이트. 글자용 올리브는 대비 4.5:1을 위해 #5e6b47로 낮춤 */
   --cream:#F6F0D7;--green:#C5D89D;--olive:#89986D;--slate:#3B4953;--olive-ink:#5e6b47;
-  --paper:#F6F0D7;--paper-2:#EFE8CB;--paper-3:#E5DDBB;--ink:#3B4953;--muted:#5d665e;--line:#DCD3AE;
+  --paper:#FAF7EA;--paper-2:#F4F0DF;--paper-3:#EBE5CE;--ink:#3B4953;--muted:#5d665e;--line:#E3DCC2;
   --far:#3B4953;      /* 멀리(서울·도시) — 슬레이트 */
   --near:#5e6b47;     /* 가까이(집·삶) — 올리브 */
   /* 단계: 철거(짙은 벽돌) → 보전(슬레이트)로 이어지는 한 줄 */
@@ -34,7 +34,7 @@ mark.verify{background:var(--verify);color:inherit;padding:0 .2em;border-radius:
 .draft-banner span{margin-left:8px;background:var(--verify);color:var(--ink);padding:1px 6px;border-radius:999px}
 
 /* 상단 */
-.masthead{height:64px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gutter);background:rgba(246,240,215,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.masthead{height:64px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gutter);background:rgba(250,247,234,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 .brand{font-size:22px;font-weight:800;letter-spacing:-.07em;white-space:nowrap}
 .brand>span{font-weight:400}
 .brand small{font:8px var(--mono);letter-spacing:.08em;margin-left:10px;padding-left:10px;border-left:1px solid var(--line);vertical-align:middle}
