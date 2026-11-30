@@ -235,15 +235,12 @@
       var L = labelAt(p, m.label, 18);
       el('text', { class: 'mount-label', x: L.x, y: m.label === 'above' ? p[1] - 14 : L.y, 'text-anchor': L.a }, svg).textContent = m.name;
     });
-    var defs = el('defs', {}, svg), mk = el('marker', { id: 'route-arrow', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' }, defs);
-    el('path', { d: 'M0 0 L10 5 L0 10 z', class: 'route-arrow' }, mk);
     ROUTES.forEach(function (r) {
       var a = P(VILLAGES[r.to].lon, VILLAGES[r.to].lat), b = P(ORIGINS[r.from].lon, ORIGINS[r.from].lat);
       var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
-      // 옛 판자촌(b)에서 마을(a)로 그린다. 화살촉이 마을 점에 가리지 않게 끝을 조금 당긴다.
-      var cx = mx - dy * 0.22, cy = my + dx * 0.22, ux = a[0] - cx, uy = a[1] - cy, ul = Math.sqrt(ux * ux + uy * uy) || 1;
-      var ex = a[0] - ux / ul * 13, ey = a[1] - uy / ul * 13;
-      routeEls.push({ r: r, el: el('path', { class: 'route' + (r.dashed ? ' dashed' : ''), 'marker-end': 'url(#route-arrow)', d: 'M' + b[0] + ' ' + b[1] + ' Q' + cx + ' ' + cy + ' ' + ex + ' ' + ey }, svg) });
+      // 옛 판자촌(b)에서 마을(a)로 그린다.
+      var cx = mx - dy * 0.22, cy = my + dx * 0.22;
+      routeEls.push({ r: r, el: el('path', { class: 'route' + (r.dashed ? ' dashed' : ''), d: 'M' + b[0] + ' ' + b[1] + ' Q' + cx + ' ' + cy + ' ' + a[0] + ' ' + a[1] }, svg) });
     });
     Object.keys(ORIGINS).forEach(function (k) {
       var o = ORIGINS[k], p = P(o.lon, o.lat), g = el('g', { class: 'origin' }, svg);
