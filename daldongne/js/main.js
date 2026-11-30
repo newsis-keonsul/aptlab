@@ -28,7 +28,7 @@
   var ROUTES = [
     { from: 'cheonggye', to: 'baeksa', p: ['1960'] }, { from: 'yeongdeungpo', to: 'baeksa', p: ['1960'] }, { from: 'yongsan', to: 'baeksa', p: ['1960'] },
     { from: 'cheonggye', to: 'jeongneung', p: ['1960', '1970'] },
-    { from: 'cheongnyangni', to: 'sanggye', p: ['1960'] }, { from: 'wangsimni', to: 'sanggye', p: ['1960'] },
+    { from: 'cheongnyangni', to: 'sanggye', p: ['1960'], dashed: true }, { from: 'wangsimni', to: 'sanggye', p: ['1960'], dashed: true },
     { from: 'mapo', to: 'sanggye', p: ['1960'], dashed: true }, { from: 'cheonggye', to: 'sanggye', p: ['1960'], dashed: true },
     { from: 'gaepo', to: 'guryong', p: ['1988'] }
   ];
@@ -37,7 +37,7 @@
     { id: '1960', label: '1960년대', sub: '도심 개발', villages: ['baeksa', 'sanggye', 'jeongneung'], cap: '청계천·영등포·용산·청량리·왕십리 일대 판자촌이 철거되던 시기다. 이곳 주민들이 불암산과 북한산 자락으로 옮겨 가 마을을 이뤘다. 백사마을은 1967년 철거민 거주지로 조성됐다.' },
     { id: '1970', label: '1970년대', sub: '이주정착촌', villages: ['jeongneung', 'sanggye'], cap: '정릉골은 1960~70년대 청계천·북아현동 일대 판자촌 철거로 옮겨 온 사람들이 모여 형성됐다. 상계1구역도 철거민 이주정착촌으로, 정착 시기는 1960년대 말과 1970년대로 자료마다 다르다.' },
     { id: '1988', label: '1980년대', sub: '강남 개발', villages: ['guryong'], cap: '구룡마을은 1980년대 강남 개발 과정에서 철거민 등이 구룡산 아래에 모여 형성한 무허가 주거지다.' },
-    { id: '2000', label: '2000년대', sub: '뉴타운', villages: ['sanggye'], routes: [], cap: '2005년 상계뉴타운이 출범하며 희망촌과 상계3구역도 함께 개발이 추진됐다. 2014년 주민 찬성으로 이 사업은 해지됐고, 상계3구역은 2021년부터 공공재개발로 다시 추진됐다. 희망촌과의 연계 개발은 무산됐다.' },
+    { id: '2000', label: '2000년대', sub: '뉴타운', villages: ['sanggye'], routes: [], cap: '2005년 상계뉴타운이 출범하며 희망촌과 상계3구역도 함께 개발이 추진됐다. 2014년 뉴타운에서 해제됐고, 상계3구역은 2021년부터 공공재개발로 다시 추진됐다. 희망촌과의 연계 개발은 무산됐다.' },
     { id: 'now', label: '지금', sub: '다시 재개발', villages: ORDER, routes: [], cap: '철거와 이주 속에서 생겨난 마을들이 지금은 저마다 다른 길을 가고 있다. 재개발이 끝난 곳도, 사업이 정해지지 않은 채 생활이 이어지는 곳도 있다.' }
   ];
   var MOUNTS = [
