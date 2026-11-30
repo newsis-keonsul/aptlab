@@ -371,7 +371,12 @@
     if (pv) pv.addEventListener('click', function () { step(-1); });
     if (nx) nx.addEventListener('click', function () { step(1); });
     exMedia.querySelectorAll('.ex-dots button').forEach(function (b) { b.addEventListener('click', function () { ex.i = Number(b.dataset.k); renderMedia(); }); });
-    var cur = exMedia.querySelector('.ex-dots [aria-current="true"]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // 썸네일 줄만 가로로 맞춘다(페이지 전체가 이 위치로 내려가지 않게)
+    var cur = exMedia.querySelector('.ex-dots [aria-current="true"]'), strip = exMedia.querySelector('.ex-dots');
+    if (cur && strip) {
+      var li = cur.parentNode, l = li.offsetLeft - strip.offsetLeft, r = l + li.offsetWidth;
+      if (l < strip.scrollLeft) strip.scrollLeft = l; else if (r > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = r - strip.clientWidth;
+    }
   }
   function step(d) { var list = currentList(); if (list.length < 2) return; ex.i = (ex.i + d + list.length) % list.length; renderMedia(); }
   function stopVideos() { exMedia.querySelectorAll('video').forEach(function (v) { v.pause(); }); }
@@ -648,6 +653,8 @@
     update();
   }
 
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) window.scrollTo(0, 0);
   setupHeroVideo();
   drawMap(); drawOriginList(); drawPeriods(); autoStartRoute();
   setupExplorer();
