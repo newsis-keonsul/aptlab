@@ -42,9 +42,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261130-49">
+  <link rel="stylesheet" href="css/style.css?v=20261130-64">
   <script src="js/seoul-outline.js?v=20261130-1" defer></script>
-  <script src="js/main.js?v=20261130-51" defer></script>
+  <script src="js/main.js?v=20261130-57" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#story">본문으로 바로가기</a>
@@ -81,6 +81,31 @@
       </div>
     </section>
 
+    <!-- 달동네와 판자촌: 표지 바로 아래 개념 상자 -->
+    <section class="define-band" id="define" aria-labelledby="define-title">
+      <div class="db-inner">
+        <p class="db-k">먼저, 용어부터</p>
+        <h2 id="define-title" class="db-title">‘달동네’와 ‘판자촌’은 어떻게 다른가</h2>
+        <p class="db-lead">달동네는 법률이나 행정통계의 주거지 분류가 아니다.</p>
+        <div class="db-row">
+          <article class="db-card db-pan">
+            <p class="db-tag">판자촌</p>
+            <p class="db-text">판잣집이 모여 있는 동네. 취재한 네 마을은 모두 판잣집에서 출발했다.</p>
+            <p class="db-sub">지금도 판잣집이 모여 있는 곳</p>
+            <p class="db-chips"><button type="button" data-v="guryong">구룡마을 →</button></p>
+          </article>
+          <div class="db-arrow" aria-hidden="true"><svg viewBox="0 0 120 40"><path class="db-line" d="M4 20H108"/><path class="db-head" d="M100 11l10 9-10 9"/></svg><span>집을 고치고 덧대며</span></div>
+          <article class="db-card db-dal">
+            <p class="db-tag">달동네</p>
+            <p class="db-text">산비탈이나 고지대에 형성됐거나 커진 주거지. 주민들이 직접 짓고 고쳐 온 집과 좁은 골목, 오래된 주거 환경이 남아 있다. 이 기사에서는 편집상 주제어로 쓴다.</p>
+            <p class="db-sub">판잣집에서 출발해 달동네가 된 곳</p>
+            <p class="db-chips"><button type="button" data-v="sanggye">희망촌 →</button><button type="button" data-v="jeongneung">정릉골 →</button><button type="button" data-v="baeksa">백사마을 →</button></p>
+          </article>
+        </div>
+        <p class="db-note">취재진이 직접 찾은 곳을 중심으로 구성했다. 마을별 기준일은 03 사진 지도의 ‘마을 정보 보기’에 적었다.</p>
+      </div>
+    </section>
+
     <!-- 01 나란히 보기 (비교 슬라이더). 사진 쌍은 js/main.js의 COMPARES에서 수정합니다. -->
     <section class="section near-section" id="then" aria-labelledby="then-title">
       <div class="section-marker"><span>01 · 비교</span><span>SIDE BY SIDE</span></div>
@@ -99,11 +124,6 @@
         <p class="compare-caption" id="cmp-caption"></p>
       </div>
       <p class="hint"><span>가운데 손잡이를 좌우로 밀어 비교한다.</span></p>
-      <details class="define-box">
-        <summary>‘달동네’와 ‘판자촌’은 어떻게 다른가</summary>
-        <p>달동네는 법률이나 행정통계의 주거지 분류가 아니다. 이 기사에서는 도시화 과정에서 산비탈이나 고지대에 형성됐거나 커진 주거지로, 주민들이 직접 짓고 고쳐 온 집과 좁은 골목, 오래된 주거 환경이 남아 있는 곳을 가리키는 편집상 주제어로 쓴다. 지금도 판자촌이라 부를 수 있는 곳은 구룡마을이고, 나머지는 판잣집에서 출발해 달동네가 된 마을로 본다.</p>
-        <p class="small">취재진이 직접 찾은 곳을 중심으로 구성했다. 마을별 기준일은 03 사진 지도의 ‘마을 정보 보기’에 적었다.</p>
-      </details>
     </section>
 
     <!-- 02 네 마을의 현재: 카드뉴스. 카드 내용은 js/main.js의 CARDS에서 수정합니다. -->
@@ -126,12 +146,13 @@
       <h2 id="explore-title" class="reveal">사진 속 장소 찾기</h2>
       <p class="body-copy reveal">지도에서 마을을 누르면 그 마을의 사진이 나온다.</p>
       <div class="explorer" id="explorer">
-        <div class="ex-tabs" role="tablist" aria-label="마을 선택" id="ex-tabs"></div>
-        <div class="ex-map" id="ex-map"></div>
+        <div class="ex-left">
+          <div class="ex-tabs" role="tablist" aria-label="마을 선택" id="ex-tabs"></div>
+          <div class="ex-map" id="ex-map"></div>
+        </div>
         <div class="ex-media" id="ex-media" aria-live="polite"></div>
         <div class="ex-info" id="ex-info"></div>
       </div>
-      <p class="note">지도의 서울 경계·한강 © OpenStreetMap 기여자. 마을 위치는 대략적이다.</p>
     </section>
 
     <!-- 전폭 사진 구간 1 -->
@@ -157,10 +178,7 @@
         <div class="route-side">
           <div class="period-band" role="group" aria-label="시기 선택" id="period-band"></div>
           <div class="period-viewport"><p class="period-caption" id="period-caption" aria-live="polite"></p></div>
-          <details class="mfold fold-all">
-            <summary>마을별 이동 경로 자세히 보기</summary>
-            <dl class="origin-list" id="origin-list"></dl>
-          </details>
+          <dl class="origin-list" id="origin-list"></dl>
         </div>
       </div>
     </section>
@@ -216,7 +234,7 @@
       <div class="stage-part" aria-labelledby="part-promise">
         <h3 class="part-title" id="part-promise">마을별 정비사업의 주요 시점과 현재 계획</h3>
         <details class="mfold fold-all pc-fold">
-        <summary>시간표 보기 (구역 지정부터 입주까지)</summary>
+        <summary class="pc-sum"><span class="pc-sum-ic" aria-hidden="true"><svg viewBox="0 0 64 40"><path d="M4 20h56"/><circle cx="10" cy="20" r="4.5" class="f"/><circle cx="26" cy="20" r="4.5" class="f"/><circle cx="42" cy="20" r="4.5" class="f"/><circle cx="56" cy="20" r="4.5"/><path d="M33 4v32" stroke-dasharray="3 3"/></svg></span><span class="pc-sum-t"><b>시간표 펼쳐 보기</b><small>구역 지정 · 조합 인가 · 이주 · 착공 · 입주 — 5곳</small></span></summary>
         <div class="pc-filter" id="pc-filter" role="group" aria-label="시간표에서 볼 항목">
           <button type="button" data-f="all" aria-pressed="true">전체</button>
           <button type="button" data-f="fact" aria-pressed="false">확정된 사실만</button>
@@ -243,9 +261,11 @@
         <p>정비사업을 앞둔 마을에서 주민들의 선택은 한 가지가 아니다. 새 아파트를 기다리는 사람도, 임시 거처로 옮겼다 돌아오려는 사람도, 보상 문제로 떠나지 못한 사람도 있다.</p>
         <ul>
           <li><p><b>백사마을</b> 주민대표회의는 이주와 철거가 모두 끝났다고 밝혔고, 공사 현장 인근에 착공을 축하하는 현수막을 내걸었다.</p>
-            <details class="mfold mfold-in" open><summary>주민대표회의 위원장의 말</summary><p>주민대표회의 위원장은 “하루빨리 재개발이 이뤄져 편안한 주거 환경에서 살 수 있기를 주민 모두가 바라고 있다”고 말했다.</p></details></li>
+            <details class="mfold mfold-in" open><summary>주민대표회의 위원장의 말</summary><p>주민대표회의 위원장은 “하루빨리 재개발이 이뤄져 편안한 주거 환경에서 살 수 있기를 주민 모두가 바라고 있다”고 말했다.</p></details>
+            <a class="pb-link" href="https://www.newsis.com/view/NISX20261123_0003879469" target="_blank" rel="noopener">기사 보기 · 김명현 인턴기자 →</a></li>
           <li><p><b>구룡마을</b>에서는 SH 자료 기준 기존 거주 1,107세대 가운데 87세대가 아직 이주하지 않았다.</p>
-            <details class="mfold mfold-in" open><summary>재정착 계획과 SH 지원 기준</summary><p>임시 이주 주택으로 옮겼다가 재개발이 끝나면 다시 정착하겠다는 주민이 있는 반면, 보상금으로는 갈 곳이 없다며 남아 있는 주민도 있다. SH는 임시 이주 주택의 임대보증금을 면제하고 자격에 따라 월 임대료를 60~100% 감면한다. 목재·패널·비닐 등으로 지은 거주지는 비주택으로 보고 분양주택 공급 대상에서 제외했다.</p></details></li>
+            <details class="mfold mfold-in" open><summary>재정착 계획과 SH 지원 기준</summary><p>임시 이주 주택으로 옮겼다가 재개발이 끝나면 다시 정착하겠다는 주민이 있는 반면, 보상금으로는 갈 곳이 없다며 남아 있는 주민도 있다. SH는 임시 이주 주택의 임대보증금을 면제하고 자격에 따라 월 임대료를 60~100% 감면한다. 목재·패널·비닐 등으로 지은 거주지는 비주택으로 보고 분양주택 공급 대상에서 제외했다.</p></details>
+            <a class="pb-link" href="https://www.newsis.com/view/NISX20261117_0003872143" target="_blank" rel="noopener">기사 보기 · 이소현 인턴기자 →</a></li>
         </ul>
         <p class="note">이주한 주민의 거처와 재정착 규모에 대한 공개 통계는 확인되지 않았다.</p>
       </div>
@@ -284,7 +304,7 @@
         <div><dt>취재</dt><dd>김명현 인턴기자</dd></div>
         <div><dt>자료</dt><dd>뉴시스 보도(2024.8.18 · 2026.9.9 · 2026.9.18 · 2026.11.11~24)</dd></div>
         <div><dt>사진·영상</dt><dd>김명현 인턴기자(백사마을·정릉골·희망촌·상계1구역, 2026.11), 이소현 인턴기자(구룡마을, 2026.11) 촬영 / 뉴시스</dd></div>
-        <div><dt>지도</dt><dd>서울 경계·한강 © OpenStreetMap 기여자</dd></div>
+        <div><dt>지도</dt><dd>서울 경계·한강 © OpenStreetMap 기여자 · 마을 위치는 대략적이다</dd></div>
         <div><dt>제작</dt><dd>APTLAB · 비주얼 뉴시스</dd></div>
         <div><dt>기준일</dt><dd>마을 현황은 현장 취재(2026.11)와 각 항목에 적은 기준일 기준</dd></div>
       </dl>

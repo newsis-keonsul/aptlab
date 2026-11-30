@@ -80,6 +80,8 @@
     ],
     guryong: [
       { f: 'guryong-24.jpg', c: '구룡산 아래 자리 잡은 마을.', a: '구룡산 아래 낮은 집들' },
+      { f: 'guryong-door.jpg', c: '판자와 골함석으로 짓고 고쳐 온 집. 문 옆에 소화기함이 걸려 있다.', a: '판자와 골함석, 천막으로 지붕과 벽을 덧댄 구룡마을의 집' },
+      { f: 'guryong-jars.jpg', c: '숲 가장자리의 집. 지붕을 방수포로 덮고 집 앞에 장독을 놓았다.', a: '방수포를 덮은 지붕과 장독이 놓인 구룡마을의 집' },
       { f: 'guryong-21.jpg', c: '천막과 판자로 지은 집들이 길을 따라 늘어서 있다. 벽에 적힌 번호는 가렸다.', a: '천막 지붕 집들이 이어진 길' },
       { f: 'guryong-path.jpg', c: '길가에 쌓인 연탄재.', a: '흙길 옆 연탄재와 판잣집' },
       { f: 'guryong-yeontan.jpg', c: '숲 가장자리에 모아 둔 연탄재.', a: '수북이 쌓인 연탄재' },
@@ -181,15 +183,18 @@
   ];
 
   var COMPARES = [
-    { tab: '비워진 마을 ↔ 사라진 마을', before: { f: 'jeongneung-hill.jpg', label: '정릉골 · 2026.11', alt: '언덕을 따라 붉은 기와지붕과 슬레이트 지붕 집들이 남아 있는 정릉골. 앞쪽으로 전신주와 녹슨 컨테이너가 보인다' },
+    { tab: '비워진 마을 ↔ 사라진 마을', bv: 'jeongneung', av: 'baeksa', before: { f: 'jeongneung-hill.jpg', label: '정릉골 · 2026.11', alt: '언덕을 따라 붉은 기와지붕과 슬레이트 지붕 집들이 남아 있는 정릉골. 앞쪽으로 전신주와 녹슨 컨테이너가 보인다' },
       after: 'baeksa-0522.jpg', afterLabel: '백사마을 · 2026.11', afterAlt: '흙이 드러난 백사마을 부지',
       cap: '왼쪽 정릉골(3단계 · 비워진)은 주민 대부분이 이주했지만 집은 남아 있다. 오른쪽 백사마을(4단계 · 사라진)은 2025년 말 철거가 끝나 흙이 드러났다.' },
-    { tab: '마을 길 ↔ 공사장 길', before: { f: 'jeongneung-0668.jpg', label: '정릉골 골목 · 2026.11', alt: '정릉골 비탈 골목' },
+    { tab: '마을 길 ↔ 공사장 길', bv: 'jeongneung', av: 'baeksa', before: { f: 'jeongneung-0668.jpg', label: '정릉골 골목 · 2026.11', alt: '정릉골 비탈 골목' },
       after: 'baeksa-0506.jpg', afterLabel: '백사마을 진입로 · 2026.11', afterAlt: '가림막 사이 공사장 진입로',
       cap: '왼쪽은 집 사이로 난 정릉골(3단계 · 비워진)의 비탈길, 오른쪽은 마을이 헐린 뒤 가림막 사이로 난 백사마을(4단계 · 사라진)의 공사장 진입로다.' },
-    { tab: '남은 지붕 ↔ 사라진 지붕', before: { f: 'huimang-0784.jpg', label: '희망촌 · 2026.11', alt: '방수포와 타이어가 얹힌 희망촌 지붕들' },
+    { tab: '남은 지붕 ↔ 사라진 지붕', bv: 'sanggye', bz: 'zh', av: 'baeksa', before: { f: 'huimang-0784.jpg', label: '희망촌 · 2026.11', alt: '방수포와 타이어가 얹힌 희망촌 지붕들' },
       after: 'baeksa-0555.jpg', afterLabel: '백사마을 · 2026.11', afterAlt: '흙이 드러난 부지의 굴착기',
-      cap: '왼쪽은 상계3구역 재개발에서 빠진 채 지붕마다 방수포와 타이어를 얹은 희망촌(1단계 · 멈춰 있는), 오른쪽은 지붕이 모두 사라진 백사마을(4단계 · 사라진)이다.' }
+      cap: '왼쪽은 상계3구역 재개발에서 빠진 채 지붕마다 방수포와 타이어를 얹은 희망촌(1단계 · 멈춰 있는), 오른쪽은 지붕이 모두 사라진 백사마을(4단계 · 사라진)이다.' },
+    { tab: '판잣집 ↔ 빈 언덕', bv: 'guryong', av: 'baeksa', before: { f: 'guryong-door.jpg', label: '구룡마을', alt: '판자와 골함석, 천막으로 지붕과 벽을 덧댄 구룡마을의 집' },
+      after: 'baeksa-0514.jpg', afterLabel: '백사마을 · 2026.11', afterAlt: '교회 첨탑 뒤 흙빛 언덕',
+      cap: '왼쪽은 판자와 골함석으로 짓고 고쳐 온 구룡마을(2단계 · 비워지는)의 집, 오른쪽은 집들이 헐린 뒤 흙이 드러난 백사마을(4단계 · 사라진)의 언덕이다.' }
   ];
 
   // 02 네 마을의 현재: 카드뉴스 (사진 · 제목 · 짧은 문장 1~2개). 자세한 정보는 03 사진 지도에서.
@@ -366,11 +371,15 @@
     var media = it.v
       ? '<video src="image/' + it.v + '" poster="image/' + it.poster + '" muted loop playsinline autoplay aria-label="' + it.a + '"></video>'
       : '<img src="image/' + it.f + '" alt="' + it.a + '" decoding="async"' + (it.tall ? ' class="contain"' : '') + '>';
-    exMedia.innerHTML = '<div class="ex-frame">' + media +
+    exMedia.innerHTML = '<div class="ex-frame">' + media + infoOverlay() +
       (list.length > 1 ? '<button type="button" class="ex-nav prev" aria-label="이전 사진">‹</button><button type="button" class="ex-nav next" aria-label="다음 사진">›</button>' : '') +
-      '<span class="ex-count">' + (ex.i + 1) + ' / ' + list.length + (it.v ? ' · 영상' : '') + '</span></div>' +
+      '<span class="ex-count">' + (ex.i + 1) + ' / ' + list.length + (it.v ? ' · 영상' : '') + '</span>' + (it.v ? '' : '<button type="button" class="ex-zoom" aria-label="사진 크게 보기">⤢ 크게 보기</button>') + '</div>' +
       '<p class="ex-cap">' + it.c + '</p>' + locLine(it) +
       '<ol class="ex-dots" aria-label="사진 목록">' + list.map(function (x, k) { return '<li><button type="button" data-k="' + k + '" aria-label="' + (k + 1) + '번' + (x.v ? ' 영상' : ' 사진') + '"' + (k === ex.i ? ' aria-current="true"' : '') + '><img src="image/' + (x.v ? x.poster : x.f) + '" alt="" loading="lazy" decoding="async"></button></li>'; }).join('') + '</ol>';
+    var zoomOpen = function () { var photos = list.filter(function (x) { return !x.v; }); openLightbox(photos.map(function (x) { return { src: 'image/' + x.f, cap: x.c, alt: x.a }; }), Math.max(0, photos.indexOf(it))); };
+    var zb = exMedia.querySelector('.ex-zoom'); if (zb) zb.addEventListener('click', zoomOpen);
+    var fimg = exMedia.querySelector('.ex-frame > img'); if (fimg) fimg.addEventListener('click', zoomOpen);
+    exMedia.querySelectorAll('.zone-chips button').forEach(function (b) { b.addEventListener('click', function () { ex.zone = b.dataset.z; ex.i = 0; renderMedia(); renderInfo(); }); });
     var vid = exMedia.querySelector('video'); if (vid && REDUCED) { vid.removeAttribute('autoplay'); vid.controls = true; }
     if (vid && !REDUCED) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
     var pv = exMedia.querySelector('.prev'), nx = exMedia.querySelector('.next');
@@ -386,21 +395,26 @@
   }
   function step(d) { var list = currentList(); if (list.length < 2) return; ex.i = (ex.i + d + list.length) % list.length; renderMedia(); }
   function stopVideos() { exMedia.querySelectorAll('video').forEach(function (v) { v.pause(); }); }
-  function renderInfo() {
+  // 사진 위에 얹는 마을 이름·단계·설명(구역 선택 포함)
+  function infoOverlay() {
     var d = EXPLORE[ex.id];
-    var badge = d.stage ? '<span class="ex-stage' + (d.stage <= 2 ? ' light' : '') + '" style="background:' + STAGE_COLOR[d.stage] + '">' + d.stage + '단계 · ' + d.stageName + '</span>' : '<span class="ex-stage mixed">구역마다 다른 시간</span>';
-    var html = badge + '<h3>' + d.name + '</h3><p class="ex-where">' + d.where + '</p><p class="ex-lead">' + d.lead + '</p>';
-    var more = '';
+    var badge = d.stage ? '<span class="ex-stage' + (d.stage <= 2 ? ' light' : '') + '" style="background:' + STAGE_COLOR[d.stage] + '">' + d.stage + '단계 · ' + d.stageName + '</span>' : '';
+    var html = '<div class="ex-ov">' + badge + '<h3>' + d.name + '</h3><p class="ex-where">' + d.where + '</p><p class="ex-lead">' + d.lead + '</p>';
     if (d.zones) {
       var z = zoneOf();
       html += '<div class="zone-chips" role="group" aria-label="구역 선택">' + d.zones.map(function (x) { return '<button type="button" data-z="' + x.id + '" aria-pressed="' + (x.id === z.id) + '"><i style="background:' + STAGE_COLOR[x.s] + '"></i>' + x.t + '</button>'; }).join('') + '</div>';
-      more += '<p class="zone-text"><b>' + z.t + ' · ' + z.s + '단계</b> ' + z.text + '</p>';
     }
+    return html + '</div>';
+  }
+  // 사진 아래 '마을 정보 보기'(규모·경과·기준일)
+  function renderInfo() {
+    var d = EXPLORE[ex.id], more = '';
+    if (d.zones) { var z = zoneOf(); more += '<p class="zone-text"><b>' + z.t + ' · ' + z.s + '단계</b> ' + z.text + '</p>'; }
     more += '<dl class="ex-facts">' + d.facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>';
     if (d.src) more += '<p class="ex-src">기준: ' + d.src + '</p>';
-    html += '<details class="mfold fold-all ex-more"><summary>마을 정보 보기 (규모·경과·기준일)</summary>' + more + '</details>';
-    exInfo.innerHTML = html;
-    exInfo.querySelectorAll('.zone-chips button').forEach(function (b) { b.addEventListener('click', function () { ex.zone = b.dataset.z; ex.i = 0; renderMedia(); renderInfo(); }); });
+    var wasOpen = exInfo.querySelector('.ex-more') && exInfo.querySelector('.ex-more').open && exInfo.dataset.v === ex.id;
+    exInfo.innerHTML = '<details class="mfold fold-all ex-more"' + (wasOpen ? ' open' : '') + '><summary>' + d.name + ' 정보 보기 (규모·경과·기준일)</summary>' + more + '</details>';
+    exInfo.dataset.v = ex.id;
   }
   function isNarrow() { return window.matchMedia('(max-width:700px)').matches; }
 
@@ -421,10 +435,10 @@
       '<text class="river-label" x="' + rl[0] + '" y="' + rl[1] + '">한강</text>' + mounts + '<text class="xm-seoul-k" x="18" y="34">서울</text></svg>';
     var marks = EX_ORDER.map(function (id) {
       var v = VILLAGES[id], p = Q(v.lon, v.lat), d = EXPLORE[id];
-      return '<button type="button" class="xm-v v-' + id + (id === ex.id ? ' on' : '') + (id === 'sanggye' || id === 'jeongneung' ? ' to-left' : '') + '" data-v="' + id + '" aria-pressed="' + (id === ex.id) + '" style="left:' + (p[0] / SM.w * 100) + '%;top:' + (p[1] / SM.h * 100) + '%">' +
+      return '<button type="button" class="xm-v v-' + id + (id === ex.id ? ' on' : '') + ' to-left' + '" data-v="' + id + '" aria-pressed="' + (id === ex.id) + '" style="left:' + (p[0] / SM.w * 100) + '%;top:' + (p[1] / SM.h * 100) + '%">' +
         '<i></i><span><b>' + d.name + '</b><small>' + d.stage + '단계 · 사진 ' + photoCount(id) + '장</small></span></button>';
     }).join('');
-    return '<div class="xm xm-seoul"><div class="xm-stage" style="aspect-ratio:' + SM.w + '/' + SM.h + '">' + svg + marks + '</div></div>';
+    return '<div class="xm xm-seoul"><div class="xm-stage" style="aspect-ratio:' + SM.w + '/' + SM.h + '">' + svg + marks + '<span class="xm-attr">© OpenStreetMap</span></div></div>';
   }
   function renderMap() {
     if (!exMap) return;
@@ -433,6 +447,73 @@
   }
 
   /* ---------- 02 카드뉴스 ---------- */
+  // 표지 아래 용어 상자: 화면에 들어오면 카드·화살표가 차례로 나타난다. 마을 이름을 누르면 03 사진 지도로
+  function setupDefine() {
+    var band = document.getElementById('define'); if (!band) return;
+    band.querySelectorAll('.db-chips button').forEach(function (b) { b.addEventListener('click', function () { selectVillage(b.dataset.v); goTo('explore'); }); });
+    onView(band, function () { band.classList.add('in'); }, 0.3);
+  }
+  /* ---------- 사진 크게 보기 ---------- */
+  var lb = null, lbList = [], lbI = 0, lbBack = null;
+  function buildLightbox() {
+    lb = h('div', 'lb'); lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', '사진 크게 보기'); lb.hidden = true;
+    lb.innerHTML = '<button type="button" class="lb-close" aria-label="닫기">×</button>' +
+      '<button type="button" class="lb-nav lb-prev" aria-label="이전 사진">‹</button>' +
+      '<figure class="lb-fig"><img alt=""><figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption></figure>' +
+      '<button type="button" class="lb-nav lb-next" aria-label="다음 사진">›</button>';
+    document.body.appendChild(lb);
+    lb.querySelector('.lb-close').addEventListener('click', closeLightbox);
+    lb.querySelector('.lb-prev').addEventListener('click', function () { lbStep(-1); });
+    lb.querySelector('.lb-next').addEventListener('click', function () { lbStep(1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb || lb.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') lbStep(1);
+      else if (e.key === 'ArrowLeft') lbStep(-1);
+      else if (e.key === 'Tab') { var f = Array.prototype.filter.call(lb.querySelectorAll('button'), function (b) { return b.offsetParent; }); var k = f.indexOf(document.activeElement); e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) lbStep(dx < 0 ? 1 : -1); x0 = null; });
+  }
+  function lbShow() {
+    var it = lbList[lbI], img = lb.querySelector('img');
+    img.src = it.src; img.alt = it.alt || '';
+    lb.querySelector('.lb-cap').textContent = it.cap ? it.cap.replace(/<[^>]+>/g, '') : '';
+    lb.querySelector('.lb-count').textContent = lbList.length > 1 ? (lbI + 1) + ' / ' + lbList.length : '';
+    lb.querySelectorAll('.lb-nav').forEach(function (b) { b.hidden = lbList.length < 2; });
+  }
+  function lbStep(d) { if (lbList.length < 2) return; lbI = (lbI + d + lbList.length) % lbList.length; lbShow(); }
+  function openLightbox(list, i) {
+    if (!list.length) return;
+    if (!lb) buildLightbox();
+    lbList = list; lbI = i || 0; lbBack = document.activeElement;
+    lbShow(); lb.hidden = false; document.documentElement.classList.add('lb-open');
+    requestAnimationFrame(function () { lb.classList.add('on'); });
+    lb.querySelector('.lb-close').focus();
+  }
+  function closeLightbox() {
+    if (!lb || lb.hidden) return;
+    lb.classList.remove('on'); lb.hidden = true; document.documentElement.classList.remove('lb-open');
+    if (lbBack && lbBack.focus) lbBack.focus();
+  }
+  // 본문의 전폭 사진·카드 사진도 눌러서 크게 본다
+  function setupZoomables() {
+    document.querySelectorAll('.photo-band img, .closing-bg, .house-figure img').forEach(function (img) {
+      if (img.closest('.house-stage')) return;
+      var fig = img.closest('figure, section'), cap = fig && fig.querySelector('figcaption, .closing-cap');
+      img.classList.add('zoomable'); img.setAttribute('tabindex', '0'); img.setAttribute('role', 'button'); img.setAttribute('aria-label', '사진 크게 보기: ' + (img.alt || ''));
+      var go = function () { openLightbox([{ src: img.getAttribute('src'), alt: img.alt, cap: cap ? cap.textContent.trim() : '' }], 0); };
+      img.addEventListener('click', go);
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    document.querySelectorAll('.card-ph img').forEach(function (img, i) {
+      var c = CARDS[i]; if (!c) return;
+      img.classList.add('zoomable');
+      img.addEventListener('click', function () { openLightbox([{ src: img.getAttribute('src'), alt: img.alt, cap: c.t + ' · ' + c.where }], 0); });
+    });
+  }
   function setupCards() {
     var track = document.getElementById('cards-track'); if (!track) return;
     track.innerHTML = CARDS.map(function (c, i) {
@@ -442,18 +523,15 @@
         '<button type="button" class="card-go" data-k="' + i + '">사진 더 보기 →</button></div></li>';
     }).join('');
     track.querySelectorAll('.card-go').forEach(function (b) { b.addEventListener('click', function () { var c = CARDS[Number(b.dataset.k)]; selectVillage(c.v, c.z); goTo('explore'); }); });
-    var spacer = document.createElement('li'); spacer.className = 'card-spacer'; spacer.setAttribute('aria-hidden', 'true'); track.appendChild(spacer);
     var cards = Array.prototype.slice.call(track.querySelectorAll('.card')), prev = document.getElementById('cards-prev'), next = document.getElementById('cards-next'), count = document.getElementById('cards-count');
     function idx() { var best = 0, d = Infinity; cards.forEach(function (c, i) { var x = Math.abs(c.offsetLeft - cards[0].offsetLeft - track.scrollLeft); if (x < d) { d = x; best = i; } }); return best; }
-    function update() { var i = idx(); if (count) count.textContent = (i + 1) + ' / ' + cards.length; prev.disabled = track.scrollLeft < 4; next.disabled = i >= cards.length - 1; }
+    function update() { var i = idx(); if (count) count.textContent = (i + 1) + ' / ' + cards.length; prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
     var target = 0, lastGo = 0;
-    function go(d) { var base = Date.now() - lastGo < 700 ? target : idx(); var i = Math.max(0, Math.min(cards.length - 1, base + d)); target = i; lastGo = Date.now(); track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: REDUCED ? 'auto' : 'smooth' }); }
+    function go(d) { var base = Date.now() - lastGo < 700 ? target : idx(); var i = Math.max(0, Math.min(cards.length - 1, base + d)); target = i; lastGo = Date.now(); track.scrollTo({ left: Math.min(cards[i].offsetLeft - cards[0].offsetLeft, track.scrollWidth - track.clientWidth), behavior: REDUCED ? 'auto' : 'smooth' }); }
     prev.addEventListener('click', function () { go(-1); }); next.addEventListener('click', function () { go(1); });
     track.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
     track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-    // 마지막 카드까지 맨 앞으로 넘길 수 있게 끝에 빈 공간을 둔다
-    function pad() { var w = track.clientWidth - cards[0].offsetWidth - 16; spacer.style.flex = '0 0 ' + Math.max(0, w) + 'px'; update(); }
-    track.tabIndex = 0; pad(); window.addEventListener('resize', pad);
+    track.tabIndex = 0; update(); window.addEventListener('resize', update);
   }
   /* ================= 03 덧댄 흔적 (집 한 채 해부도, 사진은 정릉골) ================= */
   // 점(또는 재료 이름)을 누르면 사진 위 말풍선에 설명이 뜹니다. 모바일에서는 사진 바로 아래에 펼쳐집니다.
@@ -520,10 +598,13 @@
   }
 
   /* ================= 03 탭 · 단계 축 · 시간표 · 네 가지 ================= */
+  // 단계 픽토그램: 1 사람이 사는 집 · 2 떠나는 중 · 3 빈집 · 4 철거·공사
+  var STAGE_IC = { 1: '<svg viewBox="0 0 48 48"><path d="M8 22 24 9l16 13"/><path d="M12 19v20h24V19"/><path d="M20 39V29h8v10"/><path d="M33 13v-4"/><path d="M31 5c2 1 4 0 4-2"/></svg>', 2: '<svg viewBox="0 0 48 48"><path d="M6 22 20 10l14 12"/><path d="M10 19v20h14"/><path d="M28 31h14M36 25l6 6-6 6"/></svg>', 3: '<svg viewBox="0 0 48 48"><path d="M8 22 24 9l16 13"/><path d="M12 19v20h24V19" stroke-dasharray="4 3"/><path d="M20 30l8 0" /></svg>', 4: '<svg viewBox="0 0 48 48"><path d="M6 40h36"/><path d="M12 40V12h4l18 6"/><path d="M16 12l6 28"/><path d="M12 18h26"/><path d="M34 18v8"/><path d="M31 26h6v5h-6z"/></svg>'};
   function drawAxis() {
     var axis = document.getElementById('stage-axis'); if (!axis) return;
     STAGES.forEach(function (st) {
       var col = h('div', 'stage-col'); col.dataset.s = st.s;
+      col.appendChild(h('span', 'st-ic', STAGE_IC[st.s] || ''));
       col.appendChild(h('p', 'stage-head', '<b>0' + st.s + '</b>' + st.name));
       st.chips.forEach(function (c) {
         var plan = VILLAGES[c.v] && VILLAGES[c.v].plan;
@@ -695,12 +776,27 @@
     range.addEventListener('input', function () { setPos(range.value); });
     showCompare(0); setPos(50);
   }
+  // 비교 사진의 마을 이름을 누르면 03 사진 지도에서 그 마을(가능하면 같은 사진)을 연다
+  function openVillagePhoto(v, z, f) {
+    if (!EXPLORE[v]) return;
+    selectVillage(v, z);
+    var list = currentList(), k = -1;
+    list.forEach(function (it, i) { if (k < 0 && it.f === f) k = i; });
+    if (k > -1) { ex.i = k; renderMedia(); }
+    goTo('explore');
+  }
   function showCompare(i) {
     var c = COMPARES[i];
     var after = document.getElementById('cmp-after'); after.src = 'image/' + c.after; after.alt = c.afterAlt;
     document.getElementById('cmp-before').innerHTML = '<img src="image/' + c.before.f + '" alt="' + c.before.alt + '" decoding="async">';
-    document.getElementById('cmp-before-label').textContent = c.before.label;
-    document.getElementById('cmp-after-label').textContent = c.afterLabel;
+    var lb = function (id, label, v, z, f) {
+      var el2 = document.getElementById(id); el2.innerHTML = '';
+      var b = h('button', 'cmp-go', '<b>' + label + '</b><span>사진 더 보기 →</span>'); b.type = 'button';
+      b.addEventListener('click', function () { openVillagePhoto(v, z, f); });
+      el2.appendChild(b);
+    };
+    lb('cmp-before-label', c.before.label, c.bv, c.bz, c.before.f);
+    lb('cmp-after-label', c.afterLabel, c.av, c.az, c.after);
     document.getElementById('cmp-caption').textContent = c.cap;
   }
 
@@ -729,7 +825,7 @@
   drawMap(); drawOriginList(); drawPeriods(); autoStartRoute();
   setupExplorer();
   setupHouse();
-  drawAxis(); drawStatus(); drawPromises(); setupPromiseUI(); drawFactors(); setupFolds(); setupCards(); setupMotion();
+  drawAxis(); drawStatus(); drawPromises(); setupPromiseUI(); drawFactors(); setupFolds(); setupCards(); setupDefine(); setupZoomables(); setupMotion();
   drawCompare();
   reveal(); progressAndNav();
 })();

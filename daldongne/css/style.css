@@ -1010,3 +1010,240 @@ details.mfold.fold-all>summary:hover{border-color:var(--olive)}
 .pc-fold[open] .pc-filter{margin-top:6px}
 .pc-fold .promise-chart{margin-top:14px}
 #then .define-box{margin-top:40px}
+
+/* ===== v14 — 03 버튼을 지도 위로 · 카드 끝 여백 제거 · 단계 축 효과 ===== */
+#explorer{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"left media" "info info";align-items:start}
+#explorer .ex-left{grid-area:left;display:flex;flex-direction:column;gap:12px;min-width:0}
+#explorer .ex-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}
+#explorer .ex-tab{padding:5px;gap:8px;min-width:0}
+#explorer .ex-tab img{width:40px;height:40px}
+#explorer .ex-tab b{font-size:15px}
+#explorer .ex-tab small{font-size:11px}
+#explorer .ex-map{max-width:none;justify-self:stretch;align-self:start}
+@media (max-width:760px){
+  #explorer{grid-template-columns:minmax(0,1fr);grid-template-areas:"left" "media" "info"}
+  #explorer .ex-tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+  #explorer .ex-tab{flex:0 0 auto}
+}
+.xm-attr{position:absolute;right:6px;bottom:4px;font-size:10px;color:#8b8d8f;pointer-events:none}
+.card-spacer{display:none}
+/* 단계 축: 선 위 픽토그램 + 마을 버튼 반응 */
+.stage-col{position:relative}
+.st-ic{position:absolute;left:0;top:-18px;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:3px solid var(--s1);color:var(--olive-ink);transition:transform .25s ease,background .25s,color .25s}
+.stage-col[data-s="2"] .st-ic{border-color:var(--s2)}.stage-col[data-s="3"] .st-ic{border-color:var(--s3)}.stage-col[data-s="4"] .st-ic{border-color:var(--s4);color:var(--s4)}
+.st-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.stage-col .stage-head,.stage-col[data-s] .stage-head{padding-top:36px}
+.stage-col:hover .st-ic{transform:scale(1.12)}
+.stage-col[data-s="1"]:hover .st-ic{background:var(--s1)}.stage-col[data-s="2"]:hover .st-ic{background:var(--s2);color:#1f272d}
+.stage-col[data-s="3"]:hover .st-ic{background:var(--s3);color:#fff}.stage-col[data-s="4"]:hover .st-ic{background:var(--s4);color:#fff}
+.stage-axis .chip{position:relative;padding-right:30px;border-left:4px solid var(--s1)}
+.stage-col[data-s="2"] .chip{border-left-color:var(--s2)}.stage-col[data-s="3"] .chip{border-left-color:var(--s3)}.stage-col[data-s="4"] .chip{border-left-color:var(--s4)}
+.stage-axis .chip::after{content:"→";position:absolute;right:12px;top:50%;transform:translate(-6px,-50%);opacity:0;transition:opacity .2s,transform .2s;font-weight:800}
+.stage-axis .chip:not(:disabled):hover,.stage-axis .chip:not(:disabled):focus-visible{transform:translateY(-3px);box-shadow:0 10px 22px rgba(59,73,83,.16)}
+.stage-axis .chip:not(:disabled):hover::after,.stage-axis .chip:not(:disabled):focus-visible::after{opacity:1;transform:translate(0,-50%)}
+.stage-col[data-s="1"] .chip:not(:disabled):hover{background:var(--s1);border-color:var(--s1);color:#1f272d}
+.stage-col[data-s="2"] .chip:not(:disabled):hover{background:var(--s2);border-color:var(--s2);color:#1f272d}
+.stage-col[data-s="3"] .chip:not(:disabled):hover{background:var(--s3);border-color:var(--s3);color:#fff}
+.stage-col[data-s="4"] .chip:not(:disabled):hover{background:var(--s4);border-color:var(--s4);color:#fff}
+.stage-col[data-s="1"] .chip:not(:disabled):hover small,.stage-col[data-s="2"] .chip:not(:disabled):hover small{color:#2c3a33}
+.stage-col[data-s="3"] .chip:not(:disabled):hover small,.stage-col[data-s="4"] .chip:not(:disabled):hover small{color:#e6e2cc}
+@media (max-width:700px){
+  .st-ic{position:static;width:38px;height:38px;margin-bottom:-4px}
+  .st-ic svg{width:22px;height:22px}
+  .stage-col .stage-head,.stage-col[data-s] .stage-head{padding-top:8px}
+  .stage-col{gap:8px}
+  .stage-col .st-ic{order:-1}
+}
+@media (prefers-reduced-motion:reduce){.st-ic,.stage-axis .chip::after{transition:none}.stage-axis .chip:hover{transform:none}}
+#explorer{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+@media (max-width:760px){#explorer{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  .stage-axis .stage-col .st-ic{position:absolute;order:0;left:auto;right:0;top:-12px;margin:0;width:36px;height:36px}
+  .stage-axis{gap:22px}
+}
+
+/* ===== v15 — 구역 설명 줄 · 지도 여백 · 시간표 상자 · 비교 사진 폭과 라벨 ===== */
+#explorer .ex-more .zone-text{max-width:none;background:none;padding:4px 0 14px;margin:0 0 4px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.75}
+#explorer .ex-more .zone-text b{color:var(--near)}
+.route-layout{grid-template-columns:minmax(0,500px) minmax(0,1fr)}
+.route-layout .map-figure{max-width:none;justify-self:stretch}
+@media (max-width:960px){.route-layout{grid-template-columns:1fr}.route-layout .map-figure{max-width:500px;justify-self:start}}
+@media (max-width:700px){.route-layout .map-figure{max-width:none}}
+/* 시간표 펼치기 상자 */
+details.pc-fold>summary.pc-sum{display:flex;align-items:center;gap:18px;padding:18px 22px;min-height:84px;border:1px solid var(--line);border-left:6px solid var(--olive);border-radius:6px;background:var(--paper);transition:border-color .2s,box-shadow .2s,transform .2s}
+details.pc-fold>summary.pc-sum:hover{box-shadow:0 8px 20px rgba(59,73,83,.1);transform:translateY(-2px)}
+.pc-sum-ic{flex:none;width:72px;height:46px;display:grid;place-items:center;border-radius:6px;background:var(--paper-2)}
+.pc-sum-ic svg{width:60px;height:38px;fill:var(--paper);stroke:var(--olive-ink);stroke-width:2.6;stroke-linecap:round}
+.pc-sum-ic svg .f{fill:var(--olive-ink)}
+.pc-sum-t{display:flex;flex-direction:column;gap:3px;margin-right:auto}
+.pc-sum-t b{font-size:18px;letter-spacing:-.03em}
+.pc-sum-t small{font-size:13px;font-weight:600;color:var(--muted)}
+details.pc-fold>summary.pc-sum::after{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--slate);color:var(--cream)!important;font-size:20px}
+details.pc-fold[open]>summary.pc-sum{border-left-color:var(--slate);margin-bottom:12px}
+@media (max-width:700px){.pc-sum-ic{width:56px;height:40px}.pc-sum-ic svg{width:46px;height:30px}details.pc-fold>summary.pc-sum{padding:14px 16px;gap:12px}.pc-sum-t b{font-size:16px}.pc-sum-t small{font-size:12px}}
+/* 비교: 본문 폭을 다 쓰고, 마을 이름을 크게 · 누르면 사진 지도로 */
+#then .compare{max-width:none}
+#then .compare-stage{aspect-ratio:16/9}
+.compare-labels{align-items:flex-end;margin-bottom:10px}
+.compare-labels span{display:block}
+.cmp-go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-align:left}
+#cmp-after-label .cmp-go{align-items:flex-end;text-align:right}
+.cmp-go b{font-size:clamp(18px,1.8vw,24px);letter-spacing:-.03em;line-height:1.25}
+.cmp-go span{font-size:12.5px;font-weight:700;opacity:.75;transition:opacity .2s}
+.cmp-go:hover span,.cmp-go:focus-visible span{opacity:1;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){#then .compare-stage{aspect-ratio:4/3.4}.cmp-go b{font-size:17px}}
+
+/* ===== v16 — 줄바꿈 · 용어 상자 · 사람들 링크 · 03 높이 ===== */
+/* 한두 단어만 다음 줄로 넘어가지 않게 */
+.body-copy{max-width:880px;text-wrap:pretty}
+.body-copy,.people-box p,.panel-lead,.compare-caption,.ex-lead,.card-p,.db-text,.db-note{text-wrap:pretty}
+.section h2,.part-title,.db-title{text-wrap:balance}
+#people .people-box{max-width:1000px}
+#people .people-box li{padding:18px 20px}
+.pb-link{display:inline-flex;align-items:center;margin-top:10px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:800;color:var(--near);transition:background .2s,color .2s,border-color .2s}
+.pb-link:hover,.pb-link:focus-visible{background:var(--green);border-color:var(--green);color:#1f272d}
+/* 표지 아래 용어 상자 */
+.define-band{background:#34414a;color:#F6F0D7;padding:clamp(56px,7vw,96px) var(--gutter)}
+.db-inner{max-width:1100px}
+.db-k{font:700 12px var(--mono);letter-spacing:.12em;color:#C5D89D}
+.db-title{margin-top:10px;font-size:clamp(26px,3.2vw,42px);letter-spacing:-.045em;line-height:1.25}
+.db-lead{margin-top:12px;font-size:clamp(16px,1.3vw,18px);color:#e8e3cc}
+.db-row{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1.4fr);align-items:stretch;gap:0}
+.db-card{position:relative;padding:22px 24px;border-radius:8px;background:#3f4d57;border:1px solid #56646d;transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
+.db-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.25);border-color:#C5D89D}
+.db-tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:15px;font-weight:800}
+.db-pan .db-tag{background:#89986D;color:#1f272d}
+.db-dal .db-tag{background:#C5D89D;color:#1f272d}
+.db-text{margin-top:14px;font-size:16.5px;line-height:1.8;color:#F6F0D7}
+.db-text b{color:#C5D89D}
+.db-chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.db-chips button{padding:6px 12px;border-radius:999px;border:1px solid #6b7a83;background:transparent;color:#F6F0D7;font-size:13.5px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.db-chips button:hover,.db-chips button:focus-visible{background:#C5D89D;border-color:#C5D89D;color:#1f272d}
+.db-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 10px;text-align:center}
+.db-arrow svg{width:110px;height:36px;fill:none;stroke:#C5D89D;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.db-arrow span{font-size:12.5px;font-weight:700;color:#c2c8ae}
+.db-note{margin-top:20px;font-size:13px;line-height:1.7;color:#c2c8ae;max-width:880px}
+/* 등장: 왼쪽 카드 → 화살표 → 오른쪽 카드 */
+.define-band .db-card,.define-band .db-arrow span{opacity:0;transform:translateY(18px)}
+.define-band .db-line{stroke-dasharray:110;stroke-dashoffset:110}
+.define-band .db-head{opacity:0}
+.define-band.in .db-pan{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease,box-shadow .3s,border-color .3s}
+.define-band.in .db-line{stroke-dashoffset:0;transition:stroke-dashoffset .8s ease .45s}
+.define-band.in .db-head{opacity:1;transition:opacity .3s ease 1.15s}
+.define-band.in .db-arrow span{opacity:1;transform:none;transition:opacity .5s ease .6s,transform .5s ease .6s}
+.define-band.in .db-dal{opacity:1;transform:none;transition:opacity .6s ease 1s,transform .6s ease 1s,box-shadow .3s,border-color .3s}
+.define-band.in .db-card:hover{transform:translateY(-4px)}
+@media (max-width:760px){
+  .db-row{grid-template-columns:1fr}
+  .db-arrow{flex-direction:row;padding:12px 0}
+  .db-arrow svg{width:36px;height:60px;transform:rotate(90deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .define-band .db-card,.define-band .db-arrow span,.define-band .db-head{opacity:1!important;transform:none!important;transition:none!important}
+  .define-band .db-line{stroke-dashoffset:0!important;transition:none!important}
+}
+/* 03: 한 화면에 들어오게 · 썸네일은 줄 폭을 채운다 */
+#explorer{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+#explorer .ex-frame{aspect-ratio:16/10}
+#explorer .ex-cap{margin-top:8px}
+#explorer .ex-dots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(76px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none}
+#explorer .ex-dots::-webkit-scrollbar{display:none}
+#explorer .ex-dots li{min-width:0}
+#explorer .ex-dots button{width:100%;border-radius:3px;overflow:hidden;opacity:.6;transition:opacity .2s,border-color .2s}
+#explorer .ex-dots button:hover{opacity:1}
+#explorer .ex-dots img{aspect-ratio:3/2}
+#explorer .ex-info h3{font-size:26px;margin-top:6px}
+@media (max-width:760px){
+  #explorer{grid-template-columns:minmax(0,1fr)}
+  #explorer .ex-frame{aspect-ratio:4/3}
+  #explorer .ex-dots{grid-auto-columns:minmax(64px,1fr)}
+}
+.body-copy,#people .people-box>p,.db-lead,.db-note,.ex-lead,.compare-caption{text-wrap:balance}
+
+/* ===== v17 — 03: 마을 글은 사진 위에, 사진+썸네일 높이를 왼쪽(버튼+지도)에 맞춤 ===== */
+#explorer{grid-template-columns:minmax(0,380px) minmax(0,1fr);grid-template-areas:"left media" ". info";align-items:stretch;gap:14px 24px}
+#explorer .ex-tab{padding:4px}
+#explorer .ex-tab img{width:36px;height:36px}
+#explorer .ex-media{display:flex;flex-direction:column;min-height:0}
+#explorer .ex-frame{flex:1 1 auto;aspect-ratio:auto;min-height:280px}
+#explorer .ex-cap{margin-top:8px;font-size:14px;line-height:1.55}
+#explorer .ex-dots{grid-auto-columns:minmax(56px,84px);margin-top:6px}
+#explorer .ex-info{grid-area:info;align-self:start}
+#explorer .ex-more{margin-top:0}
+#explorer .ex-more>summary{margin-top:0}
+#explorer .ex-nav{top:38%}
+.ex-ov{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:56px 22px 16px;background:linear-gradient(to top,rgba(24,31,36,.92) 0%,rgba(24,31,36,.75) 55%,rgba(24,31,36,0) 100%);color:#F6F0D7;pointer-events:none}
+.ex-ov>*{pointer-events:auto}
+.ex-ov .ex-stage{display:inline-block}
+.ex-ov h3{margin:6px 0 0;font-size:28px;line-height:1.2;letter-spacing:-.04em;color:#fff}
+.ex-ov .ex-where{margin-top:2px;font-size:12.5px;color:#d9d6c3}
+.ex-ov .ex-lead{margin-top:6px;font-size:15px;line-height:1.6;font-weight:600;color:#F6F0D7;max-width:720px;text-wrap:balance}
+.ex-ov .zone-chips{margin-top:10px}
+.ex-ov .zone-chips button{background:rgba(31,39,45,.55);border-color:rgba(246,240,215,.45);color:#F6F0D7}
+.ex-ov .zone-chips button[aria-pressed="true"]{background:#F6F0D7;color:#1f272d;border-color:#F6F0D7}
+@media (max-width:760px){
+  #explorer{grid-template-columns:minmax(0,1fr);grid-template-areas:"left" "media" "info"}
+  #explorer .ex-frame{flex:none;aspect-ratio:4/3.3;min-height:0}
+  .ex-ov{padding:40px 14px 12px}
+  .ex-ov h3{font-size:22px}
+  .ex-ov .ex-lead{font-size:13.5px;line-height:1.5}
+  #explorer .ex-nav{top:30%}
+}
+#explorer{grid-template-columns:minmax(0,350px) minmax(0,1fr)}
+#explorer .ex-left{gap:10px}
+#explorer .ex-tabs{gap:6px}
+.ex-ov{padding:44px 20px 14px}
+.ex-ov h3{font-size:25px}
+.ex-ov .ex-lead{font-size:14px;margin-top:4px}
+.ex-ov .zone-chips{margin-top:8px}
+@media (max-width:760px){#explorer{grid-template-columns:minmax(0,1fr)}}
+#explorer .ex-dots button[aria-current="true"]{opacity:1;border-color:var(--near)}
+/* 서울 지도 이름표: 모두 점 왼쪽. 붙어 있는 희망촌·백사마을은 위아래로 엇갈리게 */
+.xm-v.to-left{transform:translate(calc(-100% + 14px),-50%)}
+.xm-v.v-sanggye{transform:translate(calc(-100% + 14px),-82%)}
+.xm-v.v-baeksa{transform:translate(calc(-100% + 14px),-18%)}
+@media (max-width:700px){
+  .xm-v.v-baeksa{flex-direction:row-reverse;gap:8px;text-align:right;transform:translate(calc(-100% + 14px),-18%)}
+  .xm-v.v-baeksa span{align-items:flex-end}
+}
+.xm-v.v-sanggye{transform:translate(calc(-100% + 14px),-74%)}
+.xm-v.v-baeksa,.xm-v.v-baeksa.to-left{flex-direction:column;align-items:flex-start;gap:4px;text-align:left;transform:translate(-14px,-14px)}
+.xm-v.v-baeksa span{align-items:flex-start}
+@media (max-width:700px){.xm-v.v-baeksa{flex-direction:column;transform:translate(-30%,-14px)}}
+
+/* ===== v18 — 용어 상자 균형 · 사진 크게 보기 ===== */
+.db-row{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)}
+.db-card{display:flex;flex-direction:column}
+.db-text{flex:1}
+.db-sub{margin-top:16px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#c2c8ae}
+.db-sub+.db-chips{margin-top:8px}
+@media (max-width:760px){.db-row{grid-template-columns:1fr}}
+/* 크게 보기 */
+.ex-zoom{position:absolute;right:10px;top:10px;z-index:2;padding:6px 11px;border:0;border-radius:999px;background:rgba(31,39,45,.72);color:#F6F0D7;font-size:12.5px;font-weight:800;cursor:pointer;transition:background .2s}
+.ex-zoom:hover,.ex-zoom:focus-visible{background:rgba(31,39,45,.95)}
+#explorer .ex-frame>img,.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:56px 72px;background:rgba(18,23,27,.94);opacity:0;transition:opacity .25s ease}
+.lb.on{opacity:1}
+.lb[hidden]{display:none}
+.lb-fig{margin:0;max-width:min(1400px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-fig img{max-width:100%;max-height:calc(100vh - 160px);object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:scale(.97);transition:transform .3s ease}
+.lb.on .lb-fig img{transform:none}
+.lb-fig figcaption{display:flex;gap:14px;align-items:baseline;justify-content:center;color:#e8e3cc;font-size:15px;line-height:1.6;text-align:center;max-width:900px}
+.lb-count{flex:none;font:13px var(--mono);color:#c2c8ae}
+.lb-close{position:absolute;right:16px;top:12px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#1f272d;font-size:30px;line-height:1;cursor:pointer}
+.lb-prev{left:12px}.lb-next{right:12px}
+.lb-nav[hidden]{display:none}
+.lb button:focus-visible{outline:3px solid #C5D89D;outline-offset:2px}
+html.lb-open,html.lb-open body{overflow:hidden}
+@media (max-width:700px){
+  .lb{padding:56px 8px 24px}
+  .lb-nav{top:auto;bottom:18px;transform:none;width:44px;height:44px;font-size:24px}
+  .lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}
+  .lb-fig img{max-height:calc(100vh - 200px)}
+  .lb-fig figcaption{font-size:13.5px;flex-direction:column;gap:4px;padding-bottom:60px}
+}
+@media (prefers-reduced-motion:reduce){.lb,.lb-fig img{transition:none}}
+.db-card .db-tag{align-self:flex-start}
+@media (max-width:700px){.lb-fig figcaption{align-items:center}}
+.db-sub{margin-top:18px;padding-top:14px;border-top:1px dashed #6b7a83;font-size:12.5px;color:#C5D89D}
