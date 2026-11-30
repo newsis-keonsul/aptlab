@@ -1249,3 +1249,4 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .db-sub{margin-top:18px;padding-top:14px;border-top:1px dashed #6b7a83;font-size:12.5px;color:#C5D89D}
 #explorer{grid-template-areas:"left media" "info info"}
 @media (max-width:760px){#explorer{grid-template-areas:"left" "media" "info"}}
+.hero-byline{line-height:1.7}
