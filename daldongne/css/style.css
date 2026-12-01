@@ -1511,3 +1511,47 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .pc-tag.above{top:12px}.pc-tag.below{top:68px}
   .pc-name{font-size:19px}
 }
+
+/* v26: 시간표 — 축 위 글자 대신 픽토그램(누르거나 가리키면 설명 카드) */
+@media (min-width:701px){
+  .pc-track{height:92px}
+  .pc-row{min-height:92px}
+  .pc-gap{top:45px}
+  .pc-dot{top:46px}
+  .pc-tag.pc-ic{width:32px;height:32px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--paper);border:1.5px solid currentColor;transform:translateX(-50%);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+  .pc-tag.pc-ic.above{top:4px}.pc-tag.pc-ic.below{top:58px}
+  .pc-tag.pc-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .pc-tag.pc-ic.fact-t{color:var(--olive-ink)}
+  .pc-tag.pc-ic.plan-t{color:var(--olive-ink);border-style:dashed}
+  .pc-tag.pc-ic.minor-t{color:var(--muted)}
+  .pc-tag.pc-ic:hover{transform:translateX(-50%) scale(1.15);background:var(--olive-ink);color:#fff}
+}
+.pc-ic-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 4px;font-size:13px;color:var(--text-2)}
+.pc-ic-legend span{display:inline-flex;align-items:center;gap:6px}
+.pc-ic-legend i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--olive-ink);color:var(--olive-ink)}
+.pc-ic-legend svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px){.pc-ic-legend{display:none}}
+
+/* v27: 픽토그램을 점(원) 안에 */
+@media (min-width:701px){
+  .pc-track{height:72px}
+  .pc-row{min-height:72px}
+  .pc-gap{top:35px}
+  .pc-dot,.pc-dot.has-ic{top:36px}
+  .pc-dot.has-ic{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;z-index:2}
+  .pc-dot.has-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .pc-dot.has-ic.fact{background:var(--olive-ink);border:2px solid var(--olive-ink);color:#fff}
+  .pc-dot.has-ic.goal{background:var(--paper);border:2px dashed var(--olive-ink);color:var(--olive-ink)}
+  .pc-dot.has-ic.minor{transform:translate(-50%,-50%);border-radius:50%;width:34px;height:34px;background:var(--paper);border:2px solid var(--muted);color:var(--muted)}
+  .promise-chart:not(.in) .pc-dot.has-ic.minor{transform:translate(-50%,-50%) scale(.2)}
+  button.pc-dot.has-ic:hover,button.pc-dot.has-ic.on{box-shadow:0 0 0 6px rgba(137,152,109,.3);transform:translate(-50%,-50%) scale(1.12)}
+  .pc-tag.none,.pc-tag.plan-t.right{top:24px}
+}
+@media (max-width:700px){.pc-dot.has-ic svg{display:none}}
+@media (prefers-reduced-motion:reduce){.promise-chart .pc-dot.has-ic.minor{transform:translate(-50%,-50%)!important}}
+@media (min-width:701px){
+  .pc-tag.none,.pc-tag.plan-t.right{top:52px;font-size:14px}
+  .pc-dot.has-ic.nudge{top:12px}
+  .pc-dot.has-ic.nudge::before{content:"";position:absolute;left:50%;top:100%;width:0;height:9px;border-left:1.5px dashed var(--olive-ink)}
+}
+@media (min-width:701px){.pc-dot.has-ic.nudge{top:-1px}.pc-dot.has-ic.nudge::before{height:3px}}

@@ -843,6 +843,24 @@
       })(t0);
     }, 0.4);
   }
+  // 시간표 픽토그램: 축 위 글자 대신 쓰는 그림(e.k 분류별). 범례는 index.html의 pc-ic-legend
+  var PC_IC = {
+    flag: '<path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/>',
+    swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+    people: '<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c.5-4 2.8-6 5.5-6s5 2 5.5 6M13.5 14.5c.9-.6 1.9-1 3-1 2.3 0 4 1.7 4.5 5"/>',
+    doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="m9 14 2 2 4-4"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/>',
+    move: '<path d="M3 10h9v9H3z"/><path d="M3 10l4.5-3 4.5 3"/><path d="M14 14h7M18 11l3 3-3 3"/>',
+    demo: '<path d="M3 20h18"/><path d="M5 20v-4h7v4"/><path d="M9 16l4-8 6 3"/><path d="m19 11-1 4h-3"/>',
+    crane: '<path d="M6 21V3"/><path d="M3 21h8"/><path d="M6 5h15M6 5l4 4"/><path d="M18 5v6"/><path d="M16 11h4v3h-4z"/>',
+    home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/>',
+    done: '<path d="M4 21V9l8-5 8 5v12z"/><path d="m8.5 13 2.5 2.5 4.5-5"/>',
+    talk: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'
+  };
+  function pcIcon(k) {
+    var m = { '구역 지정': 'flag', '시행자 변경': 'swap', '조합 인가': 'people', '사업시행인가': 'doc', '관리처분인가': 'key', '관리처분인가·이주': 'key', '이주': 'move', '이주·철거': 'demo', '철거': 'demo', '착공': 'crane', '입주': 'home', '준공': 'done', '건의': 'talk' };
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (PC_IC[m[k]] || PC_IC.flag) + '</svg>';
+  }
   function drawPromises() {
     var box = document.getElementById('promise-chart'); if (!box) return;
     var narrow = matchMedia('(max-width:700px)').matches;
@@ -871,10 +889,11 @@
         d.style.setProperty('--d', (i * 0.18 + k * 0.22 + 0.3) + 's');
         d.setAttribute('aria-label', row.name + ' · ' + e.t + ' · ' + (e.minor ? '정비사업 착수 아님' : e.f ? '확정된 사실' : '계획·목표'));
         bindTip(d, row, e, tr); tr.appendChild(d);
-        var t2 = h('span', 'pc-tag ' + (e.minor ? 'minor-t' : e.f ? 'fact-t' : 'plan-t') + ' ' + (e.pos || (k % 2 ? 'below' : 'above')), lbl);
-        t2.style.left = pct(e.y);
-        if (!e.pos) { if (e.y > 2027.5) t2.classList.add('right'); else if (e.y < 2010) t2.classList.add('left'); }
-        t2.style.setProperty('--d', (i * 0.18 + k * 0.22 + 0.45) + 's'); tr.appendChild(t2); k++;
+        // 픽토그램은 점(원) 안에 넣는다
+        d.innerHTML = pcIcon(e.k); d.classList.add('has-ic');
+        // 바로 앞 점과 1년 안쪽이면 원이 겹치므로 위로 살짝 올린다
+        if (row._prevY != null && e.y - row._prevY < 1) d.classList.add('nudge'); row._prevY = e.y;
+        k++;
       });
       r.appendChild(tr);
       // 좁은 화면용 목록(같은 내용): 트랙 위 글자 대신 보인다
@@ -923,6 +942,7 @@
   document.addEventListener('click', hideTip);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
   function setupPromiseUI() {
+    document.querySelectorAll('.pc-ic-legend [data-ic]').forEach(function (i) { i.innerHTML = '<svg viewBox="0 0 24 24">' + PC_IC[i.dataset.ic] + '</svg>'; });
     var box = document.getElementById('promise-chart'), bar = document.getElementById('pc-filter'); if (!box) return;
     if (bar) bar.querySelectorAll('button').forEach(function (b) {
       b.addEventListener('click', function () {
