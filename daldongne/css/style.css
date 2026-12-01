@@ -1555,3 +1555,10 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .pc-dot.has-ic.nudge::before{content:"";position:absolute;left:50%;top:100%;width:0;height:9px;border-left:1.5px dashed var(--olive-ink)}
 }
 @media (min-width:701px){.pc-dot.has-ic.nudge{top:-1px}.pc-dot.has-ic.nudge::before{height:3px}}
+
+/* v28: 눌러 고정한 시간표 설명은 줄 아래로 끼워 넣어 아래 줄을 가리지 않는다 */
+@media (min-width:701px){
+  .pc-tip.inline.pin{position:relative;top:auto;transform:none;grid-column:2;width:auto;max-width:360px;margin-top:-6px;margin-bottom:14px;animation:tipIn .2s ease-out}
+  .pc-tip.inline.pin::before{display:block;left:var(--ax,24px);margin-left:-6px}
+}
+@media (min-width:701px){.pc-tip.inline.pin{margin-bottom:26px}}

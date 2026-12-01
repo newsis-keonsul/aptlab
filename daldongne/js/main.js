@@ -928,10 +928,20 @@
     btn.addEventListener('click', function (ev) {
       ev.stopPropagation();
       if (openTip && openTip.btn === btn && openTip.pinned) { hideTip(); return; }
-      show(); if (openTip) openTip.pinned = true;
+      show(); if (openTip) { openTip.pinned = true; pinInline(openTip.tip, btn, tr); }
     });
     btn.addEventListener('mouseleave', function () { if (openTip && openTip.btn === btn && !openTip.pinned && document.activeElement !== btn) hideTip(); });
     btn.addEventListener('blur', function () { if (openTip && openTip.btn === btn && !openTip.pinned) hideTip(); });
+  }
+  // 눌러서 고정한 설명은 아래 줄을 가리지 않도록 그 줄 바로 밑에 끼워 넣어 줄을 벌린다(데스크톱)
+  function pinInline(tip, btn, tr) {
+    if (tip.classList.contains('inline')) return;
+    tip.classList.remove('to-left', 'to-right'); tip.classList.add('inline', 'pin'); tip.style.left = '';
+    var x = parseFloat(btn.style.left) || 0;
+    tip.style.marginLeft = 'max(0px, min(calc(' + x + '% - 32px), calc(100% - 360px)))';
+    tr.parentNode.insertBefore(tip, tr.nextSibling);
+    var b = btn.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    tip.style.setProperty('--ax', Math.max(12, Math.min(t.width - 12, b.left + b.width / 2 - t.left)) + 'px');
   }
   function hideTip() {
     if (!openTip) return;
@@ -1065,8 +1075,19 @@
     update();
   }
 
+  // 페이지는 항상 표지(맨 위)에서 연다: 주소에 #map 같은 꼬리가 남아 있어도 지우고 맨 위로
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (!location.hash) window.scrollTo(0, 0);
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  var userMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true }); });
+  window.addEventListener('load', function () { if (!userMoved) window.scrollTo(0, 0); });
+  // 본문 안 이동 링크(#map, #v-…, 메뉴 등)는 주소에 #를 남기지 않고 부드럽게 이동
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('skip-link')) return;
+    var id = a.getAttribute('href').slice(1); if (!id || !document.getElementById(id)) return;
+    e.preventDefault(); goTo(id);
+  });
   setupHeroVideo();
   drawMap(); drawOriginList(); drawPeriods(); autoStartRoute();
   buildChapters(); buildAtlas();
