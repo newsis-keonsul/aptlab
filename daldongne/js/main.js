@@ -152,7 +152,7 @@
     { name: '구룡마을', sub: '3,739세대 · SH 시행', src: '뉴시스 2026.11.22', ev: [
       { y: 2016, k: '구역 지정', t: '2016 도시개발구역 지정', d: '도시개발구역으로 지정된 뒤 SH가 사업을 추진하고 있다.', f: 1 },
       { y: 2026.85, k: '이주', t: '이주 진행 중 · 87세대 남음', d: 'SH에 따르면 기존 거주 1,107세대 가운데 87세대가 아직 이주하지 않았다(2026.11).', f: 1, pos: 'below right' },
-      { y: 2027.4, k: '착공', t: '2027 착공 목표*', d: 'M·B2 블록(2,120세대) 기준 착공 목표다.', f: 0, pos: 'above' },
+      { y: 2027.95, k: '착공', t: '2027 착공 목표*', d: 'M·B2 블록(2,120세대) 기준 착공 목표다.', f: 0, pos: 'above' },
       { y: 2031, k: '준공', t: '2031 준공 목표*', d: '같은 블록 기준 준공 목표다. 전체 계획은 3,739세대(임대 2,798·분양 941)다.', f: 0, pos: 'below right' } ] },
     { name: '정릉골', sub: '1,411세대 · 조합 시행', src: '서울시 정비사업 정보몽땅 · 뉴시스 2026.9.18', ev: [
       { y: 2012.6, k: '구역 지정', t: '2012 정비구역 지정', d: '정비구역 지정 고시(2012.8).', f: 1, pos: 'above' },
@@ -910,25 +910,31 @@
     var show = function () {
       if (openTip && openTip.btn === btn) return;
       hideTip();
+
       var tip = h('div', 'pc-tip' + (e.f ? '' : ' goal') + (e.minor ? ' minor' : ''), '<span class="pc-tip-k">' + (e.minor ? '정비사업 착수 아님' : e.f ? '확정된 사실' : '계획·목표') + (e.k ? ' · ' + e.k : '') + '</span><b>' + row.name + ' · ' + e.t.replace('*', '') + '</b>' + (e.d ? '<p>' + e.d + '</p>' : ''));
       tip.setAttribute('role', 'tooltip'); tip.id = 'pc-tip';
       if (matchMedia('(max-width:700px)').matches) {
         // 좁은 화면: 카드를 줄 안에 끼워 넣어 아래 목록을 가리지 않는다
         tip.classList.add('inline'); tr.parentNode.insertBefore(tip, tr.nextSibling);
       } else {
-        var x = parseFloat(btn.style.left); tip.style.left = btn.style.left;
+        // 원 위, 같은 줄의 빈 공간에 띄워 다른 줄의 원을 가리지 않는다
+        var x = parseFloat(btn.style.left); tip.style.left = btn.style.left; tip.classList.add('above');
         if (x > 62) tip.classList.add('to-left'); else if (x < 25) tip.classList.add('to-right');
         tr.appendChild(tip);
       } btn.setAttribute('aria-describedby', 'pc-tip'); btn.classList.add('on');
       tr.closest('.pc-row').classList.add('focus');
       openTip = { tip: tip, btn: btn };
     };
-    btn.addEventListener('mouseenter', show); btn.addEventListener('focus', show);
-    // 누르면 고정, 고정된 것을 다시 누르면 닫힘
+    // 데스크톱: 가리키면(키보드는 포커스하면) 설명 카드가 뜨고, 누르는 동작은 없다
+    // 좁은 화면(마우스 없음): 누르면 줄 안에 설명이 펼쳐지고 다시 누르면 닫힌다
+    var narrow = function () { return matchMedia('(max-width:700px)').matches; };
+    btn.addEventListener('mouseenter', function () { if (!narrow()) show(); });
+    btn.addEventListener('focus', function () { if (!narrow()) show(); });
     btn.addEventListener('click', function (ev) {
       ev.stopPropagation();
+      if (!narrow()) return;
       if (openTip && openTip.btn === btn && openTip.pinned) { hideTip(); return; }
-      show(); if (openTip) { openTip.pinned = true; pinInline(openTip.tip, btn, tr); }
+      show(); if (openTip) openTip.pinned = true;
     });
     btn.addEventListener('mouseleave', function () { if (openTip && openTip.btn === btn && !openTip.pinned && document.activeElement !== btn) hideTip(); });
     btn.addEventListener('blur', function () { if (openTip && openTip.btn === btn && !openTip.pinned) hideTip(); });
