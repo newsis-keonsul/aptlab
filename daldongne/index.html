@@ -42,18 +42,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261130-66">
+  <link rel="stylesheet" href="css/style.css?v=20261201-22">
   <script src="js/seoul-outline.js?v=20261130-1" defer></script>
-  <script src="js/main.js?v=20261130-57" defer></script>
+  <script src="js/seoul-geo.js?v=20261201-1" defer></script>
+  <script src="js/main.js?v=20261201-21" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#story">본문으로 바로가기</a>
   <header class="masthead">
     <a class="brand" href="../" aria-label="APTLAB 홈">APT<span>LAB</span><small>NEWSIS</small></a>
     <nav class="zoom-nav" aria-label="기사 구성">
+      <a href="#map">지도</a>
+      <a href="#chapters">네 마을</a>
       <a href="#then">나란히 보기</a>
-      <a href="#villages">네 마을</a>
-      <a href="#explore">사진 지도</a>
       <a href="#route">어디에서 왔나</a>
       <a href="#stage">갈림길</a>
       <a href="#people">사람들</a>
@@ -70,7 +71,7 @@
         <p class="eyebrow">서울 달동네 기록 · 2026</p>
         <h1 id="hero-title">서울 달동네,<br><span>사라지는 풍경과<br>남겨진 사람들</span></h1>
         <p class="hero-sub">서울의 달동네는 왜 생겨났고, 지금은 어떻게 바뀌고 있을까.</p>
-        <p class="hero-lead">서울의 도시화 과정에서 산비탈에 마을들이 생겨났다. 네 마을을 걸으며 오늘의 모습과 형성의 역사, 앞으로의 변화를 살펴본다.</p>
+        <p class="hero-tags"><a href="#v-sanggye">희망촌</a><a href="#v-guryong">구룡마을</a><a href="#v-jeongneung">정릉골</a><a href="#v-baeksa">백사마을</a></p>
         <p class="hero-byline">글·사진 김명현 인턴기자<br>구룡마을 사진 이소현 인턴기자</p>
       </div>
       <div class="hero-foot">
@@ -79,37 +80,49 @@
       </div>
     </section>
 
-    <!-- 달동네와 판자촌: 표지 바로 아래 개념 상자 -->
+    <!-- 01 지도: 서울 자치구 → 마을이 있는 구로 확대. 경계 데이터 js/seoul-geo.js · js/seoul-outline.js -->
+    <section class="section far-section atlas-section" id="map" aria-labelledby="map-title">
+      <div class="section-marker"><span>01 · 지도</span><span>WHERE</span></div>
+      <h2 id="map-title" class="reveal">네 마을은<br>어디에 있나</h2>
+      <div class="atlas2">
+        <div class="atlas-map" id="atlas-map"></div>
+        <ol class="atlas-list" id="atlas-list"></ol>
+        <p class="sr-only" id="atlas-live" aria-live="polite"></p>
+      </div>
+    </section>
+
+
+
+
+    <!-- 네 마을: 마을별 챕터(글 + 사진 슬라이더). 내용은 js/main.js의 CHAPTERS, 사진은 MEDIA에서 수정합니다. -->
+    <div id="chapters" class="chapters" aria-label="네 마을"></div>
+
+    <!-- 달동네와 판자촌: 네 마을 챕터 다음 개념 상자 -->
     <section class="define-band" id="define" aria-labelledby="define-title">
       <div class="db-inner">
         <p class="db-k">먼저, 용어부터</p>
         <h2 id="define-title" class="db-title">‘달동네’와 ‘판자촌’은 어떻게 다른가</h2>
-        <p class="db-lead">달동네는 법률이나 행정통계의 주거지 분류가 아니다.</p>
         <div class="db-row">
           <article class="db-card db-pan">
             <p class="db-tag">판자촌</p>
-            <p class="db-text">판잣집이 모여 있는 동네. 취재한 네 마을은 모두 판잣집에서 출발했다.</p>
             <p class="db-sub">지금도 판잣집이 모여 있는 곳</p>
             <p class="db-chips"><button type="button" data-v="guryong">구룡마을 →</button></p>
           </article>
           <div class="db-arrow" aria-hidden="true"><svg viewBox="0 0 120 40"><path class="db-line" d="M4 20H108"/><path class="db-head" d="M100 11l10 9-10 9"/></svg><span>집을 고치고 덧대며</span></div>
           <article class="db-card db-dal">
             <p class="db-tag">달동네</p>
-            <p class="db-text">산비탈이나 고지대에 형성됐거나 커진 주거지. 주민들이 직접 짓고 고쳐 온 집과 좁은 골목, 오래된 주거 환경이 남아 있다. 이 기사에서는 편집상 주제어로 쓴다.</p>
             <p class="db-sub">판잣집에서 출발해 달동네가 된 곳</p>
             <p class="db-chips"><button type="button" data-v="sanggye">희망촌 →</button><button type="button" data-v="jeongneung">정릉골 →</button><button type="button" data-v="baeksa">백사마을 →</button></p>
           </article>
         </div>
-        <p class="db-note">취재진이 직접 찾은 곳을 중심으로 구성했다. 마을별 기준일은 03 사진 지도의 ‘마을 정보 보기’에 적었다.</p>
       </div>
     </section>
 
-    <!-- 01 나란히 보기 (비교 슬라이더). 사진 쌍은 js/main.js의 COMPARES에서 수정합니다. -->
+    <!-- 02 나란히 보기 (비교 슬라이더). 사진 쌍은 js/main.js의 COMPARES에서 수정합니다. -->
     <section class="section near-section" id="then" aria-labelledby="then-title">
-      <div class="section-marker"><span>01 · 비교</span><span>SIDE BY SIDE</span></div>
+      <div class="section-marker"><span>02 · 비교</span><span>SIDE BY SIDE</span></div>
       <h2 id="then-title" class="reveal">남은 풍경, 바뀐 풍경</h2>
       <p class="body-copy reveal">정비사업이 진행되면 풍경은 이렇게 달라진다.</p>
-      <p class="note">같은 장소의 전후가 아니라, 서로 다른 단계에 있는 마을을 겹쳐 놓았다.</p>
       <div class="compare-tabs" role="group" aria-label="비교할 장면 선택" id="compare-tabs"></div>
       <div class="compare">
         <div class="compare-labels"><span id="cmp-before-label"></span><span id="cmp-after-label"></span></div>
@@ -119,78 +132,36 @@
           <div class="cmp-divider" aria-hidden="true"><span>‹ ›</span></div>
           <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="두 사진 비교 경계">
         </div>
-        <p class="compare-caption" id="cmp-caption"></p>
-      </div>
-      <p class="hint"><span>가운데 손잡이를 좌우로 밀어 비교한다.</span></p>
-    </section>
-
-    <!-- 02 네 마을의 현재: 카드뉴스. 카드 내용은 js/main.js의 CARDS에서 수정합니다. -->
-    <section class="section far-section cards-section" id="villages" aria-labelledby="villages-title">
-      <div class="section-marker"><span>02 · 네 마을</span><span>THE VILLAGES</span></div>
-      <h2 id="villages-title" class="reveal">지금도 사는 곳, 바뀌고 있는 곳</h2>
-      <p class="body-copy reveal">2026년 11월, 취재진이 네 마을을 직접 걸었다. 네 마을은 지금 서로 다른 단계에 있다.</p>
-      <div class="cards" id="cards" aria-roledescription="carousel" aria-label="네 마을 카드">
-        <ul class="cards-track" id="cards-track"></ul>
-        <div class="cards-ctrl">
-          <button type="button" class="cards-nav" id="cards-prev" aria-label="이전 카드">‹</button>
-          <button type="button" class="cards-nav" id="cards-next" aria-label="다음 카드">›</button>
-        </div>
+        <p class="compare-caption" id="cmp-caption" hidden></p>
       </div>
     </section>
 
-    <!-- 03 사진 속 장소 찾기: 마을 탭 · 사진/영상 뷰어 · 촬영 위치 지도. 지도 데이터는 js/photo-maps.js -->
-    <section class="section near-section explore-section" id="explore" aria-labelledby="explore-title">
-      <div class="section-marker"><span>03 · 사진 지도</span><span>ON THE MAP</span></div>
-      <h2 id="explore-title" class="reveal">사진 속 장소 찾기</h2>
-      <p class="body-copy reveal">지도에서 마을을 누르면 그 마을의 사진이 나온다.</p>
-      <div class="explorer" id="explorer">
-        <div class="ex-left">
-          <div class="ex-tabs" role="tablist" aria-label="마을 선택" id="ex-tabs"></div>
-          <div class="ex-map" id="ex-map"></div>
-        </div>
-        <div class="ex-media" id="ex-media" aria-live="polite"></div>
-        <div class="ex-info" id="ex-info"></div>
-      </div>
-    </section>
-
-    <!-- 전폭 사진 구간 1 -->
-    <figure class="photo-band">
-      <img src="image/jeongneung-0656.jpg" width="1400" height="1050" alt="정릉골의 낡은 단층 주택이 늘어선 골목 뒤로 고층 아파트가 솟아 있다" loading="lazy" decoding="async">
-      <figcaption><b>성북구 정릉동 정릉골</b> 마을 바로 뒤로 고층 아파트가 맞닿아 있다. <span>2026.11</span></figcaption>
-    </figure>
-
-    <!-- 04 형성 배경: 이주 경로 지도 -->
+    <!-- 03 형성 배경: 이주 경로 지도 -->
     <section class="section far-section" id="route" aria-labelledby="route-title">
-      <div class="section-marker"><span>04 · 형성 배경</span><span>THE ROUTE</span></div>
+      <div class="section-marker"><span>03 · 형성 배경</span><span>THE ROUTE</span></div>
       <h2 id="route-title" class="reveal">도심 판자촌에서 산비탈로</h2>
       <p class="body-copy reveal">서울이 개발되던 시기, 도심의 판자촌이 철거되면서 거처를 옮겨야 했던 사람들이 산비탈에 집을 짓고 마을을 이뤘다.</p>
-      <p class="hint"><span>시기를 누르면 옛 판자촌에서 마을로 선이 이어진다.</span></p>
       <div class="route-layout">
         <figure class="map-figure">
           <svg id="seoul-map" viewBox="0 0 600 650" role="img" aria-labelledby="map-svg-title map-svg-desc">
             <title id="map-svg-title">취재 마을과 주민들이 떠나온 곳</title>
             <desc id="map-svg-desc">옛 도심 판자촌에서 각 마을로 이어지는 선. 오른쪽 목록에 같은 내용이 있습니다.</desc>
           </svg>
-          <figcaption class="note map-legend"><span class="ml-row"><span class="ml"><i class="ml-solid"></i>여러 기록에서 확인</span><span class="ml"><i class="ml-dash"></i>일부 기록에만 나옴</span></span><span class="ml-note">문헌과 취재 자료로 그린 개략도로, 위치는 대략적이다.</span></figcaption>
+          <figcaption class="note map-legend"><span class="ml-row"><span class="ml"><i class="ml-solid"></i>여러 기록에서 확인</span></span><span class="ml-note">문헌과 취재 자료로 그린 개략도로, 위치는 대략적이다.</span></figcaption>
         </figure>
         <div class="route-side">
           <div class="period-band" role="group" aria-label="시기 선택" id="period-band"></div>
           <div class="period-viewport"><p class="period-caption" id="period-caption" aria-live="polite"></p></div>
-          <dl class="origin-list" id="origin-list"></dl>
+          <dl class="origin-list" id="origin-list" hidden></dl>
         </div>
       </div>
     </section>
 
-    <!-- 04 형성 배경 · 덧댄 흔적: 집 한 채 해부도. 점 위치와 설명은 js/main.js의 HOTSPOTS에서 수정합니다. -->
+    <!-- 03 형성 배경 · 덧댄 흔적: 집 한 채 해부도. 점 위치와 설명은 js/main.js의 HOTSPOTS에서 수정합니다. -->
     <section class="section far-section house-section" id="house" aria-labelledby="house-title">
-      <div class="section-marker"><span>04 · 덧댄 집</span><span>ONE HOUSE</span></div>
+      <div class="section-marker"><span>03 · 덧댄 집</span><span>ONE HOUSE</span></div>
       <h2 id="house-title" class="reveal">덧대고 고쳐 쓴 집</h2>
       <p class="body-copy reveal">달동네의 집은 한 번에 지어지지 않았다. 판잣집에서 시작해 지붕을 얹고 벽을 덧대며 고쳐 쓴 흔적이 겹겹이 남아 있다.</p>
-      <details class="mfold mfold-copy" open>
-        <summary>연탄으로 난 겨울</summary>
-        <p class="body-copy">백사마을에서는 2024년 초까지도 80여 가구가 연탄을 때며 겨울을 났다.</p>
-      </details>
-      <p class="hint"><span>정릉골 집 사진의 점을 누르면 그 부분에 무엇이 있는지 나온다.</span></p>
       <figure class="house-figure house-solo">
         <div class="house-stage" id="house-stage">
           <img src="image/house-jeongneung.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="정릉골의 단층집. 골함석 지붕 위에 파란 방수포와 타이어가 얹혀 있고, 회색 페인트가 벗겨진 벽에 파란 X가 칠해져 있다">
@@ -204,30 +175,15 @@
       </div>
     </section>
 
-    <!-- 전폭 사진 구간 2 -->
-    <figure class="photo-band">
-      <img src="image/huimang-0784.jpg" width="1400" height="1050" alt="언덕에서 내려다본 희망촌. 방수포와 폐타이어, 태양광 패널이 지붕을 덮고 있다" loading="lazy" decoding="async">
-      <figcaption><b>노원구 상계동 희망촌</b> 방수포와 폐타이어, 태양광 패널로 지붕을 손본 집들. 희망촌은 지금도 사람들이 사는 마을이다. <span>2026.11</span></figcaption>
-    </figure>
 
-    <!-- 05 정비 단계: 단계 축 · 시간표 · 네 가지 -->
+    <!-- 04 정비 단계: 단계 축 · 시간표 · 네 가지 -->
     <section class="section far-section" id="stage" aria-labelledby="stage-title">
-      <div class="section-marker"><span>05 · 정비 단계</span><span>THE STAGES</span></div>
+      <div class="section-marker"><span>04 · 정비 단계</span><span>THE STAGES</span></div>
       <h2 id="stage-title" class="reveal">같은 출발, 다른 결말</h2>
       <p class="body-copy reveal">같은 출발점에서 어떤 마을은 아파트 공사장이 됐고, 어떤 마을은 남았다.</p>
-      <div class="stage-part" aria-labelledby="part-axis">
-        <h3 class="part-title" id="part-axis">단계 축</h3>
-        <p class="hint"><span>아직 남은 곳에서 사라진 곳까지. 이름을 누르면 사진 지도로 간다.</span></p>
+      <div class="stage-part">
         <div class="stage-axis" id="stage-axis"></div>
         <p class="axis-ends" aria-hidden="true"><span>← 남아 있음</span><span>사라짐 →</span></p>
-        <details class="mfold fold-all">
-          <summary>단계를 나눈 기준과 마을별 상태 보기</summary>
-          <div class="axis-explain">
-            <p>마을의 변화는 세 가지가 따로 움직인다. <b>주민 이주</b>는 사람이 떠났는지, <b>건물 철거</b>는 집이 헐렸는지, <b>정비사업</b>은 구역 지정·조합 인가·착공 같은 행정 절차가 어디까지 왔는지다. 정릉골은 주민 대부분이 떠났지만 집은 남아 있고, 백사마을은 철거가 끝났지만 아파트는 이제 짓기 시작했다.</p>
-          </div>
-          <h4 class="status-title">마을별 현재 상태와 기준일</h4>
-          <div class="status-table" id="status-table"></div>
-        </details>
       </div>
       <div class="stage-part" aria-labelledby="part-promise">
         <h3 class="part-title" id="part-promise">마을별 정비사업의 주요 시점과 현재 계획</h3>
@@ -244,29 +200,16 @@
           <p class="note">* 구룡마을 착공·준공 목표는 전체가 아닌 M·B2 블록(2,120세대) 기준이다. 희망촌은 2024년 노원구가 서울시에 주거환경개선사업 추진을 건의한 상태로, 정비사업이 시작되거나 확정된 것은 아니다. 일정이 정해지지 않은 곳은 화살표로 열어 두었다.</p>
         </details>
       </div>
-      <div class="stage-part" aria-labelledby="part-factors">
-        <h3 class="part-title" id="part-factors">길을 가른 네 가지</h3>
-        <p class="hint"><span>카드를 누르면 설명이 펼쳐진다.</span></p>
-        <div class="factor-cards" id="factor-cards"></div>
-      </div>
     </section>
 
-    <!-- 06 주민들의 선택과 앞으로의 변화: 보도로 확인한 내용만 -->
+    <!-- 05 주민들의 선택과 앞으로의 변화: 보도로 확인한 내용만 -->
     <section class="section near-section" id="people" aria-labelledby="people-title">
-      <div class="section-marker"><span>06 · 사람들</span><span>WHAT'S NEXT</span></div>
-      <div class="people-box">
-        <h2 id="people-title" class="reveal">마을의 변화, 사람들의 선택</h2>
-        <p>정비사업을 앞둔 마을에서 주민들의 선택은 한 가지가 아니다. 새 아파트를 기다리는 사람도, 임시 거처로 옮겼다 돌아오려는 사람도, 보상 문제로 떠나지 못한 사람도 있다.</p>
-        <ul>
-          <li><p><b>백사마을</b> 주민대표회의는 이주와 철거가 모두 끝났다고 밝혔고, 공사 현장 인근에 착공을 축하하는 현수막을 내걸었다.</p>
-            <details class="mfold mfold-in" open><summary>주민대표회의 위원장의 말</summary><p>주민대표회의 위원장은 “하루빨리 재개발이 이뤄져 편안한 주거 환경에서 살 수 있기를 주민 모두가 바라고 있다”고 말했다.</p></details>
-            <a class="pb-link" href="https://www.newsis.com/view/NISX20261123_0003879469" target="_blank" rel="noopener">기사 보기 · 김명현 인턴기자 →</a></li>
-          <li><p><b>구룡마을</b>에서는 SH 자료 기준 기존 거주 1,107세대 가운데 87세대가 아직 이주하지 않았다.</p>
-            <details class="mfold mfold-in" open><summary>재정착 계획과 SH 지원 기준</summary><p>임시 이주 주택으로 옮겼다가 재개발이 끝나면 다시 정착하겠다는 주민이 있는 반면, 보상금으로는 갈 곳이 없다며 남아 있는 주민도 있다. SH는 임시 이주 주택의 임대보증금을 면제하고 자격에 따라 월 임대료를 60~100% 감면한다. 목재·패널·비닐 등으로 지은 거주지는 비주택으로 보고 분양주택 공급 대상에서 제외했다.</p></details>
-            <a class="pb-link" href="https://www.newsis.com/view/NISX20261117_0003872143" target="_blank" rel="noopener">기사 보기 · 이소현 인턴기자 →</a></li>
-        </ul>
-        <p class="note">이주한 주민의 거처와 재정착 규모에 대한 공개 통계는 확인되지 않았다.</p>
-      </div>
+      <div class="section-marker"><span>05 · 사람들</span><span>WHAT'S NEXT</span></div>
+      <h2 id="people-title" class="reveal">마을의 변화, 사람들의 선택</h2>
+      <ul class="people-cards">
+        <li><a href="https://www.newsis.com/view/NISX20261123_0003879469" target="_blank" rel="noopener"><img src="image/baeksa-0499.jpg" width="1400" height="1050" alt="104마을 재탄생 현수막" loading="lazy" decoding="async"><span><b>백사마을</b>이주·철거 끝, 착공 현수막<small>기사 보기 · 김명현 인턴기자 →</small></span></a></li>
+        <li><a href="https://www.newsis.com/view/NISX20261117_0003872143" target="_blank" rel="noopener"><img src="image/guryong-46.jpg" width="1400" height="1050" alt="불탄 빈터 뒤 고층 아파트" loading="lazy" decoding="async"><span><b>구룡마을</b>1,107세대 중 87세대 미이주(SH)<small>기사 보기 · 이소현 인턴기자 →</small></span></a></li>
+      </ul>
     </section>
 
     <!-- 엔딩: 사진 위 문장 -->
@@ -293,11 +236,9 @@
         <li><a class="rel-card" href="https://www.newsis.com/view/NISX20240816_0002852627" target="_blank" rel="noopener"><img src="https://img1.newsis.com/2024/08/16/NISI20240816_0001630299_web.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><span class="rel-copy"><b>서울시, '노·도·강' 정비 속도 높인다…찾아가는 소통 회의</b><time>2024.08.18 11:15</time><span>이재은 기자</span></span></a></li>
         <li><a class="rel-card rel-more" href="https://www.newsis.com/economy/list?cid=10400&amp;scid=10405" target="_blank" rel="noopener"><b>건설·부동산<br>기사 더 보기 →</b></a></li>
       </ul>
-      <p class="hint"><span>좌우로 밀어 관련 기사를 더 볼 수 있다.<span class="d-only"> 기사는 뉴시스 홈페이지에서 새 창으로 열린다.</span></span></p>
     </section>
 
     <footer class="credits">
-      <p class="method"><b>이렇게 취재했습니다</b> 2026년 11월 백사마을·구룡마을, 정릉골, 희망촌과 상계1구역을 직접 찾아 걸으며 사진과 영상을 찍었습니다. 대부분의 마을이 철거·이주 단계라 주민 인터뷰 대신 현장에 남은 흔적과 내걸린 말, 뉴시스 보도를 바탕으로 기사를 구성했습니다. 사람이 사는 집과 개인 연락처, 번지는 가렸습니다. 마을 현황은 현장 취재일과 각 항목에 적은 보도 시점을 기준으로 했습니다.</p>
       <dl>
         <div><dt>취재</dt><dd>김명현 인턴기자</dd></div>
         <div><dt>자료</dt><dd>뉴시스 보도(2024.8.18 · 2026.9.9 · 2026.9.18 · 2026.11.11~24)</dd></div>

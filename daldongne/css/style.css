@@ -1250,3 +1250,264 @@ html.lb-open,html.lb-open body{overflow:hidden}
 #explorer{grid-template-areas:"left media" "info info"}
 @media (max-width:760px){#explorer{grid-template-areas:"left" "media" "info"}}
 .hero-byline{line-height:1.7}
+
+/* ===== v19: 설명 걷어내고 사진 위주로 ===== */
+#route .period-viewport,#explorer .ex-info{display:none}
+#explorer{grid-template-areas:"left media"}
+@media (max-width:760px){#explorer{grid-template-areas:"left" "media"}}
+.mosaic{padding:6px var(--gutter);background:var(--paper)}
+.mosaic ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(120px,16vw,230px);gap:6px}
+.mosaic li{position:relative;overflow:hidden;border-radius:3px;background:#2a343b}
+.mosaic li.big{grid-column:span 2;grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.mosaic li:hover img{transform:scale(1.04)}
+.mosaic span{position:absolute;left:8px;bottom:6px;font:500 11.5px var(--mono);color:#F6F0D7;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
+.mosaic li{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.mosaic.in li{opacity:1;transform:none}
+.mosaic.in li:nth-child(2){transition-delay:.06s}.mosaic.in li:nth-child(3){transition-delay:.12s}.mosaic.in li:nth-child(4){transition-delay:.18s}.mosaic.in li:nth-child(5){transition-delay:.24s}.mosaic.in li:nth-child(6){transition-delay:.3s}
+@media (max-width:700px){.mosaic{padding:4px 0}.mosaic ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:34vw;gap:4px}.mosaic li.big{grid-column:span 2;grid-row:span 2}}
+@media (prefers-reduced-motion:reduce){.mosaic li{opacity:1;transform:none;transition:none}}
+.people-cards{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.people-cards a{display:block;position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/3;background:#2a343b}
+.people-cards img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.people-cards a:hover img{transform:scale(1.04)}
+.people-cards span{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 16px;background:linear-gradient(to top,rgba(24,31,36,.9),rgba(24,31,36,0));color:#F6F0D7;font-size:15px;font-weight:600;line-height:1.5}
+.people-cards b{display:block;font-size:24px;letter-spacing:-.04em;color:#fff}
+.people-cards small{display:block;margin-top:4px;font-size:12.5px;color:#C5D89D;font-weight:700}
+@media (max-width:700px){.people-cards{grid-template-columns:1fr}}
+.db-card .db-sub{margin-top:10px}
+
+/* ===== v20: trinione 형식 — 마을별 챕터(큰 제목 · 숫자 · 사진 슬라이더) ===== */
+.hero-tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.hero-tags a{padding:6px 14px;border:1px solid rgba(246,240,215,.55);border-radius:999px;font-size:13.5px;font-weight:700;color:#F6F0D7;background:rgba(31,39,45,.25);backdrop-filter:blur(4px);transition:background .2s,color .2s}
+.hero-tags a:hover{background:#F6F0D7;color:#3B4953}
+.ch-intro{padding-bottom:clamp(40px,5vw,72px)}
+.ch-intro h2{font-size:clamp(34px,5vw,64px);line-height:1.15;letter-spacing:-.05em}
+.ch-index{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ch-index a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:8px;align-items:baseline}
+.ch-index img{grid-column:1 / -1;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;margin-bottom:10px;transition:transform .5s,filter .3s;filter:saturate(.85)}
+.ch-index a:hover img{filter:none}
+.ch-index .ci-n{font:500 12px var(--mono);color:var(--muted)}
+.ch-index b{font-size:18px;letter-spacing:-.03em}
+.ch-index small{grid-column:1 / -1;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.ch-index i{width:8px;height:8px;border-radius:50%}
+@media (max-width:700px){.ch-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}}
+.ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(64px,9vw,130px) var(--gutter);border-top:1px solid var(--line);background:var(--paper)}
+.ch.near-section{background:var(--paper-2)}
+.ch-rev .ch-text{order:2}
+.ch-k{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:14px;font-weight:800;color:var(--near)}
+.ch-k span{font:500 13px var(--mono);color:var(--muted)}
+.ch-k em{font-style:normal;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted)}
+.ch-k i{width:8px;height:8px;border-radius:50%}
+.ch h2{margin:16px 0 0;font-size:clamp(32px,4.2vw,56px);line-height:1.17;letter-spacing:-.05em;font-weight:800}
+.ch-lead{margin-top:20px;font-size:clamp(15.5px,1.3vw,18px);line-height:1.75;color:var(--text-2);max-width:30em;text-wrap:pretty}
+.ch-stats{margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--line)}
+.ch-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:16px 0 0}
+.ch-stats dd{margin:0;display:flex;align-items:baseline;gap:3px}
+.ch-stats b{font-size:clamp(34px,3.8vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ch-stats small{font-size:15px;font-weight:700}
+.ch-stats dt{font-size:12.5px;line-height:1.45;color:var(--muted);font-weight:600}
+.ch-where{margin-top:22px;font:500 12px var(--mono);color:var(--muted);letter-spacing:.02em}
+.ch-frame{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#2a343b}
+.ch-frame img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease,transform 1.2s cubic-bezier(.2,.6,.2,1)}
+.ch-frame img.out{opacity:.15}
+.ch-frame:hover img{transform:scale(1.02)}
+.ch-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:12px}
+.ch-cap{font-size:14px;line-height:1.6;color:var(--text-2);min-height:3.2em}
+.ch-cap b{margin-right:8px;color:var(--ink)}
+.ch-ctrl{flex:none;display:flex;align-items:center;gap:6px}
+.ch-ctrl button{width:40px;height:40px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:17px;cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
+.ch-ctrl button:hover{background:var(--ink);color:var(--paper)}
+.ch-count{font:500 12.5px var(--mono);color:var(--muted);min-width:58px;text-align:center}
+.ch-count b{color:var(--ink);font-weight:500}
+.ch .ch-text,.ch .ch-media{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.ch .ch-media{transition-delay:.15s}
+.ch.in .ch-text,.ch.in .ch-media{opacity:1;transform:none}
+@media (max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}.ch-rev .ch-text{order:0}}
+@media (max-width:700px){.ch-media{margin:0 calc(-1 * var(--gutter))}.ch-frame{border-radius:0}.ch-bar{padding:0 var(--gutter);flex-direction:column-reverse;gap:8px}.ch-cap{min-height:0}}
+@media (prefers-reduced-motion:reduce){.ch .ch-text,.ch .ch-media{opacity:1;transform:none;transition:none}.ch-frame img{transition:none}}
+
+/* ===== v21: 용어 상자 큰 글자 · 형성 배경 세로 시기 버튼 · 사람들 카드 ===== */
+.define-band .db-card{padding:28px 30px 26px}
+.define-band .db-tag{display:block;padding:0;border-radius:0;background:none!important;font-size:clamp(46px,6.2vw,88px);line-height:1;font-weight:800;letter-spacing:-.06em}
+.define-band .db-pan .db-tag{color:#b9c79a}
+.define-band .db-dal .db-tag{color:#dfe9bd}
+.define-band .db-sub{margin-top:22px;font-size:15px}
+.define-band .db-arrow span{font-size:14px}
+@media (max-width:700px){.define-band .db-card{padding:22px 20px}}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 02 지도: 서울 자치구 → 구 확대 */
+.atlas-section h2{font-size:clamp(34px,5vw,64px);line-height:1.15;letter-spacing:-.05em}
+.atlas2{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+@media (max-width:860px){.atlas2{grid-template-columns:minmax(0,1fr)}}
+.at-stage{position:relative;overflow:hidden;border-radius:6px;background:#e4ddc2;color:#3B4953}
+.at-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.at-gu path{fill:#F6F0D7;stroke:#c3ba97;stroke-width:.8;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill .4s}
+.at-gu path.hl{fill:#e3e8c8}
+.zoomed .at-gu path:not(.cur){fill:#efe9d2}
+.zoomed .at-gu path.cur{fill:#F6F0D7}
+.at-river{fill:#cfdcae}
+.at-dong path{fill:none;stroke:#a9a283;stroke-width:.7;stroke-dasharray:3 2;vector-effect:non-scaling-stroke;display:none}
+.at-dong path.cur{display:inline}
+.at-gusel{fill:none;stroke:#3B4953;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.at-vil{fill:#c8553d;fill-opacity:.3;stroke:#c8553d;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill-opacity .3s}
+.at-vil.on{fill-opacity:.6}
+.at-vil.approx{fill-opacity:.12;stroke-dasharray:3 2}
+.at-lab text{font-family:var(--sans);font-size:calc(var(--k,1) * 11px);fill:#7a7d72;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#F6F0D7;stroke-width:calc(var(--k,1) * 3px);stroke-linejoin:round;font-weight:600;transition:opacity .2s}
+.at-lab .at-gl.hl{fill:#3B4953;font-weight:800}
+.zoomed .at-lab .at-gl{display:none}
+.at-lab .at-dl,.at-lab .at-pk{display:none}
+.zoomed .at-lab .at-dl.cur,.zoomed .at-lab .at-pk.cur{display:inline}
+.at-lab .at-dl{font-size:calc(var(--k,1) * 10px);fill:#857f66}
+.at-lab .at-pk{fill:#56653f;font-weight:800;font-size:calc(var(--k,1) * 11.5px)}
+.at-lab .at-river-l{fill:#5f6e4a;font-weight:700;stroke:none}
+.moving .at-lab{opacity:0}
+.at-stage .xm-v{position:absolute;display:flex;align-items:center;gap:6px;flex-direction:row-reverse;transform:translate(calc(-100% + 12px),-50%);background:none;border:0;padding:4px;cursor:pointer;text-align:right;color:#3B4953;z-index:2}
+.at-stage .xm-v[hidden]{display:none}
+.at-stage .xm-v i{flex:none;width:16px;height:16px;border-radius:50%;background:#3B4953;border:3px solid #F6F0D7;box-shadow:0 0 0 2px #3B4953;transition:transform .2s,background .2s}
+.at-stage .xm-v span{display:flex;flex-direction:column;align-items:flex-end;background:rgba(246,240,215,.94);padding:4px 9px;border-radius:4px;box-shadow:0 1px 4px rgba(31,39,45,.18);white-space:nowrap}
+.at-stage .xm-v b{font-size:16px;line-height:1.25;letter-spacing:-.03em}
+.at-stage .xm-v small{font-size:11.5px;line-height:1.3;color:#5d665e;font-weight:600}
+.at-stage .xm-v:hover i,.at-stage .xm-v.on i{background:#c8553d;box-shadow:0 0 0 2px #c8553d;transform:scale(1.15)}
+.at-stage .xm-v.on span{background:#3B4953;color:#F6F0D7}.at-stage .xm-v.on small{color:#C5D89D}
+.at-stage .xm-v:focus-visible{outline:2px solid #3B4953;outline-offset:2px}
+.at-stage .xm-v.v-sanggye{transform:translate(calc(-100% + 12px),calc(-100% + 12px))}
+.at-stage .xm-v.v-baeksa{transform:translate(calc(-100% + 12px),-12px)}
+.at-stage .xm-v.v-jeongneung{transform:translate(calc(-100% + 12px),-12px)}
+.zoomed .xm-v small{display:none}
+.at-back{position:absolute;left:10px;top:10px;z-index:3;padding:7px 14px;min-height:38px;border:0;border-radius:999px;background:#3B4953;color:#F6F0D7;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(31,39,45,.25)}
+.at-back[hidden]{display:none}
+.at-hint{position:absolute;left:10px;bottom:10px;z-index:1;margin:0;padding:4px 10px;border-radius:999px;background:rgba(59,73,83,.85);color:#F6F0D7;font-size:12.5px;font-weight:700;pointer-events:none}
+.zoomed .at-hint{display:none}
+.at-scale{position:absolute;right:10px;bottom:22px;display:flex;align-items:center;gap:5px;font:600 11px var(--mono);color:#3B4953;pointer-events:none}
+.at-scale i{display:block;height:5px;border:1.5px solid #3B4953;border-top:0}
+.at-attr{position:absolute;right:8px;bottom:4px;font-size:10px;color:#7a7d72;pointer-events:none}
+.atlas-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.atlas-list li{flex:1;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;transition:background .25s}
+.atlas-list li.on{background:var(--paper-2)}
+.al-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:16px 14px;background:none;border:0;text-align:left;cursor:pointer}
+.al-btn:hover b{color:var(--near)}
+.al-n{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.al-n i{width:8px;height:8px;border-radius:50%}
+.al-btn b{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.04em;line-height:1.2;transition:color .2s}
+.al-btn small{font-size:13.5px;color:var(--text-2);font-weight:600}
+.al-more{padding:0 14px 16px}
+.al-more p{font-size:15px;font-weight:700;line-height:1.5}
+.al-go{display:inline-block;margin-top:8px;padding:7px 14px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:800}
+
+/* 04 형성 배경: 시기 버튼을 지도 높이에 맞춰 세로로 */
+.route-layout{align-items:stretch}
+.route-side{display:flex;flex-direction:column}
+.route-side .period-band{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:0;border-top:2px solid var(--ink)}
+.route-side .period-band button{display:flex;align-items:baseline;gap:14px;padding:0 16px;border:0;border-bottom:1px solid var(--line);background:none;font-size:clamp(22px,2.4vw,32px);font-weight:800;letter-spacing:-.03em;text-align:left;transition:background .2s,color .2s}
+.route-side .period-band button small{display:inline;font-size:14px;font-weight:600;color:var(--muted)}
+.route-side .period-band button:hover{background:var(--paper-2)}
+.route-side .period-band button[aria-pressed="true"]{background:var(--far);color:#fff}
+.route-side .period-band button[aria-pressed="true"] small{color:#dfe6c8}
+@media (max-width:960px){.route-side .period-band{display:flex;flex-wrap:wrap;gap:6px;border-top:0}.route-side .period-band button{padding:9px 12px;border:1px solid var(--line);font-size:16px;flex-direction:column;gap:0}.route-side .period-band button small{font-size:11px}}
+
+/* 06 사람들: 마을 이름을 사진보다 크게 */
+.people-cards a{aspect-ratio:16/10}
+.people-cards img{filter:brightness(.72)}
+.people-cards span{top:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 26px 22px;background:linear-gradient(to top,rgba(24,31,36,.85) 10%,rgba(24,31,36,.1) 70%)}
+.people-cards b{font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-.06em;margin-bottom:12px}
+.people-cards span{font-size:16px}
+@media (max-width:960px){.route-layout .route-side{order:-1}}
+/* 용어 상자: 등장 후에는 두 상자 모두 같은 속도로 반응 */
+.define-band.done .db-card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
+@media (hover:none){.define-band .db-card:hover,.define-band.in .db-card:hover{transform:none;box-shadow:none;border-color:#56646d}.define-band.done .db-card:active{transform:translateY(-4px);border-color:#C5D89D}}
+
+/* 03 네 마을 목차: 등장(사진이 아래에서 위로 펼쳐짐 → 글자) · 마우스 올리면 확대와 화살표 */
+.ch-index li{--d:0s}
+.ch-index li:nth-child(2){--d:.12s}.ch-index li:nth-child(3){--d:.24s}.ch-index li:nth-child(4){--d:.36s}
+.ch-index a{position:relative}
+.ch-index .ci-ph{display:block}
+.ch-index img{clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path .9s cubic-bezier(.65,0,.35,1) var(--d),transform 1.4s cubic-bezier(.2,.6,.2,1) var(--d),filter .3s}
+.ch-index .ci-n,.ch-index b,.ch-index small{opacity:0;transform:translateY(12px);transition:opacity .6s ease calc(var(--d) + .45s),transform .6s ease calc(var(--d) + .45s),color .25s}
+.ch-index.in img{clip-path:inset(0 0 0 0);transform:none}
+.ch-index.in .ci-n,.ch-index.in b,.ch-index.in small{opacity:1;transform:none}
+.ch-index .ci-go{position:absolute;right:2px;bottom:4px;font-size:20px;font-weight:700;color:var(--near);opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
+.ch-index.in a:hover img{transform:scale(1.04);transition:transform .6s cubic-bezier(.2,.6,.2,1),filter .3s;filter:none}
+.ch-index a:hover b{color:var(--near)}
+.ch-index a:hover .ci-go,.ch-index a:focus-visible .ci-go{opacity:1;transform:none}
+.ch-index li{overflow:visible}
+.ch-index a{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.ch-index img,.ch-index .ci-n,.ch-index b,.ch-index small{clip-path:none;opacity:1;transform:none;transition:none}}
+.ch-index .ci-ph{grid-column:1 / -1;overflow:hidden;border-radius:3px;margin-bottom:10px}
+.ch-index .ci-ph img{margin-bottom:0;border-radius:0}
+.ch-index a{overflow:visible}
+
+/* 02 지도 옆 마을 목록: 차례로 등장 · 구분선 그리기 · 단계 색 막대 · 화살표 · 펼침 */
+.atlas-list li{position:relative;border-bottom:0;--sd:0s}
+.atlas-list li:nth-child(2){--sd:.12s}.atlas-list li:nth-child(3){--sd:.24s}.atlas-list li:nth-child(4){--sd:.36s}
+.atlas-list li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.65,0,.35,1) calc(var(--sd) + .2s)}
+.atlas-list .al-btn,.atlas-list .al-more{opacity:0;transform:translateX(28px);transition:opacity .6s ease var(--sd),transform .6s cubic-bezier(.2,.7,.2,1) var(--sd)}
+.atlas-list.in li::after{transform:scaleX(1)}
+.atlas-list.in .al-btn,.atlas-list.in .al-more{opacity:1;transform:none}
+.atlas-list li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--c);transform:scaleY(0);transform-origin:top;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.atlas-list li:hover::before,.atlas-list li.on::before{transform:scaleY(1)}
+.al-btn{position:relative;padding-left:20px}
+.al-more{padding-left:20px}
+.al-btn b,.al-btn small,.al-n{transition:transform .3s cubic-bezier(.2,.7,.2,1),color .2s}
+.al-btn:hover b,.atlas-list li.on .al-btn b{transform:translateX(6px)}
+.al-btn:hover small,.atlas-list li.on .al-btn small{transform:translateX(6px)}
+.al-arrow{position:absolute;right:16px;top:50%;font-size:24px;font-weight:700;color:var(--near);opacity:0;transform:translate(-10px,-50%);transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.al-btn:hover .al-arrow,.al-btn:focus-visible .al-arrow{opacity:1;transform:translate(0,-50%)}
+.atlas-list li.on .al-arrow{opacity:1;transform:translate(0,-50%) rotate(90deg)}
+.atlas-list li.on{background:var(--paper-2)}
+.al-more:not([hidden]){animation:alOpen .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes alOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.al-go{transition:background .2s,transform .2s}
+.al-go:hover{background:var(--near);transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.atlas-list li::after{transform:none;transition:none}.atlas-list .al-btn,.atlas-list .al-more{opacity:1;transform:none;transition:none}.al-more:not([hidden]){animation:none}}
+
+/* v22: 챕터 → 지도로 돌아가기 · 시기 버튼 가운데 정렬 · 제목만 남은 네 마을 장 */
+.ch-back{display:inline-flex;align-items:center;gap:6px;margin-top:22px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:800;color:var(--ink);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.ch-back:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:translateY(-2px)}
+.route-side .period-band button{justify-content:center;align-items:center;text-align:center}
+.ch-intro{padding-bottom:clamp(56px,7vw,100px)}
+/* 좁은 화면: 지도 라벨은 이름만(주소는 아래 목록에) */
+@media (max-width:600px){.at-stage .xm-v small{display:none}.at-stage .xm-v b{font-size:13px}.at-stage .xm-v span{padding:2px 6px}.at-stage .xm-v i{width:12px;height:12px;border-width:2px}}
+
+/* v23: 지도로 돌아가기 버튼 강조 · 희망촌 구역 선택 */
+.ch-back{margin-top:28px;padding:13px 22px 13px 18px;gap:10px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:800;box-shadow:0 6px 18px rgba(31,39,45,.18)}
+.ch-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.ch-back span{display:inline-block;transition:transform .25s}
+.ch-back:hover{background:var(--near);color:#fff;transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,39,45,.25)}
+.ch-back:hover span{transform:translateY(-3px)}
+.near-section .ch-back{background:#C5D89D;color:#1f272d}
+.near-section .ch-back:hover{background:#F6F0D7;color:#1f272d}
+.ch-zones{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ch-zones button{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:14px;font-weight:800;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ch-zones i{width:9px;height:9px;border-radius:50%}
+.ch-zones small{font-size:12px;font-weight:600;color:var(--muted)}
+.ch-zones button:hover{border-color:var(--ink)}
+.ch-zones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ch-zones button[aria-pressed="true"] small{color:inherit;opacity:.75}
+@media (max-width:700px){.ch-zones{padding:0 var(--gutter)}}
+
+/* v24: 단계 축 자동 시범 — 선이 01→04로 차오르고 손잡이가 지나간 단계의 카드가 뜬다 */
+.stage-axis.ax-demo::before{clip-path:inset(0 calc((1 - var(--p,1)) * 100%) 0 0)}
+.ax-handle{position:absolute;top:4px;left:calc(var(--p,0) * 100%);z-index:3;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--olive-ink);box-shadow:0 0 0 7px rgba(197,216,157,.45),0 6px 16px rgba(31,39,45,.25);transform:translate(-50%,-50%);pointer-events:none;transition:opacity .5s,transform .5s}
+.ax-done .ax-handle{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.ax-demo .stage-col .st-ic{transform:scale(.5);opacity:.35;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.ax-demo .stage-col .stage-head,.ax-demo .stage-col .chip{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.ax-demo .stage-col.shown .st-ic{transform:none;opacity:1}
+.ax-demo .stage-col.shown .stage-head,.ax-demo .stage-col.shown .chip{opacity:1;transform:none}
+.ax-demo .stage-col.shown .chip:nth-of-type(1){transition-delay:.12s}.ax-demo .stage-col.shown .chip:nth-of-type(2){transition-delay:.26s}
+.ax-done .stage-col .chip{transition-delay:0s!important}
+.ax-done .stage-col:hover .st-ic{transform:scale(1.12)}
+@media (max-width:700px){.ax-handle{display:none}}
+.ax-done .stage-col.shown .chip:not(:disabled):hover,.ax-done .stage-col.shown .chip:not(:disabled):focus-visible{transform:translateY(-3px)}
+
+/* v25: 시간표 큰 글자 키우기(작은 분류 글자를 뺀 자리만큼 위아래 간격 조정) */
+@media (min-width:701px){
+  .pc-track{height:104px}
+  .pc-row{min-height:104px}
+  .pc-gap{top:51px}
+  .pc-dot{top:52px}
+  .pc-tag{font-size:15px;line-height:1.25;letter-spacing:-.02em}
+  .pc-tag.above{top:12px}.pc-tag.below{top:68px}
+  .pc-name{font-size:19px}
+}
