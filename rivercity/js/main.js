@@ -1,0 +1,196 @@
+/* 수락리버시티 인터랙션. 외부 라이브러리 없음 */
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const G = window.RC_GEO, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const U = '#D9682B', S = '#2A5CAA';
+
+/* ---------- 3D 배치도 ---------- */
+const model = (() => {
+  const cv = $('#model-canvas'), cx = cv.getContext('2d');
+  const sec = $('#model');
+  let W = 0, H = 0, drag = 0, prog = 0, queued = false;
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const rgb = c => `rgb(${c.map(Math.round)})`;
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const GREY = [196, 203, 202], CU = hex(U), CS = hex(S);
+  // 반시계 방향으로 통일해 바깥쪽 면만 그린다
+  const apts = G.apt.map(a => {
+    const p = a.p, area = p.reduce((s, q, i) => { const o = p[(i + p.length - 1) % p.length]; return s + o[0] * q[1] - q[0] * o[1]; }, 0);
+    const q = area < 0 ? [...p].reverse() : p;
+    return { k: a.k, h: a.h * 2.9, p: q, c: [q.reduce((s, v) => s + v[0], 0) / q.length, q.reduce((s, v) => s + v[1], 0) / q.length] };
+  });
+  const names = { 1: ['1단지', -118, 160], 2: ['2단지', 55, 185], 3: ['3단지', 75, -60], 4: ['4단지', 5, -250] };
+  const clamp = v => Math.max(0, Math.min(1, v));
+
+  function draw() {
+    queued = false;
+    if (!W) return;
+    const small = W < 1000, dpr = Math.min(2, devicePixelRatio || 1);
+    const th = (small ? .28 : 1.02) + prog * (small ? .3 : .5) + drag, el = .82;
+    const c = Math.cos(th), s = Math.sin(th), sp = Math.sin(el), cp = Math.cos(el);
+    const flat = (x, y, z = 0) => [x * c - y * s, -(x * s + y * c) * sp - z * cp];
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const a of apts) for (const z of [0, a.h]) { const [x, y] = flat(a.c[0], a.c[1], z); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const box = small ? [12, 44, W - 12, H - 210] : [Math.max(W * .36, W > 1384 ? (W - 1384) / 2 + 460 : 0), 40, W - 48, H - 40];
+    const k = Math.min((box[2] - box[0]) / (x1 - x0 + 60), (box[3] - box[1]) / (y1 - y0 + 60));
+    const ox = (box[0] + box[2]) / 2 - k * (x0 + x1) / 2, oy = (box[1] + box[3]) / 2 - k * (y0 + y1) / 2;
+    const P = (x, y, z) => { const q = flat(x, y, z); return [ox + q[0] * k, oy + q[1] * k]; };
+    const path = (pts, z) => { cx.beginPath(); pts.forEach((p, i) => { const q = P(p[0], p[1], z); i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]); }); };
+    const f = prog * 3, tu = clamp((f - .35) * 2.5), ts = clamp((f - 1.35) * 2.5), tw = clamp((f - 2.35) * 2.5);
+
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); cx.lineJoin = cx.lineCap = 'round';
+    cx.fillStyle = '#DBE4DA'; for (const p of G.park) { path(p); cx.fill(); }
+    for (const [w, p] of G.road) { path(p); cx.strokeStyle = '#F7F9F8'; cx.lineWidth = [3, 8, 13][w] * k; cx.stroke(); }
+    for (const z in G.zone) { path(G.zone[z]); const t = z < 3 ? tu : ts; cx.fillStyle = rgb(mix([221, 227, 224], z < 3 ? [250, 226, 211] : [213, 224, 243], t)); cx.fill(); }
+    cx.strokeStyle = rgb(mix([160, 192, 201], [42, 140, 168], tw));
+    for (const p of G.river) { path(p); cx.lineWidth = 34 * k; cx.stroke(); }
+    for (const p of G.stream) { path(p); cx.lineWidth = (11 + 7 * tw) * k; cx.stroke(); }
+
+    apts.sort((a, b) => (b.c[0] * s + b.c[1] * c) - (a.c[0] * s + a.c[1] * c));
+    for (const a of apts) {
+      const t = a.k < 3 ? tu : ts, base = mix(GREY, a.k < 3 ? CU : CS, t), wall = mix([238, 241, 240], base, .16);
+      const n = a.p.length, faces = [];
+      for (let i = 0; i < n; i++) {
+        const p = a.p[i], q = a.p[(i + 1) % n], nx = q[1] - p[1], ny = p[0] - q[0], len = Math.hypot(nx, ny) || 1;
+        if (nx * s + ny * c < 0) faces.push([p, q, (nx * c - ny * s) / len, (p[0] + q[0]) * s + (p[1] + q[1]) * c]);
+      }
+      faces.sort((m, o) => o[3] - m[3]);
+      for (const [p, q, side] of faces) {
+        const v = [P(p[0], p[1], 0), P(q[0], q[1], 0), P(q[0], q[1], a.h), P(p[0], p[1], a.h)];
+        cx.beginPath(); v.forEach((e, i) => i ? cx.lineTo(e[0], e[1]) : cx.moveTo(e[0], e[1])); cx.closePath();
+        cx.fillStyle = cx.strokeStyle = rgb(wall.map(m => m * (.88 + .1 * side))); cx.lineWidth = .6; cx.fill(); cx.stroke();
+      }
+      path(a.p, a.h); cx.closePath(); cx.fillStyle = rgb(base); cx.fill(); cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = .8; cx.stroke();
+    }
+    const fs = small ? 14 : 17; cx.font = `700 ${fs}px "Pretendard Variable",Pretendard,sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    const tag = (txt, x, y, z, bg) => { const q = P(x, y, z), w = cx.measureText(txt).width + 18, h = fs + 12; cx.fillStyle = bg; cx.fillRect(q[0] - w / 2, q[1] - h / 2, w, h); cx.fillStyle = '#fff'; cx.fillText(txt, q[0], q[1] + 1); };
+    for (const z in names) { const [t, x, y] = names[z], on = z < 3 ? tu : ts; tag((on > .5 ? (z < 3 ? '의정부 ' : '서울 ') : '') + t, x, y, 62, on > .5 ? (z < 3 ? '#AD4A14' : '#234E92') : '#1D2528'); }
+    if (tw > .5) tag('벽천', -110, -72, 12, '#17677E');
+  }
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  new ResizeObserver(() => { W = cv.clientWidth; H = cv.clientHeight; const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; ask(); }).observe(cv);
+  let px = null;
+  cv.addEventListener('pointerdown', e => { px = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (px !== null) { drag += (e.clientX - px) * .006; px = e.clientX; ask(); } });
+  for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, () => { px = null; });
+  document.fonts?.ready.then(ask);
+  return () => { const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const p = clamp(-r.top / (r.height - innerHeight)); if (p !== prog) { prog = p; ask(); } };
+})();
+
+/* ---------- 3D 모형 ---------- */
+/* model/index.html을 배경으로 깔고 스크롤에 맞춰 장면을 바꾼다. 못 불러오면 위의 캔버스 배치도가 그대로 남는다 */
+const view3d = (() => {
+  const sec = $('#model'), stage = $('.stage', sec), bar = $('#m3-bar'), wait = $('#m3-wait'), steps = $$('.step', sec);
+  const fr = $('#m3'), others = [$('.masthead'), $('.steps', sec), ...$$('main > *').filter(e => e !== sec)];
+  let site = null, cur = -1, full = false, want, back = null;
+  fr.inert = true;
+  const at = () => { let s = 0; steps.forEach((e, i) => { if (e.getBoundingClientRect().top < innerHeight * .5) s = i; }); return s; };
+  function sync(jump) { if (!site || full) return; const n = at(); if (n === cur) return; cur = n; site.story(n, jump); }
+  function run() { wait.hidden = true; site.open(want); fr.focus(); }
+  function open(k) {
+    want = k; back = document.activeElement; full = true;
+    stage.classList.add('full'); bar.hidden = false; wait.hidden = !!site; fr.inert = false;
+    stage.setAttribute('role', 'dialog'); stage.setAttribute('aria-modal', 'true');
+    document.documentElement.classList.add('lock'); others.forEach(e => { e.inert = true; });
+    history.pushState({ m3: 1 }, ''); $('#m3-close').focus();
+    if (site) setTimeout(run, 120); // 화면 크기가 바뀐 뒤에 시작
+  }
+  function close() {
+    if (!full) return; full = false; cur = -1;
+    stage.classList.remove('full'); stage.removeAttribute('role'); stage.removeAttribute('aria-modal');
+    bar.hidden = wait.hidden = true; fr.inert = true;
+    document.documentElement.classList.remove('lock'); others.forEach(e => { e.inert = false; });
+    back?.focus({ preventScroll: true }); setTimeout(() => sync(true), 120);
+  }
+  const leave = () => history.state?.m3 ? history.back() : close();
+  addEventListener('popstate', close);
+  addEventListener('keydown', e => { if (full && e.key === 'Escape') leave(); });
+  $('#m3-close').addEventListener('click', leave);
+  document.addEventListener('click', e => { const b = e.target.closest('[data-m3]'); if (b) open(b.dataset.m3); });
+  fr.addEventListener('load', () => {
+    if (!fr.getAttribute('src')) return;
+    site = fr.contentWindow.site || null;
+    if (!site) { if (full) leave(); document.documentElement.classList.add('no3d'); return; }
+    fr.contentWindow.addEventListener('keydown', e => { if (full && e.key === 'Escape' && !e.defaultPrevented) leave(); });
+    stage.classList.add('ready'); cur = -1; full ? run() : sync(true);
+  });
+  const load = () => (window.requestIdleCallback || setTimeout)(() => { fr.src = fr.dataset.src; });
+  document.readyState === 'complete' ? load() : addEventListener('load', load, { once: true });
+  return () => sync();
+})();
+
+/* ---------- 거래 점 ---------- */
+const deals = (() => {
+  const box = $('#dots'), N = 73, STEP = [
+    ['규제 전 · 2024년 8월 10일~2025년 10월 15일', 18, 36],
+    ['규제 후 · 2025년 10월 16일~2026년 12월 21일', 45, 28]];
+  const el = Array.from({ length: N }, () => box.appendChild(document.createElement('i')));
+  /* 0~17 의정부, 18~45 서울, 46~53 규제 뒤 의정부 자리로, 54~72 규제 뒤 새로 나타남 */
+  const side = (i, st) => i < 18 ? 'u' : i < 46 ? 's' : i < 54 ? (st ? 'u' : 's') : 'u';
+  let cur = -1;
+  function lay() {
+    const w = box.clientWidth, h = box.clientHeight; if (!w || cur < 0) return;
+    const half = (w - (innerWidth <= 700 ? 16 : 32)) / 2; let cols = 5, g;
+    for (; cols < 16; cols++) { g = half / cols; if (Math.ceil(45 / cols) * g <= h) break; }
+    g = Math.min(g, 44); const n = { u: 0, s: 0 };
+    el.forEach((e, i) => {
+      const sd = side(i, cur), off = cur === 0 && i > 53, k = off ? i - 27 : n[sd]++;
+      const x = (sd === 's' ? w - half : 0) + (k % cols) * g, y = Math.floor(k / cols) * g;
+      e.style.width = e.style.height = g * .74 + 'px'; e.style.transform = `translate(${x}px,${y}px)`;
+      e.className = sd + (off ? ' off' : '');
+    });
+  }
+  function set(st) { if (st === cur) return; cur = st; $('#deal-period').textContent = STEP[st][0]; $('#n-u').textContent = STEP[st][1]; $('#n-s').textContent = STEP[st][2]; lay(); }
+  new ResizeObserver(lay).observe(box); set(0);
+  return () => { let s = 0; $$('#deals .step').forEach((e, i) => { if (e.getBoundingClientRect().top < innerHeight * .5) s = i; }); set(s); };
+})();
+
+/* ---------- 계산기 ---------- */
+(() => {
+  const PU = 64500, PS = 72000, MAX = 45000; // 만원
+  const won = v => (v >= 10000 ? Math.floor(v / 10000) + '억' : '') + (v % 10000 || '') + '만원';
+  const cashU = Math.round(PU * .3), q1 = $('#q1'), q2 = $('#q2');
+  const press = (q, v) => $$('button', q).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  function show(ltv) {
+    const c = ltv ? Math.round(PS * (100 - ltv) / 100) : 0, out = $('#cash-s');
+    $('#bar-s').style.transform = `scaleX(${c / MAX})`;
+    $('#ltv').textContent = ltv ? `대출 ${ltv}%` : '대출 비율은 답에 따라 달라진다';
+    out.textContent = ltv ? won(c) : '질문에 답하면 나온다'; out.classList.toggle('wait', !ltv);
+    $('#diff').innerHTML = ltv ? `서울 쪽이 현금 <b>${won(c - cashU)}</b> 더 든다.` : '';
+  }
+  $('#bar-u').style.transform = `scaleX(${cashU / MAX})`;
+  q1.addEventListener('click', e => { const v = e.target.dataset?.v; if (!v) return; press(q1, v); press(q2, ''); q2.hidden = v === '1'; show(v === '1' ? 70 : 0); });
+  q2.addEventListener('click', e => { const v = e.target.dataset?.v; if (!v) return; press(q2, v); show(v === '1' ? 60 : 40); });
+  show(0);
+})();
+
+/* ---------- 사러 오는 사람 ---------- */
+$('.buyer-btns').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('.buyer-btns button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#buyer-tx').textContent = b.dataset.t;
+});
+
+/* ---------- 선택 ---------- */
+(() => {
+  const T = {
+    u: ['의정부 쪽을 골랐다면', [['좋은 점', '첫 집이 아니어도 대출이 70%까지 나온다. 84㎡에 현금 1억9350만원이 든다.'], ['좋은 점', '도봉산역까지 12~13분으로 서울 쪽보다 가깝다.'], ['아쉬운 점', '초등학생은 중랑천을 건너 학교에 가고, 장은 4단지 상가까지 가서 본다.']]],
+    s: ['서울 쪽을 골랐다면', [['좋은 점', '마트와 약국, 병원, 학원이 4단지 상가에 모여 있다.'], ['좋은 점', '육교를 건너면 수락초여서 아이가 찻길을 건널 일이 없다.'], ['아쉬운 점', '첫 집이 아니면 현금이 최대 2억3850만원 더 들고, 2년간 직접 살아야 한다.']]] };
+  $('.doors').addEventListener('click', e => {
+    const b = e.target.closest('.door'); if (!b) return; const [h, l] = T[b.dataset.side];
+    $('.doors').classList.add('picked'); $$('.door').forEach(d => d.setAttribute('aria-pressed', d === b));
+    $('#outcome').innerHTML = `<h3>${h}</h3><ul>${l.map(([k, t]) => `<li><b>${k}</b><span>${t}</span></li>`).join('')}</ul>`;
+  });
+})();
+
+/* ---------- 스크롤 ---------- */
+const links = $$('.masthead nav a'), parts = links.map(a => $(a.hash)); let tick = false;
+function onScroll() {
+  tick = false; model(); view3d(); deals();
+  $('#progress').style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
+  let n = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .4) n = i; });
+  links.forEach((a, i) => a.classList.toggle('on', i === n));
+}
+addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('resize', onScroll); onScroll();
+})();

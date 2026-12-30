@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) / APTLAB -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EJXNGBHGZW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EJXNGBHGZW');
+    document.documentElement.classList.add('js');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>같은 아파트, 다른 주소…수락리버시티 | 비주얼 뉴시스</title>
+  <meta name="description" content="개천을 사이에 두고 1·2단지는 의정부, 3·4단지는 서울인 수락리버시티. 네 단지를 3D 모형으로 둘러보고, 나라면 어느 쪽을 살지 직접 계산해 본다.">
+  <meta name="author" content="뉴시스">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#F3F5F4">
+  <link rel="canonical" href="https://aptlab.newsis.com/rivercity/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="APTLAB · 뉴시스">
+  <meta property="og:title" content="같은 아파트, 다른 주소…수락리버시티 | 비주얼 뉴시스">
+  <meta property="og:description" content="개천 왼쪽은 의정부, 오른쪽은 서울. 나라면 어느 쪽을 살까.">
+  <meta property="og:url" content="https://aptlab.newsis.com/rivercity/">
+  <meta property="og:image" content="https://aptlab.newsis.com/rivercity/image/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="벽천 둑길에서 본 수락리버시티. 개천 왼쪽은 의정부, 오른쪽은 서울이다">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="같은 아파트, 다른 주소…수락리버시티 | 비주얼 뉴시스">
+  <meta name="twitter:description" content="개천 왼쪽은 의정부, 오른쪽은 서울. 나라면 어느 쪽을 살까.">
+  <meta name="twitter:image" content="https://aptlab.newsis.com/rivercity/image/og.jpg">
+  <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="image/hero.webp" media="(min-width:701px)">
+  <link rel="preload" as="image" href="image/hero-m.webp" media="(max-width:700px)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css?v=20261230-6">
+  <script src="js/geo.js?v=20261230-6" defer></script>
+  <script src="js/main.js?v=20261230-6" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#part1">본문으로 바로가기</a>
+  <header class="masthead">
+    <a class="brand" href="../" aria-label="APTLAB 홈">APT<span>LAB</span></a>
+    <nav aria-label="기사 구성">
+      <a href="#part1">두 주소</a><a href="#part2">걷기</a><a href="#part3">계산</a><a href="#part4">선택</a>
+    </nav>
+    <i class="progress" id="progress" aria-hidden="true"></i>
+  </header>
+
+  <main>
+    <!-- 첫 화면: 벽천 둑길(IMG_1670) -->
+    <section class="hero" aria-labelledby="title">
+      <picture>
+        <source media="(max-width:700px)" srcset="image/hero-m.webp">
+        <img src="image/hero.webp" width="2200" height="1650" alt="벽천 둑길에서 상류를 본 모습. 마른 풀이 덮인 개천 양쪽으로 아파트가 서 있다" fetchpriority="high">
+      </picture>
+      <div class="hero-copy">
+        <h1 id="title">같은 아파트,<br>다른 주소</h1>
+      </div>
+      <p class="hero-sub">이름이 같은 수락리버시티 네 단지 사이로 개천이 흐른다.<br>나라면 개천 어느 쪽을 살까.</p>
+      <div class="banks" aria-hidden="true">
+        <p class="bank u"><b>의정부</b>1·2단지</p>
+        <p class="bank s"><b>서울</b>3·4단지</p>
+      </div>
+      <p class="hero-by">글·사진 김명현 인턴기자</p>
+    </section>
+
+    <!-- PART 01 -->
+    <section id="part1" class="part-head wrap">
+      <p class="part">PART 01</p>
+      <h2>개천 하나, 두 개의 주소</h2>
+      <p class="lead">지난 24일 낮 수락리버시티 단지 안은 조용했다. 단지 사이를 흐르는 개천의 짧은 다리를 건너도 같은 이름의 아파트가 이어졌다. 바뀐 것은 주소였다.</p>
+    </section>
+
+    <section class="scrolly" id="model" aria-label="수락리버시티 3D 배치도">
+      <div class="stage">
+        <canvas id="model-canvas" role="img" aria-label="수락리버시티 40개 동의 입체 배치도. 벽천 북쪽 1·2단지는 의정부, 남쪽 3·4단지는 서울이다"></canvas>
+        <iframe id="m3" title="수락리버시티 3D 모형" data-src="model/index.html?v=20261230-6"></iframe>
+        <p class="stage-hint">좌우로 끌면 돌려 볼 수 있다</p>
+        <button type="button" class="m3-open" data-m3="">모형 직접 둘러보기</button>
+        <div class="m3-bar" id="m3-bar" hidden><b>수락리버시티 3D 모형</b><button type="button" id="m3-close">기사로 돌아가기</button></div>
+        <p class="m3-wait" id="m3-wait" hidden>모형을 불러오는 중이다</p>
+      </div>
+      <div class="steps">
+        <article class="step" data-step="0"><div class="card"><h3>이름이 같은 네 단지</h3><p>2009년 함께 입주한 40개 동 2397가구다. 겉모습만으로는 어디까지가 어느 도시인지 알기 어렵다.</p></div></article>
+        <article class="step" data-step="1"><div class="card"><h3>개천 북쪽은 <em class="u">의정부</em></h3><p>1단지 680가구와 2단지 473가구의 주소는 경기 의정부시 장암동이다.</p></div></article>
+        <article class="step" data-step="2"><div class="card"><h3>개천 남쪽은 <em class="s">서울</em></h3><p>3단지 696가구와 4단지 548가구의 주소는 서울 노원구 상계동이다.</p></div></article>
+        <article class="step" data-step="3"><div class="card"><h3>경계는 벽천</h3><p>단지 사이를 흐르는 개천 하나가 시와 도를 가른다. 대출 한도와 다니는 초등학교도 여기서 갈린다.</p></div></article>
+      </div>
+    </section>
+
+    <section class="wrap facts" aria-label="기본 정보">
+      <dl>
+        <div><dt>입주</dt><dd>2009년</dd></div>
+        <div><dt>동</dt><dd>40개 동</dd></div>
+        <div><dt>가구</dt><dd>2397가구</dd></div>
+        <div><dt>최고 층수</dt><dd>15층</dd></div>
+        <div><dt>용적률</dt><dd>166~189%</dd></div>
+        <div><dt>건폐율</dt><dd>19~22%</dd></div>
+      </dl>
+      <p>건폐율이 낮아 단지 땅의 80% 가까이는 건물 없이 길과 조경, 놀이터로 쓰인다.</p>
+    </section>
+
+    <figure class="wide">
+      <img src="image/signpost.webp" width="1280" height="960" loading="lazy" decoding="async" alt="누원로의 초록색 도로 표지판. 직진 화살표 옆에 4,3,2,1단지라고 적혀 있다">
+      <figcaption>누원로 이정표는 서울과 의정부를 나누지 않는다. ‘4,3,2,1단지’가 한 방향이다.</figcaption>
+    </figure>
+
+    <!-- PART 02 -->
+    <section id="part2" class="part-head wrap">
+      <p class="part">PART 02</p>
+      <h2>역, 학교, 상가까지 걸어 보니</h2>
+      <p class="lead">네 단지는 같은 역과 같은 상가를 쓴다. 초등학교 가는 길은 개천을 사이에 두고 갈린다.</p>
+    </section>
+
+    <section class="wrap ways" aria-label="역과 학교, 상가까지 가는 길">
+      <article class="way">
+        <div class="way-tx"><h3>역까지 12~17분</h3><p>1단지에서 도봉산역까지 12분 남짓 걸렸다. 지하보도로 동부간선도로 밑을 지나 중랑천을 건너고, 서울창포원 옆을 따라간다. 서울 쪽 3·4단지에서는 15~17분이 걸린다.</p><button type="button" class="go3d" data-m3="c">도봉산역까지 3D로 걸어보기</button></div>
+        <div class="shots n4"><figure><img src="image/underpass-gate.webp" width="1280" height="960" alt="지하보도 출입구" loading="lazy" decoding="async"><figcaption>동부간선도로 아래 지하보도</figcaption></figure><figure><img src="image/jungnang-bridge.webp" width="1280" height="960" alt="중랑천을 건너는 보행 다리와 도봉산" loading="lazy" decoding="async"><figcaption>중랑천 다리</figcaption></figure><figure><img src="image/changpo-path.webp" width="1280" height="960" alt="억새 사이로 난 서울창포원 산책길" loading="lazy" decoding="async"><figcaption>서울창포원</figcaption></figure><figure><img src="image/station.webp" width="1280" height="960" alt="도봉산역 1번 출입구" loading="lazy" decoding="async"><figcaption>1·7호선 도봉산역</figcaption></figure></div>
+      </article>
+      <article class="way">
+        <div class="way-tx"><h3>학교 가는 길은 다르다</h3><p>1·2단지 초등학생은 찻길 옆 보도로 중랑천을 건너 도봉구 서울누원초에 간다. 3·4단지 초등학생은 육교만 건너면 노원구 서울수락초다.</p></div>
+        <div class="schools">
+          <div class="u"><p class="school"><b>의정부 1·2단지</b>서울누원초 10분</p><div class="shots"><figure><img src="image/school-bridge.webp" width="1280" height="960" alt="중랑천을 건너는 다리의 보도 난간" loading="lazy" decoding="async"><figcaption>차가 오가는 중랑천 다리</figcaption></figure><figure><img src="image/nuwon-school.webp" width="1280" height="960" alt="붉은 벽돌로 지은 서울누원초등학교" loading="lazy" decoding="async"><figcaption>서울누원초</figcaption></figure></div><button type="button" class="go3d" data-m3="n">누원초까지 3D로 걸어보기</button></div>
+          <div class="s"><p class="school"><b>서울 3·4단지</b>서울수락초 7분</p><div class="shots"><figure><img src="image/overpass.webp" width="1280" height="960" alt="지붕이 덮인 육교" loading="lazy" decoding="async"><figcaption>지붕이 있는 육교</figcaption></figure><figure><img src="image/surak-school.webp" width="1280" height="960" alt="서울수락초등학교 정문" loading="lazy" decoding="async"><figcaption>서울수락초</figcaption></figure></div><button type="button" class="go3d" data-m3="s">수락초까지 3D로 걸어보기</button></div>
+        </div>
+      </article>
+      <article class="way">
+        <div class="way-tx"><h3>1·2단지는 장 보러 개천을 건넌다</h3><p>1·2단지 안에는 편의점과 미용실, 카페 정도가 있다. 장을 보거나 병원에 가려면 다리를 건너 4단지 상가로 간다. 걸어서 5분 정도다.</p><button type="button" class="go3d" data-m3="m">4단지 상가까지 3D로 걸어보기</button></div>
+        <div class="shots n3"><figure><img src="image/d2-shop.webp" width="1280" height="960" alt="편의점과 미용실이 있는 2단지 상가동" loading="lazy" decoding="async"><figcaption>의정부 2단지 상가동</figcaption></figure><figure><img src="image/d4-street.webp" width="1280" height="960" alt="빵집과 약국, 학원, 한의원이 들어선 4단지 상가 거리" loading="lazy" decoding="async"><figcaption>학원과 카페, 병원이 모인 서울 4단지 상가</figcaption></figure><figure><img src="image/d4-shop.webp" width="1280" height="960" alt="4단지 정문 앞 마트" loading="lazy" decoding="async"><figcaption>서울 4단지 정문 앞 마트</figcaption></figure></div>
+      </article>
+      <p class="note">학교까지 시간은 지도 앱 기준. 사진은 12월 24일 촬영. 3D 모형의 건물 외관과 일부 시설 위치는 추정이다.</p>
+    </section>
+
+    <section class="wrap block">
+      <h3 class="h3">단지별로 비교하면</h3>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr><td></td><th colspan="2" scope="colgroup" class="u">의정부</th><th colspan="2" scope="colgroup" class="s">서울</th></tr>
+            <tr><th scope="col">항목</th><th scope="col">1단지</th><th scope="col">2단지</th><th scope="col">3단지</th><th scope="col">4단지</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">도봉산역까지 도보</th><td><b>12분</b>752m</td><td><b>13분</b>875m</td><td><b>17분</b>1.1㎞</td><td><b>15분</b>901m</td></tr>
+            <tr><th scope="row">상가</th><td>편의점, 세탁소</td><td>편의점, 미용실, 카페</td><td>편의점, 정육점, 음악·미술학원</td><td>마트, 약국, 병원, 학원, 카페</td></tr>
+            <tr><th scope="row">초등학교</th><td colspan="2">서울누원초<br>중랑천 다리를 건넌다</td><td colspan="2">서울수락초<br>육교를 건넌다</td></tr>
+            <tr><th scope="row">가구당 주차</th><td><b>1.07대</b>총 729대</td><td><b>1.18대</b>총 560대</td><td><b>1.07대</b>총 751대</td><td><b>1.06대</b>총 581대</td></tr>
+            <tr><th scope="row">용적률</th><td><b>167%</b></td><td><b>166%</b></td><td><b>184%</b></td><td><b>189%</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">도보 시간과 거리는 지도 앱 길찾기 기준. 주차는 부동산 정보 사이트에 공개된 총 주차대수를 가구 수로 나눠 소수 셋째 자리에서 버렸다. 3단지는 747대로 적은 곳도 있으나 가구당 대수는 같다.</p>
+    </section>
+
+    <section class="wrap block">
+      <h3 class="h3">고르기 전에 알아 둘 것</h3>
+      <div class="cautions">
+        <article><img src="image/river-view.webp" width="1280" height="960" loading="lazy" decoding="async" alt="중랑천 건너로 보이는 아파트 단지. 앞으로 도로 방음벽이 지나간다"><h4>섬처럼 떨어져 있다</h4><p>서쪽은 중랑천과 동부간선도로, 동쪽은 동일로에 막혀 있다.</p></article>
+        <article><img src="image/d4-view.webp" width="1280" height="960" loading="lazy" decoding="async" alt="동일로 쪽에서 본 4단지. 외벽에 리버시티라고 적혀 있다"><h4>입주 17년이 됐다</h4><p>2009년 입주한 단지다. 학군 수요를 기대하기도 어렵다.</p></article>
+      </div>
+    </section>
+
+    <!-- PART 03 -->
+    <section id="part3" class="part-head wrap">
+      <p class="part">PART 03</p>
+      <h2>나에게 맞는 쪽은?</h2>
+      <p class="lead">같은 전용면적 84㎡라도 개천을 건너면 값이 다르다. 대출까지 따지면 차이는 사람마다 또 달라진다.</p>
+    </section>
+
+    <section class="wrap prices" aria-label="전용 84제곱미터 가격 비교">
+      <div class="price u"><p>의정부 2단지 84㎡</p><b>6억4500만원</b><span>12월 2일 거래, 5층</span></div>
+      <div class="price s"><p>서울 4단지 84㎡</p><b>7억2000만원</b><span>12월 3일 거래, 14층</span></div>
+      <p class="gap">집값 차이는 <b>7500만원</b></p>
+    </section>
+
+    <section class="scrolly dots-scene" id="deals" aria-label="대출 규제 전후 거래 건수">
+      <div class="stage">
+        <div class="deal-board">
+          <p class="deal-period" id="deal-period"></p>
+          <div class="deal-heads">
+            <p class="u">의정부 1·2단지<b><span id="n-u">18</span>건</b></p>
+            <p class="s">서울 3·4단지<b><span id="n-s">36</span>건</b></p>
+          </div>
+          <div class="deal-dots" id="dots" aria-hidden="true"></div>
+          <p class="note">점 하나가 매매 한 건이다. 점의 이동은 건수 변화를 나타낸 것으로, 같은 사람이 옮겨 갔다는 뜻은 아니다.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <article class="step" data-step="0"><div class="card"><h3>규제 전에는 서울이 두 배</h3><p>대책 직전 같은 기간에는 서울 쪽이 36건, 의정부 쪽이 18건 팔렸다.</p><blockquote>“토지거래허가구역 지정 전에는 봄부터 가을까지 3·4단지가 많이 움직였다.”<cite>A공인중개사무소 관계자</cite></blockquote></div></article>
+        <article class="step" data-step="1"><div class="card"><h3>규제 뒤에는 의정부가 앞섰다</h3><p>대출 규제가 시행된 지난해 10월 16일부터는 의정부 쪽이 45건, 서울 쪽이 28건이다.</p><blockquote>대출 금액이 줄자 대책 직후 겨울부터 1·2단지를 보러 오는 손님이 늘었다.<cite>A공인중개사무소 관계자 설명</cite></blockquote></div></article>
+      </div>
+    </section>
+    <p class="wrap note after-scene">국토교통부 실거래가 공개시스템, 12월 21일까지 신고된 거래 기준. 신고 기한이 계약 뒤 30일이어서 최근 건수는 늘어날 수 있다.</p>
+
+    <section class="wrap block" id="calc" aria-labelledby="calc-title">
+      <h3 class="h3" id="calc-title">내 현금은 얼마나 필요할까</h3>
+      <p class="body">앞에서 본 2단지와 4단지의 84㎡를 산다고 하고, 집값에서 대출 한도를 뺀 현금을 계산한다. 지금 집이 없는 사람 기준이다.</p>
+      <div class="calc">
+        <div class="qs">
+          <fieldset id="q1"><legend>첫 집인가요?</legend><div><button type="button" data-v="1" aria-pressed="false">네, 생애 첫 집</button><button type="button" data-v="0" aria-pressed="false">아니요</button></div></fieldset>
+          <fieldset id="q2" hidden><legend>부부 합산 소득 9000만원 이하 무주택 세대주인가요?</legend><div><button type="button" data-v="1" aria-pressed="false">네</button><button type="button" data-v="0" aria-pressed="false">아니요</button></div></fieldset>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="bar u"><p><span>의정부 2단지</span><small>대출 70%</small></p><div class="track"><i id="bar-u"></i></div><b>1억9350만원</b></div>
+          <div class="bar s"><p><span>서울 4단지</span><small id="ltv">대출 비율은 답에 따라 달라진다</small></p><div class="track"><i id="bar-s"></i></div><b id="cash-s">질문에 답하면 나온다</b></div>
+          <p class="diff" id="diff"></p>
+        </div>
+      </div>
+      <p class="note">집값에 담보인정비율(LTV)만 적용한 단순 계산이다. 세금과 중개보수는 뺐고, 소득에 따른 대출 한도(DSR)로 실제 대출은 더 적을 수 있다. 서울 쪽은 토지거래허가구역이어서 2년간 직접 살아야 한다.</p>
+    </section>
+
+    <section class="wrap block">
+      <h3 class="h3">누가 사러 오나</h3>
+      <div class="buyers">
+        <div class="buyer-btns" role="group" aria-label="집을 사러 오는 사람 유형">
+          <button type="button" aria-pressed="true" data-t="신생아 특례대출이나 신혼부부 대출을 받아서 산다.">젊은 무주택자</button>
+          <button type="button" aria-pressed="false" data-t="돌려받은 전세 보증금에 대출을 보태서 산다.">전세 끝난 세입자</button>
+          <button type="button" aria-pressed="false" data-t="아이 맡길 곳이 있는지부터 알아보고 온다.">아이 어린 신혼부부</button>
+        </div>
+        <p id="buyer-tx" aria-live="polite">신생아 특례대출이나 신혼부부 대출을 받아서 산다.</p>
+      </div>
+    </section>
+
+    <!-- PART 04 -->
+    <section id="part4" class="choose">
+      <div class="part-head wrap">
+        <p class="part">PART 04</p>
+        <h2>당신의 선택은?</h2>
+      </div>
+      <div class="wrap doors" role="group" aria-label="의정부와 서울 가운데 고르기">
+        <button type="button" class="door u" data-side="u" aria-pressed="false"><img src="image/d2-gate.webp" width="1280" height="960" alt="" loading="lazy" decoding="async"><span><b>의정부</b>1·2단지</span></button>
+        <button type="button" class="door s" data-side="s" aria-pressed="false"><img src="image/d3-gate.webp" width="1280" height="960" alt="" loading="lazy" decoding="async"><span><b>서울</b>3·4단지</span></button>
+      </div>
+      <div class="wrap outcome" id="outcome" aria-live="polite"><p class="pick-hint">한쪽을 고르면 따져 볼 점이 나온다.</p></div>
+    </section>
+
+    <footer class="wrap credits">
+      <dl>
+        <div><dt>취재·사진</dt><dd>김명현 인턴기자</dd></div>
+        <div><dt>자료</dt><dd>국토교통부 실거래가 공개시스템, 아파트지인 단지 정보, 현장 취재(2026년 12월 24일)</dd></div>
+        <div><dt>지도</dt><dd>건물·도로 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a></dd></div>
+        <div><dt>제작</dt><dd>APTLAB · 비주얼 뉴시스</dd></div>
+      </dl>
+    </footer>
+  </main>
+</body>
+</html>
