@@ -85,9 +85,6 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 .facts dt{font-size:14px;color:var(--muted)}
 .facts dd{font-size:clamp(21px,2.1vw,29px);font-weight:750;letter-spacing:-.03em;white-space:nowrap}
 .facts>p{margin-top:20px;color:var(--text)}
-.wide{margin-top:72px}
-.wide img{width:100%;height:min(82svh,62vw);object-fit:cover;object-position:50% 45%}
-.wide figcaption{max-width:1240px;margin:auto;padding:12px var(--gutter) 0;font-size:15px;color:var(--text)}
 
 /* 세 가지 길 */
 .way{padding-top:clamp(56px,6vw,88px)}
@@ -218,7 +215,6 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
   .qs{border-right:0;border-bottom:1px solid var(--line);padding:20px;min-height:0}
   .qs fieldset:last-child:not([hidden]){margin-bottom:0}
   .result{padding:20px}
-  .wide img{height:75vw}
   /* 표: 항목 이름을 한 줄로 올리고 네 칸을 아래에 */
   table{font-size:13px}
   thead tr:last-child th:first-child,thead td{display:none}
