@@ -36,10 +36,10 @@
   <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="image/hero.webp" media="(min-width:701px)">
   <link rel="preload" as="image" href="image/hero-m.webp" media="(max-width:700px)">
-  <link rel="stylesheet" href="font/pretendard.css?v=20261230-8">
-  <link rel="stylesheet" href="css/style.css?v=20261230-8">
-  <script src="js/geo.js?v=20261230-8" defer></script>
-  <script src="js/main.js?v=20261230-8" defer></script>
+  <link rel="stylesheet" href="font/pretendard.css?v=20261230-11">
+  <link rel="stylesheet" href="css/style.css?v=20261230-11">
+  <script src="js/geo.js?v=20261230-11" defer></script>
+  <script src="js/main.js?v=20261230-11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#part1">본문으로 바로가기</a>
@@ -79,30 +79,19 @@
     <section class="scrolly" id="model" aria-label="수락리버시티 3D 배치도">
       <div class="stage">
         <canvas id="model-canvas" role="img" aria-label="수락리버시티 40개 동의 입체 배치도. 벽천 북쪽 1·2단지는 의정부, 남쪽 3·4단지는 서울이다"></canvas>
-        <iframe id="m3" title="수락리버시티 3D 모형" data-src="model/index.html?v=20261230-8"></iframe>
+        <iframe id="m3" title="수락리버시티 3D 모형" data-src="model/index.html?v=20261230-11"></iframe>
         <p class="stage-hint">좌우로 끌면 돌려 볼 수 있다</p>
         <button type="button" class="m3-open" data-m3="">모형 직접 둘러보기</button>
         <div class="m3-bar" id="m3-bar" hidden><b>수락리버시티 3D 모형</b><button type="button" id="m3-close">기사로 돌아가기</button></div>
         <p class="m3-wait" id="m3-wait" hidden>모형을 불러오는 중이다</p>
       </div>
       <div class="steps">
-        <article class="step" data-step="0"><div class="card"><h3>이름이 같은 네 단지</h3><p>2009년 함께 입주한 40개 동 2397가구다. 겉모습만으로는 어디까지가 어느 도시인지 알기 어렵다.</p></div></article>
-        <article class="step" data-step="1"><div class="card"><h3>개천 북쪽은 <em class="u">의정부</em></h3><p>1단지 680가구와 2단지 473가구의 주소는 경기 의정부시 장암동이다.</p></div></article>
-        <article class="step" data-step="2"><div class="card"><h3>개천 남쪽은 <em class="s">서울</em></h3><p>3단지 696가구와 4단지 548가구의 주소는 서울 노원구 상계동이다.</p></div></article>
-        <article class="step" data-step="3"><div class="card"><h3>경계는 벽천</h3><p>단지 사이를 흐르는 개천 하나가 시와 도를 가른다. 대출 한도와 다니는 초등학교도 여기서 갈린다.</p></div></article>
+        <article class="step" data-v="same"><div class="card"><h3>이름이 같은 네 단지</h3><p>2009년 함께 입주했다. 겉모습만으로는 어디까지가 어느 도시인지 알기 어렵다.</p></div></article>
+        <article class="step" data-v="u"><div class="card"><h3>개천 북쪽은 <em class="u">의정부</em></h3><p>1단지 680가구와 2단지 473가구의 주소는 경기 의정부시 장암동이다.</p></div></article>
+        <article class="step" data-v="s"><div class="card"><h3>개천 남쪽은 <em class="s">서울</em></h3><p>3단지 696가구와 4단지 548가구의 주소는 서울 노원구 상계동이다.</p></div></article>
+        <article class="step" data-v="brook"><div class="card"><h3>경계는 벽천</h3><p>단지 사이를 흐르는 개천 하나가 시와 도를 가른다. 대출 한도와 다니는 초등학교도 여기서 갈린다.</p></div></article>
+        <article class="step" data-v="facts"><div class="card"><h3>숫자로 본 네 단지</h3><dl class="nums"><div><dt>입주</dt><dd>2009년</dd></div><div><dt>동</dt><dd>40개</dd></div><div><dt>가구</dt><dd>2397</dd></div><div><dt>최고 층수</dt><dd>15층</dd></div><div><dt>용적률</dt><dd>166~189%</dd></div><div><dt>건폐율</dt><dd>19~22%</dd></div></dl><p>단지 땅의 80% 가까이는 건물 없이 길과 조경, 놀이터로 쓰인다.</p></div></article>
       </div>
-    </section>
-
-    <section class="wrap facts" aria-label="기본 정보">
-      <dl>
-        <div><dt>입주</dt><dd>2009년</dd></div>
-        <div><dt>동</dt><dd>40개 동</dd></div>
-        <div><dt>가구</dt><dd>2397가구</dd></div>
-        <div><dt>최고 층수</dt><dd>15층</dd></div>
-        <div><dt>용적률</dt><dd>166~189%</dd></div>
-        <div><dt>건폐율</dt><dd>19~22%</dd></div>
-      </dl>
-      <p>건폐율이 낮아 단지 땅의 80% 가까이는 건물 없이 길과 조경, 놀이터로 쓰인다.</p>
     </section>
 
     <!-- PART 02 -->
@@ -115,20 +104,52 @@
     <section class="wrap ways" aria-label="역과 학교, 상가까지 가는 길">
       <article class="way">
         <div class="way-tx"><h3>역까지 12~17분</h3><p>1단지에서 도봉산역까지 12분 남짓 걸렸다. 지하보도로 동부간선도로 밑을 지나 중랑천을 건너고, 서울창포원 옆을 따라간다. 서울 쪽 3·4단지에서는 15~17분이 걸린다.</p><button type="button" class="go3d" data-m3="c">도봉산역까지 3D로 걸어보기</button></div>
+        <div class="walk k" aria-hidden="true" data-min="12" data-from="1단지" data-to="도봉산역" data-at="26,41,64,96" data-mark="34,48,중랑천" style="--len:1"></div>
         <div class="shots n4"><figure><img src="image/underpass-gate.webp" width="1280" height="960" alt="지하보도 출입구" loading="lazy" decoding="async"><figcaption>동부간선도로 아래 지하보도</figcaption></figure><figure><img src="image/jungnang-bridge.webp" width="1280" height="960" alt="중랑천을 건너는 보행 다리와 도봉산" loading="lazy" decoding="async"><figcaption>중랑천 다리</figcaption></figure><figure><img src="image/changpo-path.webp" width="1280" height="960" alt="억새 사이로 난 서울창포원 산책길" loading="lazy" decoding="async"><figcaption>서울창포원</figcaption></figure><figure><img src="image/station.webp" width="1280" height="960" alt="도봉산역 1번 출입구" loading="lazy" decoding="async"><figcaption>1·7호선 도봉산역</figcaption></figure></div>
       </article>
       <article class="way">
         <div class="way-tx"><h3>학교 가는 길은 다르다</h3><p>1·2단지 초등학생은 찻길 옆 보도로 중랑천을 건너 도봉구 서울누원초에 간다. 3·4단지 초등학생은 육교만 건너면 노원구 서울수락초다.</p></div>
         <div class="schools">
-          <div class="u"><p class="school"><b>의정부 1·2단지</b>서울누원초 10분</p><div class="shots"><figure><img src="image/school-bridge.webp" width="1280" height="960" alt="중랑천을 건너는 다리의 보도 난간" loading="lazy" decoding="async"><figcaption>차가 오가는 중랑천 다리</figcaption></figure><figure><img src="image/nuwon-school.webp" width="1280" height="960" alt="붉은 벽돌로 지은 서울누원초등학교" loading="lazy" decoding="async"><figcaption>서울누원초</figcaption></figure></div><button type="button" class="go3d" data-m3="n">누원초까지 3D로 걸어보기</button></div>
-          <div class="s"><p class="school"><b>서울 3·4단지</b>서울수락초 7분</p><div class="shots"><figure><img src="image/overpass.webp" width="1280" height="960" alt="지붕이 덮인 육교" loading="lazy" decoding="async"><figcaption>지붕이 있는 육교</figcaption></figure><figure><img src="image/surak-school.webp" width="1280" height="960" alt="서울수락초등학교 정문" loading="lazy" decoding="async"><figcaption>서울수락초</figcaption></figure></div><button type="button" class="go3d" data-m3="s">수락초까지 3D로 걸어보기</button></div>
+          <div class="u"><p class="school"><b>의정부 1·2단지</b>서울누원초 10분</p><div class="walk u" aria-hidden="true" data-min="10" data-from="출발" data-to="누원초" data-at="82,97" data-mark="82,89," style="--len:1"></div><div class="shots"><figure><img src="image/school-bridge.webp" width="1280" height="960" alt="중랑천을 건너는 다리의 보도 난간" loading="lazy" decoding="async"><figcaption>차가 오가는 중랑천 다리</figcaption></figure><figure><img src="image/nuwon-school.webp" width="1280" height="960" alt="붉은 벽돌로 지은 서울누원초등학교" loading="lazy" decoding="async"><figcaption>서울누원초</figcaption></figure></div><button type="button" class="go3d" data-m3="n">누원초까지 3D로 걸어보기</button></div>
+          <div class="s"><p class="school"><b>서울 3·4단지</b>서울수락초 7분</p><div class="walk s" aria-hidden="true" data-min="7" data-from="출발" data-to="수락초" data-at="46,95" data-mark="46,86,육교" style="--len:0.7"></div><div class="shots"><figure><img src="image/overpass.webp" width="1280" height="960" alt="지붕이 덮인 육교" loading="lazy" decoding="async"><figcaption>지붕이 있는 육교</figcaption></figure><figure><img src="image/surak-school.webp" width="1280" height="960" alt="서울수락초등학교 정문" loading="lazy" decoding="async"><figcaption>서울수락초</figcaption></figure></div><button type="button" class="go3d" data-m3="s">수락초까지 3D로 걸어보기</button></div>
         </div>
       </article>
       <article class="way">
         <div class="way-tx"><h3>1·2단지는 장 보러 개천을 건넌다</h3><p>1·2단지 안에는 편의점과 미용실, 카페 정도가 있다. 장을 보거나 병원에 가려면 다리를 건너 4단지 상가로 간다. 걸어서 5분 정도다.</p><button type="button" class="go3d" data-m3="m">4단지 상가까지 3D로 걸어보기</button></div>
+        <div class="walk k" aria-hidden="true" data-min="5" data-from="2단지 정문" data-to="4단지 상가" data-at="0,92,97" data-mark="57,63,벽천" style="--len:1"></div>
         <div class="shots n3"><figure><img src="image/d2-shop.webp" width="1280" height="960" alt="편의점과 미용실이 있는 2단지 상가동" loading="lazy" decoding="async"><figcaption>의정부 2단지 상가동</figcaption></figure><figure><img src="image/d4-street.webp" width="1280" height="960" alt="빵집과 약국, 학원, 한의원이 들어선 4단지 상가 거리" loading="lazy" decoding="async"><figcaption>학원과 카페, 병원이 모인 서울 4단지 상가</figcaption></figure><figure><img src="image/d4-shop.webp" width="1280" height="960" alt="4단지 정문 앞 마트" loading="lazy" decoding="async"><figcaption>서울 4단지 정문 앞 마트</figcaption></figure></div>
       </article>
       <p class="note">학교까지 시간은 지도 앱 기준. 사진은 12월 24일 촬영. 3D 모형의 건물 외관과 일부 시설 위치는 추정이다.</p>
+    </section>
+
+    <section class="wrap block" id="metro" aria-labelledby="metro-title">
+      <h3 class="h3" id="metro-title">도심까지 환승 없이 약 40분</h3>
+      <p class="body">도봉산역에는 1호선과 7호선이 함께 선다. 1호선은 종각과 시청으로, 7호선은 강남구청으로 바로 간다.</p>
+      <div class="metro">
+        <p class="clock"><span>도봉산역에서 출발해</span><b id="metro-min">47분</b><button type="button" class="again" id="metro-again">다시 보기</button></p>
+        <svg id="metro-map" aria-hidden="true"></svg>
+        <ul class="metro-list">
+          <li>1호선: 창동 7분, 종로3가 37분, 종각 39분, 시청 42분, 서울역 44분</li>
+          <li>7호선: 노원 7분, 건대입구 33분, 강남구청 40분, 고속터미널 47분</li>
+        </ul>
+      </div>
+      <p class="note">카카오맵 길찾기에 나온 열차 탑승 시간이다. 1호선은 일반 열차 기준이며, 집에서 역까지 걷는 시간과 열차를 기다리는 시간은 뺐다. 역 사이 간격은 실제 거리와 다르다.</p>
+    </section>
+
+    <section class="wrap block" id="drive" aria-labelledby="drive-title">
+      <h3 class="h3" id="drive-title">차로는 출근길에 한 시간</h3>
+      <p class="body">단지 서쪽에 동부간선도로가 붙어 있다. 아침 8시에 나서면 서울 주요 도심까지 한 시간 남짓, 낮 2시에는 35~47분이 걸린다.</p>
+      <div class="drive">
+        <div class="seg" role="group" aria-label="출발 시각"><button type="button" data-t="am" aria-pressed="true">오전 8시 출발</button><button type="button" data-t="pm" aria-pressed="false">오후 2시 출발</button></div>
+        <ul class="roads" aria-live="polite">
+          <li data-am="13" data-pm="13" style="--w:0.1857"><b>의정부시청</b><div class="road"><i class="car" aria-hidden="true"><svg viewBox="0 0 40 18"><path d="M3 13V9.5L9 8l5-5.5h11.5L31 8l6 1.5V13z"/><path class="win" d="M12 7.6 15.2 4H19v3.6zM21 4h3.8l3 3.6H21z"/><circle cx="11" cy="13.6" r="3.4"/><circle cx="29.5" cy="13.6" r="3.4"/></svg></i><span>13분</span></div></li>
+          <li data-am="60" data-pm="35" style="--w:0.8571"><b>잠실역</b><div class="road"><i class="car" aria-hidden="true"><svg viewBox="0 0 40 18"><path d="M3 13V9.5L9 8l5-5.5h11.5L31 8l6 1.5V13z"/><path class="win" d="M12 7.6 15.2 4H19v3.6zM21 4h3.8l3 3.6H21z"/><circle cx="11" cy="13.6" r="3.4"/><circle cx="29.5" cy="13.6" r="3.4"/></svg></i><span>1시간</span></div></li>
+          <li data-am="62" data-pm="44" style="--w:0.8857"><b>광화문</b><div class="road"><i class="car" aria-hidden="true"><svg viewBox="0 0 40 18"><path d="M3 13V9.5L9 8l5-5.5h11.5L31 8l6 1.5V13z"/><path class="win" d="M12 7.6 15.2 4H19v3.6zM21 4h3.8l3 3.6H21z"/><circle cx="11" cy="13.6" r="3.4"/><circle cx="29.5" cy="13.6" r="3.4"/></svg></i><span>1시간 2분</span></div></li>
+          <li data-am="64" data-pm="45" style="--w:0.9143"><b>강남역</b><div class="road"><i class="car" aria-hidden="true"><svg viewBox="0 0 40 18"><path d="M3 13V9.5L9 8l5-5.5h11.5L31 8l6 1.5V13z"/><path class="win" d="M12 7.6 15.2 4H19v3.6zM21 4h3.8l3 3.6H21z"/><circle cx="11" cy="13.6" r="3.4"/><circle cx="29.5" cy="13.6" r="3.4"/></svg></i><span>1시간 4분</span></div></li>
+          <li data-am="67" data-pm="47" style="--w:0.9571"><b>여의도역</b><div class="road"><i class="car" aria-hidden="true"><svg viewBox="0 0 40 18"><path d="M3 13V9.5L9 8l5-5.5h11.5L31 8l6 1.5V13z"/><path class="win" d="M12 7.6 15.2 4H19v3.6zM21 4h3.8l3 3.6H21z"/><circle cx="11" cy="13.6" r="3.4"/><circle cx="29.5" cy="13.6" r="3.4"/></svg></i><span>1시간 7분</span></div></li>
+        </ul>
+      </div>
+      <p class="note">2단지 정문 앞 누원로에서 출발할 때 카카오맵 예상 시간이다. 내년 1월 12일 화요일 출발로 12월 30일에 조회했다. 도로 사정에 따라 달라진다.</p>
     </section>
 
     <section class="wrap block">
@@ -140,7 +161,7 @@
             <tr><th scope="col">항목</th><th scope="col">1단지</th><th scope="col">2단지</th><th scope="col">3단지</th><th scope="col">4단지</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">도봉산역까지 도보</th><td><b>12분</b>752m</td><td><b>13분</b>875m</td><td><b>17분</b>1.1㎞</td><td><b>15분</b>901m</td></tr>
+            <tr><th scope="row">도봉산역까지 도보</th><td><b>12분</b><i class="tb u" style="--w:0.706"></i>752m</td><td><b>13분</b><i class="tb u" style="--w:0.765"></i>875m</td><td><b>17분</b><i class="tb s" style="--w:1.000"></i>1.1㎞</td><td><b>15분</b><i class="tb s" style="--w:0.882"></i>901m</td></tr>
             <tr><th scope="row">상가</th><td>편의점, 세탁소</td><td>편의점, 미용실, 카페</td><td>편의점, 정육점, 음악·미술학원</td><td>마트, 약국, 병원, 학원, 카페</td></tr>
             <tr><th scope="row">초등학교</th><td colspan="2">서울누원초<br>중랑천 다리를 건넌다</td><td colspan="2">서울수락초<br>육교를 건넌다</td></tr>
             <tr><th scope="row">가구당 주차</th><td><b>1.07대</b>총 729대</td><td><b>1.18대</b>총 560대</td><td><b>1.07대</b>총 751대</td><td><b>1.06대</b>총 581대</td></tr>
@@ -155,7 +176,7 @@
       <h3 class="h3">고르기 전에 알아 둘 것</h3>
       <div class="cautions">
         <article><img src="image/river-view.webp" width="1280" height="960" loading="lazy" decoding="async" alt="중랑천 건너로 보이는 아파트 단지. 앞으로 도로 방음벽이 지나간다"><h4>섬처럼 떨어져 있다</h4><p>서쪽은 중랑천과 동부간선도로, 동쪽은 동일로에 막혀 있다.</p></article>
-        <article><img src="image/d4-view.webp" width="1280" height="960" loading="lazy" decoding="async" alt="동일로 쪽에서 본 4단지. 외벽에 리버시티라고 적혀 있다"><h4>입주 17년이 됐다</h4><p>2009년 입주한 단지다. 학군 수요를 기대하기도 어렵다.</p></article>
+        <article><img src="image/d4-view.webp" width="1280" height="960" loading="lazy" decoding="async" alt="동일로 쪽에서 본 4단지. 외벽에 리버시티라고 적혀 있다"><h4>입주 <span data-n="17">17</span>년이 됐다</h4><p>2009년 입주한 단지다. 학군 수요를 기대하기도 어렵다.</p></article>
       </div>
     </section>
 
@@ -167,9 +188,9 @@
     </section>
 
     <section class="wrap prices" aria-label="전용 84제곱미터 가격 비교">
-      <div class="price u"><p>의정부 2단지 84㎡</p><b>6억4500만원</b><span>12월 2일 거래, 5층</span></div>
-      <div class="price s"><p>서울 4단지 84㎡</p><b>7억2000만원</b><span>12월 3일 거래, 14층</span></div>
-      <p class="gap">집값 차이는 <b>7500만원</b></p>
+      <div class="price u"><p>의정부 2단지 84㎡</p><b data-won="64500">6억4500만원</b><span>12월 2일 거래, 5층</span></div>
+      <div class="price s"><p>서울 4단지 84㎡</p><b data-won="72000">7억2000만원</b><span>12월 3일 거래, 14층</span></div>
+      <p class="gap">집값 차이는 <b data-won="7500">7500만원</b></p>
     </section>
 
     <section class="scrolly dots-scene" id="deals" aria-label="대출 규제 전후 거래 건수">
@@ -236,7 +257,7 @@
     <footer class="wrap credits">
       <dl>
         <div><dt>취재·사진</dt><dd>김명현 인턴기자</dd></div>
-        <div><dt>자료</dt><dd>국토교통부 실거래가 공개시스템, 아파트지인 단지 정보, 현장 취재(2026년 12월 24일)</dd></div>
+        <div><dt>자료</dt><dd>국토교통부 실거래가 공개시스템, 아파트지인 단지 정보, 카카오맵 길찾기, 현장 취재(2026년 12월 24일)</dd></div>
         <div><dt>지도</dt><dd>건물·도로 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a></dd></div>
         <div><dt>제작</dt><dd>APTLAB · 비주얼 뉴시스</dd></div>
       </dl>

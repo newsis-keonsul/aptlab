@@ -59,6 +59,9 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 .step .card{pointer-events:auto;width:min(360px,100%);background:var(--card);padding:24px;border:1px solid var(--line)}
 .card h3{font-size:23px}
 .card p{margin-top:10px;font-size:16px;color:var(--text)}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px 12px;margin-top:14px;padding-top:14px;border-top:2px solid var(--ink)}
+.nums dt{font-size:13px;color:var(--muted)}
+.nums dd{font-size:20px;font-weight:750;letter-spacing:-.03em;white-space:nowrap}
 #model{background:#E7EBE8}
 #model-canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}
 #model-canvas:active{cursor:grabbing}
@@ -80,11 +83,6 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 .lock{overflow:hidden}
 .no3d .go3d{display:none}
 
-.facts{padding-top:72px}
-.facts dl{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:24px;border-top:2px solid var(--ink);padding-top:20px}
-.facts dt{font-size:14px;color:var(--muted)}
-.facts dd{font-size:clamp(21px,2.1vw,29px);font-weight:750;letter-spacing:-.03em;white-space:nowrap}
-.facts>p{margin-top:20px;color:var(--text)}
 
 /* 세 가지 길 */
 .way{padding-top:clamp(56px,6vw,88px)}
@@ -102,6 +100,73 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 .school b{display:block;font-size:15px;color:var(--u-ink)}
 .s .school{border-color:var(--s-ink)}.s .school b{color:var(--s-ink)}
 .ways .note{margin-top:32px}
+
+/* 걷는 길: 스크롤에 맞춰 사람이 걷고, 지나간 곳의 사진이 밝아진다 */
+.walk{--c:var(--ink);position:relative;height:104px;margin-top:20px;width:calc(var(--len)*100%)}
+.walk:empty{display:none}
+.walk.u{--c:var(--u-ink)}.walk.s{--c:var(--s-ink)}
+.walk .wl,.walk .wf,.walk .wm{position:absolute;left:0;top:66px;height:6px}
+.walk .wl{right:0;background:var(--line)}
+.walk .wf{width:100%;background:var(--c);transform-origin:0 0;transform:scaleX(var(--p,1))}
+.walk .wm{top:59px;height:20px;background:var(--water)}
+.walk.s .wm{background:#B9C2C2}
+.walk b,.walk em{position:absolute;top:80px;font-size:14px;line-height:1.4;font-style:normal;white-space:nowrap}
+.walk b:last-of-type{right:0}
+.walk em{transform:translateX(-50%);color:var(--muted)}
+.walker{position:absolute;top:0;left:calc(var(--p,1)*100%);width:26px;margin-left:calc(var(--p,1)*-26px);color:var(--c);text-align:center}
+.walker small{position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:750;line-height:24px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.walker svg{width:26px;height:40px;margin-top:25px;overflow:visible;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;fill:none}
+.walker circle{fill:currentColor;stroke:none}
+.walk+.shots{margin-top:14px}
+.anim .walk+.shots img{opacity:.28;transition:opacity .5s}
+.anim .walk+.shots figure.lit img{opacity:1}
+
+/* 지하철 노선도 */
+.metro,.drive{margin-top:28px;padding:24px 28px 20px;background:var(--card);border:1px solid var(--line)}
+.clock{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:600}
+.clock b{min-width:2.6em;font-size:clamp(30px,3.4vw,44px);line-height:1.2;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.again{align-self:center;margin-left:auto;min-height:44px;padding:0 14px;background:none;border:1px solid var(--muted);font-size:15px;font-weight:650}
+.again:hover{border-color:var(--ink)}
+:root:not(.anim) .again{display:none}
+#metro-map{width:100%;margin-top:8px;overflow:visible}
+#metro-map .base{fill:none;stroke:var(--line);stroke-width:9;stroke-linejoin:round}
+#metro-map .run{fill:none;stroke-width:9;stroke-linejoin:round}
+#metro-map .stop circle{fill:#fff;stroke:#AEB8B7;stroke-width:4;transition:stroke .2s}
+#metro-map .stop text{font-size:16px;font-weight:650;fill:var(--muted);transition:fill .2s}
+#metro-map .stop .t{font-size:20px;font-weight:750;letter-spacing:-.03em;opacity:0;transition:opacity .25s}
+#metro-map .stop.on circle{stroke:var(--k)}
+#metro-map .stop.on text{fill:var(--ink)}#metro-map .stop.on .t{opacity:1;fill:var(--k)}
+#metro-map .hub rect{fill:var(--ink)}#metro-map .hub text{fill:#fff;font-size:16px;font-weight:700;text-anchor:middle}
+#metro-map .no{fill:#fff;font-size:15px;font-weight:750;text-anchor:middle}
+.js .metro-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.metro{position:relative}
+
+/* 자동차 */
+.seg{display:flex;gap:8px;max-width:360px}
+.seg button{flex:1;min-height:46px;padding:0 10px;background:none;border:1px solid var(--muted);font-weight:650}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.roads{list-style:none;margin:20px 0 0;padding:0}
+.roads li{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:14px;padding:7px 0}
+.roads b{font-size:17px}
+.road{position:relative;height:34px;margin-right:112px;background:var(--bg)}
+.road::before{content:"";position:absolute;inset:0 auto 0 0;width:max(50px,var(--w)*100%);background:#59666A repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 26px) 0 50%/100% 2px no-repeat}
+.car{position:absolute;left:max(50px,var(--w)*100%);top:5px;width:46px;margin-left:-50px}
+.car svg{width:46px;height:22px;fill:var(--ink)}
+.car path:first-child{fill:#fff;stroke:var(--ink);stroke-width:1.2}.car .win{fill:#8FA3AB}
+.road span{position:absolute;left:calc(max(50px,var(--w)*100%) + 12px);top:0;line-height:34px;font-size:18px;font-weight:750;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 화면에 들어올 때 한 번 */
+.anim .part-head h2{transition:clip-path .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1);clip-path:inset(-10% 0 -10% 0)}
+.anim .part-head:not(.in) h2{clip-path:inset(-10% 0 100% 0);translate:0 .4em}
+.anim .cautions img,.anim .price{clip-path:inset(0);transition:clip-path 1s cubic-bezier(.3,.7,.2,1)}
+.anim .cautions article:not(.in) img,.anim .prices:not(.in) .price{clip-path:inset(0 100% 0 0)}
+.anim .price.s,.anim .cautions article+article img{transition-delay:.25s}
+.tb{display:block;width:calc(var(--w)*80%);height:6px;margin:4px auto 3px;background:var(--u);transform-origin:0 0;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.tb.s{background:var(--s)}
+.anim .table-box:not(.in) .tb{transform:scaleX(0)}
+.anim .calc:not(.in) .track i{transform:scaleX(0)!important}
+.anim .deal-dots i{translate:0 0;transition:transform .9s cubic-bezier(.3,.7,.2,1) var(--d),background-color .9s var(--d),opacity .4s var(--d),translate .6s cubic-bezier(.3,.7,.2,1) var(--d)}
+.anim .deal-dots:not(.in) i{opacity:0;translate:0 -48px}
 
 /* 사러 오는 사람 */
 .buyers{margin-top:28px;background:var(--card);border:1px solid var(--line)}
@@ -173,8 +238,9 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
 
 /* 선택 */
 .choose{margin-top:clamp(88px,12vw,160px);padding-bottom:clamp(72px,9vw,120px);background:var(--card)}
-.doors{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.door{position:relative;padding:0;border:0;overflow:hidden;background:var(--line);aspect-ratio:4/3;text-align:left}
+.doors{margin-top:36px;display:flex;gap:4px}
+.door{position:relative;padding:0;border:0;overflow:hidden;background:var(--line);flex:1 1 0;height:clamp(300px,38vw,470px);text-align:left;transition:flex-grow .7s cubic-bezier(.3,.7,.2,1)}
+.door[aria-pressed=true]{flex-grow:1.7}
 .door img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
 .door span{position:absolute;left:0;bottom:0;padding:12px 20px;color:#fff;background:var(--u-ink);line-height:1.4}
 .door.s span{background:var(--s-ink)}
@@ -195,7 +261,6 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
 .credits a{text-decoration:underline}
 
 @media (max-width:1000px){
-  .facts dl{grid-template-columns:repeat(3,1fr)}
   /* 장면: 카드는 화면 아래, 그림은 위 */
   .step{align-items:flex-end;padding-bottom:16px}
   .step .card{width:100%;padding:18px 20px}
@@ -225,11 +290,13 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
   th[colspan],td[colspan]{grid-column:span 2}
   tbody th{grid-column:1/-1;padding:12px 14px 0;font-size:14px;color:var(--muted)}
   td b{font-size:16px}
-  .door{aspect-ratio:3/4}
+  .door{height:59vw}.door span{padding:10px 12px}
   .door.u img{object-position:72% 50%}.door.s img{object-position:75% 50%}
   .price{padding:16px 14px}.price p,.price span{font-size:13px}
   .price b{font-size:clamp(18px,5.6vw,26px)}
   .deal-heads{gap:16px}.deal-heads p{font-size:14px}
+  .metro,.drive{padding:18px 16px 14px}.clock{font-size:14px;gap:6px}.clock b{font-size:26px}.again{padding:0 10px;font-size:14px;white-space:nowrap}
+  .roads li{grid-template-columns:1fr;gap:4px}.roads b{font-size:15px}.road{margin-right:96px}.road span{font-size:16px}
   .cautions{gap:28px 14px}.cautions h4{font-size:17px}.cautions p{font-size:14px}
   .outcome li{grid-template-columns:72px 1fr;font-size:16px}
 }
