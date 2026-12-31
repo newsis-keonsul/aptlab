@@ -62,7 +62,7 @@ body.story header,body.story #foot,body.story #zm,body.story #north,body.story #
 body.story .cxt{font-size:16px;border-radius:0;padding:6px 12px}body.story .cxt small{display:none}
 body.story.s0 .cxt{background:var(--ink)}
 .brk{background:#17677E;color:#fff;font-weight:700;font-size:15px;line-height:1.35;padding:5px 11px;text-align:center;white-space:nowrap}
-.brk.stop{display:flex;align-items:center;gap:6px;padding:3px 8px 3px 3px;background:#fff;color:#1D2528;font-size:14px;border:1px solid #1c6fd0}.brk.stop i{padding:1px 6px;background:#1c6fd0;color:#fff;font-style:normal;font-size:13px}.brk.stop.b{padding:3px}
+.brk.stop{position:relative;top:-15px;width:22px;height:30px;padding:0;background:linear-gradient(#3A4549,#3A4549) 50% 100%/2px 10px no-repeat}.brk.stop svg{display:block;width:22px;height:22px;border-radius:50%;background:#3A4549;box-shadow:0 0 0 1.5px #fff}
 .brk.k{background:#1D2528}.brk.u{background:#AD4A14}.brk.s{background:#234E92}.brk small{display:block;font-size:13px;font-weight:600}
 .brk.big{font-size:19px;padding:7px 14px}.brk.huge{font-size:40px;line-height:1.15;letter-spacing:-.03em;padding:10px 18px}.brk.huge small{font-size:15px;letter-spacing:0;margin-bottom:2px}
 @media(max-width:600px){.brk{font-size:13px;padding:4px 8px}.brk.big{font-size:16px;padding:5px 10px}.brk.huge{font-size:28px;padding:7px 12px}.brk.huge small{font-size:13px}}
@@ -790,8 +790,8 @@ const SCN={
  facts:{d:[.62,.62,.62],p2:[-.35,.9,.8],b:A4,cx:[1,2,3,4]}};
 const tag=(sc,c,h,x,z,up)=>{const e=document.createElement('span');e.className='brk '+c;e.innerHTML=h;add({e,p:V3(x,Y(x,z)+up,z),pr:.2,sc:sc.split(' ')})};
 tag('brook','','벽천',70,-47,8);
-/* 버스 정류장: 마주 보는 두 곳을 하나로 묶어 네 군데. 단지를 설명하는 장면에서는 이름까지, 나머지는 '버스'만 */
-for(const[ids,n,sc]of[[['61504','61500'],'1·2단지 정문','u facts'],[['61502','61501'],'1단지 후문','u facts'],[['11879','11503'],'3·4단지','s facts'],[['11202','11203'],'동일로',innerWidth<=600?'facts':'s facts']]){const P=ids.map(i=>PL.find(q=>q.id==i)),x=(P[0].x+P[1].x)/2,z=(P[0].z+P[1].z)/2;tag(sc,'stop','<i>버스</i>'+n,x,z,7);tag(ids[0]=='61504'?'same':'same brook','stop b','<i>버스</i>',x,z,7)}
+/* 버스 정류장: 마주 보는 두 곳을 하나로 묶어 작은 표지판으로. 이름은 '모형 직접 둘러보기'에서 */
+for(const[ids,sc]of[[['61504','61500'],'same u facts'],[['61502','61501'],'same u brook facts'],[['11879','11503'],'same s brook facts'],[['11202','11203'],'same s brook facts']]){const P=ids.map(i=>PL.find(q=>q.id==i));tag(sc,'stop','<svg viewBox="0 0 22 22" role="img" aria-label="버스 정류장"><path fill="#fff" d="M7 5h8a1.5 1.5 0 0 1 1.5 1.5V15H15v1.5h-2V15H9v1.5H7V15H5.5V6.500A1.500 1.500 0 0 1 7 5z"/><path fill="#3A4549" d="M7 7h8v4H7zM7 12.500h1.500v1.200H7zM13.500 12.500H15v1.200h-1.500z"/></svg>',(P[0].x+P[1].x)/2,(P[0].z+P[1].z)/2,1)}
 const TINT={g:new THREE.Color('#aab0b1'),w:new THREE.Color('#ffffff'),u:new THREE.Color('#ffd2b8'),s:new THREE.Color('#c4d8f8'),n:0};
 /* 지붕과 외벽 색을 천천히 바꿈. on[단지]=도시 색을 켤지, hi=강조할 단지 */
 function tint(on,hi){const id=++TINT.n,L=[];for(const b of D.B){L.push([b.roof,b.roof.color.clone(),on.includes(b.k)?new THREE.Color(RC[b.k]):TINT.g]);for(const m of b.wall)L.push([m,m.color.clone(),hi.includes(b.k)?(b.k<3?TINT.u:TINT.s):TINT.w])}

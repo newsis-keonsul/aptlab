@@ -20,32 +20,29 @@ function play(key, ms, f, done) {
 }
 const count = (el, a, b, fmt, ms = 900) => play(el, ms, t => { el.textContent = fmt(Math.round(a + (b - a) * (1 - (1 - t) ** 3))); });
 /* 화면에 들어오면 한 번 */
-function enter(el, f, at = .25) {
-  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting || e.boundingClientRect.bottom < 0) { io.disconnect(); el.classList.add('in'); f?.(); } }, { threshold: at });
+function enter(el, f, at = .25, rootMargin = '0px') {
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting || e.boundingClientRect.bottom < 0) { io.disconnect(); el.classList.add('in'); f?.(); } }, { threshold: at, rootMargin });
   io.observe(el);
 }
 
 const rise = (el, delay = 0) => calm || el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
 
 /* ---------- 걷는 길 ---------- */
-const walks = (() => {
+(() => {
   const L = $$('.walk').map(el => {
     const d = el.dataset, [a, b, nm] = d.mark.split(',');
     el.innerHTML = `<i class="wl"></i><i class="wf"></i><i class="wm" style="left:${a}%;width:${b - a}%"></i><b>${d.from}</b><b>${d.to}</b>${nm ? `<em style="left:${(+a + +b) / 2}%">${nm}</em>` : ''}
       <span class="walker"><small></small><svg viewBox="0 0 26 40"><circle cx="13" cy="5" r="5"/><path d="M13 13v12"/><path class="lg" d="M13 25v13"/><path class="lg" d="M13 25v13"/><path class="lg" d="M13 14v10"/><path class="lg" d="M13 14v10"/></svg></span>`;
-    return { el, min: +d.min, len: +el.style.getPropertyValue('--len'), at: d.at.split(',').map(v => v / 100), figs: $$('figure', el.nextElementSibling), legs: $$('.lg', el), tx: $('small', el), p: -1 };
+    return { el, min: +d.min, len: +el.style.getPropertyValue('--len'), at: d.at.split(',').map(v => v / 100), figs: $$('figure', el.nextElementSibling), legs: $$('.lg', el), tx: $('small', el) };
   });
-  const top = Math.max(...L.filter(w => w.el.closest('.schools')).map(w => w.min));
-  return () => { for (const w of L) {
-    const r = w.el.getBoundingClientRect(); if (w.p >= 0 && (r.top > innerHeight * 1.2 || r.bottom < -innerHeight)) continue;
-    let p = calm ? 1 : clamp01((innerHeight * .8 - r.top) / (innerHeight * .45));
-    if (w.el.closest('.schools')) p = Math.min(1, p * top / w.min); // 두 학교는 같은 시계로 걷는다
-    if (p === w.p) continue; w.p = p;
+  const draw = (w, p) => {
     w.el.style.setProperty('--p', p); w.tx.textContent = Math.round(p * w.min) + '분';
     const sw = p === 0 || p === 1 ? 10 : Math.sin(p * w.min * 5) * 30;
     w.legs.forEach((g, i) => g.setAttribute('transform', `rotate(${(i % 2 ? -1 : 1) * (i < 2 ? 1 : -1) * sw} 13 ${i < 2 ? 25 : 14})`));
     w.figs.forEach((f, i) => f.classList.toggle('lit', p >= w.at[i]));
-  } };
+  };
+  /* 화면에 들어오면 알아서 한 번 걷는다. 1분에 0.48초라 두 학교의 시간 차이가 그대로 보인다 */
+  for (const w of L) { draw(w, calm ? 1 : 0); if (!calm) enter(w.el, () => play(w.el, w.min * 480, p => draw(w, p)), 1, '0px 0px -22% 0px'); }
 })();
 
 /* ---------- 지하철 노선도 ---------- */
@@ -96,7 +93,7 @@ const walks = (() => {
       l.stops.forEach((e, k) => e.classList.toggle('on', m >= l.s[k][1] - .01));
     }
   }
-  const start = () => play(svg, 7000, t => draw(t * END));
+  const start = () => play(svg, 6000, t => draw(t * END));
   new ResizeObserver(() => { if (svg.clientWidth && svg.clientWidth !== W) build(); }).observe(box);
   build(); if (!calm) enter(box, start, .5);
   $('#metro-again').addEventListener('click', start);
@@ -114,7 +111,9 @@ const walks = (() => {
 
 /* ---------- 들어올 때 ---------- */
 if (!calm) {
-  $$('.part-head').forEach(e => enter(e)); $$('.cautions article').forEach(e => enter(e, () => $$('[data-n]', e).forEach(n => count(n, 0, +n.dataset.n, v => v, 1100))));
+  $$('.part-head').forEach(e => enter(e)); { /* 두 사진이 모두 준비된 뒤 한꺼번에 */
+    const c = $('.cautions'), wait = new Promise(r => setTimeout(r, 1500));
+    enter(c, () => Promise.race([Promise.allSettled($$('img', c).map(i => i.decode())), wait]).then(() => c.classList.add('show')), .08); }
   enter($('.table-box')); enter($('.calc'), null, .4); enter($('#dots'), null, .3);
   enter($('.prices'), () => $$('[data-won]').forEach((b, i) => count(b, 0, +b.dataset.won, v => won(Math.round(v / 100) * 100), 1100 + i * 350)), .4);
 }
@@ -304,7 +303,7 @@ $('.buyer-btns').addEventListener('click', e => {
 /* ---------- 스크롤 ---------- */
 const links = $$('.masthead nav a'), parts = links.map(a => $(a.hash)); let tick = false;
 function onScroll() {
-  tick = false; model(); view3d(); deals(); walks();
+  tick = false; model(); view3d(); deals();
   $('#progress').style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
   let n = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .4) n = i; });
   links.forEach((a, i) => a.classList.toggle('on', i === n));

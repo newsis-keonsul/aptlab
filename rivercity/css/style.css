@@ -1,8 +1,8 @@
 /* 수락리버시티 — 의정부(주황)와 서울(파랑) 두 색만 의미를 갖는다. 나머지는 무채색 */
 :root{
-  --u:#D9682B;--u-ink:#AD4A14;--u-soft:#FBE6D9;
-  --s:#2A5CAA;--s-ink:#234E92;--s-soft:#DFE8F6;
-  --water:#7FB4C4;--bg:#F3F5F4;--card:#fff;--ink:#1D2528;--text:#3A4549;--muted:#5F6B6F;--line:#D5DBDA;
+  --u:#FF6A1F;--u-ink:#C83C00;--u-soft:#FFE9DD;
+  --s:#1F66F0;--s-ink:#1449C8;--s-soft:#E2ECFF;
+  --water:#4FB4E6;--bg:#FFFFFF;--card:#F4F6FA;--ink:#12161F;--text:#39414F;--muted:#5C6573;--line:#DCE1E9;
   --gutter:clamp(16px,5vw,72px);--head:56px;
 }
 *{box-sizing:border-box}
@@ -56,7 +56,10 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 .stage{position:sticky;top:var(--head);height:calc(100svh - var(--head));overflow:hidden}
 .steps{position:relative;margin-top:calc(-100svh + var(--head));pointer-events:none;padding-inline:var(--gutter);max-width:1384px;margin-inline:auto}
 .step{min-height:100svh;display:flex;align-items:center}
-.step .card{pointer-events:auto;width:min(360px,100%);background:var(--card);padding:24px;border:1px solid var(--line)}
+/* 숫자 카드는 화면 하나 남짓 더 내릴 때까지 제자리에 머문다 */
+.step:has(.hold){display:block;min-height:220svh;padding-bottom:0}
+.hold{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.step .card{pointer-events:auto;width:min(360px,100%);background:#fff;padding:24px;border:1px solid var(--line)}
 .card h3{font-size:23px}
 .card p{margin-top:10px;font-size:16px;color:var(--text)}
 .nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px 12px;margin-top:14px;padding-top:14px;border-top:2px solid var(--ink)}
@@ -101,7 +104,7 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 .s .school{border-color:var(--s-ink)}.s .school b{color:var(--s-ink)}
 .ways .note{margin-top:32px}
 
-/* 걷는 길: 스크롤에 맞춰 사람이 걷고, 지나간 곳의 사진이 밝아진다 */
+/* 걷는 길: 화면에 들어오면 사람이 걷고, 지나간 곳의 사진이 밝아진다 */
 .walk{--c:var(--ink);position:relative;height:104px;margin-top:20px;width:calc(var(--len)*100%)}
 .walk:empty{display:none}
 .walk.u{--c:var(--u-ink)}.walk.s{--c:var(--s-ink)}
@@ -109,7 +112,7 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 .walk .wl{right:0;background:var(--line)}
 .walk .wf{width:100%;background:var(--c);transform-origin:0 0;transform:scaleX(var(--p,1))}
 .walk .wm{top:59px;height:20px;background:var(--water)}
-.walk.s .wm{background:#B9C2C2}
+.walk.s .wm{background:#BAC3D0}
 .walk b,.walk em{position:absolute;top:80px;font-size:14px;line-height:1.4;font-style:normal;white-space:nowrap}
 .walk b:last-of-type{right:0}
 .walk em{transform:translateX(-50%);color:var(--muted)}
@@ -131,7 +134,7 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 #metro-map{width:100%;margin-top:8px;overflow:visible}
 #metro-map .base{fill:none;stroke:var(--line);stroke-width:9;stroke-linejoin:round}
 #metro-map .run{fill:none;stroke-width:9;stroke-linejoin:round}
-#metro-map .stop circle{fill:#fff;stroke:#AEB8B7;stroke-width:4;transition:stroke .2s}
+#metro-map .stop circle{fill:#fff;stroke:#B0B9C6;stroke-width:4;transition:stroke .2s}
 #metro-map .stop text{font-size:16px;font-weight:650;fill:var(--muted);transition:fill .2s}
 #metro-map .stop .t{font-size:20px;font-weight:750;letter-spacing:-.03em;opacity:0;transition:opacity .25s}
 #metro-map .stop.on circle{stroke:var(--k)}
@@ -151,7 +154,7 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 .roads li{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:14px;padding:7px 0}
 .roads b{font-size:17px}
 .road{position:relative;height:34px;margin-right:112px;background:var(--bg)}
-.road::before{content:"";position:absolute;inset:0 auto 0 0;width:max(50px,var(--w)*100%);background:#59666A repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 26px) 0 50%/100% 2px no-repeat}
+.road::before{content:"";position:absolute;inset:0 auto 0 0;width:max(50px,var(--w)*100%);background:#4B5563 repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 26px) 0 50%/100% 2px no-repeat}
 .car{position:absolute;left:max(50px,var(--w)*100%);top:5px;width:46px;margin-left:-50px}
 .car svg{width:46px;height:22px;fill:var(--ink)}
 .car path:first-child{fill:#fff;stroke:var(--ink);stroke-width:1.2}.car .win{fill:#8FA3AB}
@@ -160,9 +163,9 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 /* 화면에 들어올 때 한 번 */
 .anim .part-head h2{transition:clip-path .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1);clip-path:inset(-10% 0 -10% 0)}
 .anim .part-head:not(.in) h2{clip-path:inset(-10% 0 100% 0);translate:0 .4em}
-.anim .cautions img,.anim .price{clip-path:inset(0);transition:clip-path 1s cubic-bezier(.3,.7,.2,1)}
-.anim .cautions article:not(.in) img,.anim .prices:not(.in) .price{clip-path:inset(0 100% 0 0)}
-.anim .price.s,.anim .cautions article+article img{transition-delay:.25s}
+/* 두 장이 함께, 자르지 않고 서서히 */
+.anim .cautions,.anim .price{transition:opacity .9s ease-out}
+.anim .cautions:not(.show),.anim .prices:not(.in) .price{opacity:0}
 .tb{display:block;width:calc(var(--w)*80%);height:6px;margin:4px auto 3px;background:var(--u);transform-origin:0 0;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
 .tb.s{background:var(--s)}
 .anim .table-box:not(.in) .tb{transform:scaleX(0)}
@@ -264,7 +267,7 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
 
 @media (max-width:1000px){
   /* 장면: 카드는 화면 아래, 그림은 위 */
-  .step{align-items:flex-end;padding-bottom:16px}
+  .step,.hold{align-items:flex-end;padding-bottom:16px}
   .step .card{width:100%;padding:18px 20px}
   .deal-board{padding:20px var(--gutter) 290px}
   .deal-board .note{display:none}
