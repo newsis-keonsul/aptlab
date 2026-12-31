@@ -92,6 +92,7 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 .way h3{font-size:clamp(25px,2.8vw,36px);font-weight:750}
 .way-tx>p{margin-top:12px;max-width:40em;font-size:17px;color:var(--text)}
 .go3d{min-height:44px;margin-top:16px;padding:0 16px;background:none;border:1px solid var(--ink);font-size:15px;font-weight:650}
+.go3ds{display:flex;flex-wrap:wrap;gap:0 8px}
 .go3d:hover{background:var(--ink);color:#fff}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:24px}
 .shots.n4{grid-template-columns:repeat(4,1fr)}.shots.n3{grid-template-columns:repeat(3,1fr)}
