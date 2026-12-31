@@ -1666,3 +1666,12 @@ html.motion-enabled .motion-reveal:not(.motion-visible){opacity:.65;transform:tr
 
 /* Keep the cutaway illustration inside its own column when the detail panel grows taller. */
 @media(min-width:761px){#future-cutaway .cutaway-building.cutaway-illustration{width:100%;align-self:start}}
+
+/* Article credits */
+.article-credits{padding:44px max(24px,calc((100vw - 1100px)/2));background:#211925;border-top:1px solid #ffffff1f;color:#e9e6ea}
+.article-credits dl{margin:0;display:grid;gap:14px}
+.article-credits dl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;font-size:15px;line-height:1.75;word-break:keep-all}
+.article-credits dt{font-weight:700;color:#d7eb8b}
+.article-credits dd{margin:0}
+.article-credits a{border-bottom:1px solid #ffffff80}
+@media(max-width:600px){.article-credits dl>div{grid-template-columns:76px minmax(0,1fr);gap:12px;font-size:14px}}

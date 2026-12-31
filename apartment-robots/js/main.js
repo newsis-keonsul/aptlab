@@ -131,9 +131,9 @@
 (()=>{
  const root=document.getElementById('apartment-map');if(!root)return;
  const data={
-  yeongdeungpo:{region:'서울 · 영등포구',title:'한화 포레나 영등포',desc:'2021년 실내 배송로봇 서비스 도입 사례. 현재 운영 여부는 미확인입니다.',tags:['연혁','배송로봇'],chapter:'#timeline'},
+  yeongdeungpo:{region:'서울 · 영등포구',title:'한화 포레나 영등포',desc:'한화건설이 2021년 7월 국내 아파트 최초로 실내 배달로봇 서비스를 시작했다고 발표한 단지입니다. 현재 운영 여부는 확인하지 못했습니다.',tags:['연혁','배송로봇'],chapter:'#timeline'},
   banpo:{region:'서울 · 서초구',title:'반포 래미안 트리니원',desc:'상가와 세대 현관을 연결하는 로봇 친화형 건축 구상.',tags:['R2I','미래 기술'],chapter:'#robot-simulation'},
-  apgujeong:{region:'서울 · 강남구',title:'압구정2·3구역',desc:'재건축 주차로봇 도입 계획.',tags:['주차로봇','도입 계획'],chapter:'#parking-robot-cases'},
+  apgujeong:{region:'서울 · 강남구',title:'압구정2·3구역',desc:'현대건설이 재건축 사업에 주차로봇 도입을 제안한 곳입니다. 2구역은 단지 내 상가 주차장에 현대위아 발렛 주차로봇을 적용하는 안이 2025년 9월 발표됐습니다.',tags:['주차로봇','도입 계획'],chapter:'#parking-robot-cases'},
   gocheok:{region:'서울 · 구로구',title:'고척 아이파크',desc:'단지 내·외 상가와 연계한 자율주행 음식 배송로봇. 실제 서비스 운행 및 이용을 취재한 아파트입니다.',tags:['배송로봇','운영 사례'],chapter:'#ch1'},
   raemian:{region:'서울 · 서초구',title:'래미안 리더스원',desc:'엘리베이터 연동 음식 배송이 소개됐지만 취재 당시 로봇을 확인하지 못했습니다. 서비스 현황은 관리 주체의 확인이 필요합니다.',tags:['배송로봇','현장 미확인'],chapter:'#ch2'},
   hoban:{region:'서울 · 서초구',title:'호반써밋 양재',desc:'입주민의 짐을 지하주차장부터 세대 앞까지 운반하는 자율주행 로봇 운영 현장을 취재했습니다.',tags:['화물 운송','현장 확인'],chapter:'#ch1'},
