@@ -51,19 +51,25 @@ const walks = (() => {
 /* ---------- 지하철 노선도 ---------- */
 (() => {
   const svg = $('#metro-map'), box = svg.parentElement, out = $('#metro-min'), END = 47;
-  const LN = [{ n: 1, c: '#0052A4', s: [['창동', 7], ['종로3가', 37], ['종각', 39], ['시청', 42], ['서울역', 44]] },
-              { n: 7, c: '#697215', s: [['노원', 7], ['건대입구', 33], ['강남구청', 40], ['고속터미널', 47]] }];
+  const LN = [{ n: 1, c: '#0052A4', s: [['창동', 7, ['4']], ['종로3가', 37, ['3', '5']], ['종각', 39], ['시청', 42, ['2']], ['서울역', 44, ['4', '공항'], ['경의중앙', 'GTX-A']]] },
+              { n: 7, c: '#697215', s: [['노원', 7, ['4']], ['건대입구', 33, ['2']], ['강남구청', 40, ['수인분당']], ['고속터미널', 47, ['3', '9']]] }];
+  /* 갈아타는 노선: 바탕색, 글자색, 너비 */
+  const TR = { 2: ['#00A84D', '#fff', 22], 3: ['#EF7C1C', '#fff', 22], 4: ['#00A5DE', '#fff', 22], 5: ['#996CAC', '#fff', 22], 9: ['#BDB092', '#1D2528', 22],
+    공항: ['#0079B0', '#fff', 40], 경의중앙: ['#77C4A3', '#1D2528', 62], 'GTX-A': ['#8A5283', '#fff', 54], 수인분당: ['#F5A200', '#1D2528', 62] };
+  const badges = (L, x, y, mid) => { x -= mid ? (L.reduce((a, n) => a + TR[n][2] + 4, -4)) / 2 : 0;
+    return L.map(n => { const [c, f, w] = TR[n], o = `<rect x="${x}" y="${y - 11}" width="${w}" height="22" rx="11" fill="${c}"/><text class="tr" x="${x + w / 2}" y="${y + 4.5}" style="fill:${f}">${n}</text>`; x += w + 4; return o; }).join(''); };
   let W = 0, now = calm ? END : 0;
   function build() {
-    W = svg.clientWidth; const tall = W < 640, H = tall ? 520 : 300; let o = '';
+    W = svg.clientWidth; const tall = W < 640, H = tall ? 540 : 300; let o = '';
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
     LN.forEach((l, i) => {
       const n = l.s.length; let d, P;
-      if (tall) { const x = i ? W * .56 : 18, x0 = W / 2, y0 = 34, y1 = 96; d = `M${x0} ${y0}V56L${x} ${y1}V${H - 16}`; P = l.s.map((_, k) => [x, y1 + 34 + (H - 50 - y1 - 14) * k / (n - 1)]); }
+      if (tall) { const x = i ? W * .56 : 18, x0 = W / 2, y0 = 34, y1 = 96; d = `M${x0} ${y0}V56L${x} ${y1}V${H - 36}`; P = l.s.map((_, k) => [x, y1 + 34 + (H - 70 - y1 - 14) * k / (n - 1)]); }
       else { const y = i ? 226 : 74, x1 = 250; d = `M70 150H${x1 - 100}L${x1 - 24} ${y}H${W - 40}`; P = l.s.map((_, k) => [x1 + 50 + (W - 90 - x1 - 50) * k / (n - 1), y]); }
       o += `<path class="base" d="${d}"/><path class="run" d="${d}" stroke="${l.c}"/>`;
-      l.s.forEach(([nm, m], k) => { const [x, y] = P[k];
-        o += `<g class="stop" style="--k:${l.c}"><circle cx="${x}" cy="${y}" r="9"/>` + (tall ? `<text x="${x + 22}" y="${y - 3}">${nm}</text><text class="t" x="${x + 22}" y="${y + 19}">${m}분</text>` : `<text text-anchor="middle" x="${x}" y="${y + (i ? 34 : -44)}">${nm}</text><text class="t" text-anchor="middle" x="${x}" y="${y + (i ? 58 : -20)}">${m}분</text>`) + '</g>'; });
+      l.s.forEach(([nm, m, ...tr], k) => { const [x, y] = P[k];
+        o += `<g class="stop" style="--k:${l.c}"><circle cx="${x}" cy="${y}" r="9"/>` + (tall ? `<text x="${x + 22}" y="${y - 3}">${nm}</text><text class="t" x="${x + 22}" y="${y + 19}">${m}분</text>` : `<text text-anchor="middle" x="${x}" y="${y + (i ? 34 : -44)}">${nm}</text><text class="t" text-anchor="middle" x="${x}" y="${y + (i ? 58 : -20)}">${m}분</text>`)
+          + (tr.length ? `<g class="trs">${tr.map((L, r) => tall ? badges(L, r ? x + 22 : x + 70, y + 13 + r * 26) : badges(L, x, y + (i ? -1 : 1) * (32 + r * 26), true)).join('')}</g>` : '') + '</g>'; });
       o += `<g class="train">${[0, 1, 2, 3].map(() => `<rect x="-11" y="-9" width="22" height="18" rx="4" fill="${l.c}" stroke="#fff" stroke-width="2"/>`).join('')}<text class="no" dy="5">${l.n}</text></g>`; l.P = P;
     });
     o += tall ? `<g class="hub"><rect x="${W / 2 - 46}" y="4" width="92" height="36"/><text x="${W / 2}" y="28">도봉산역</text></g>` : '<g class="hub"><rect x="6" y="130" width="92" height="40"/><text x="52" y="156">도봉산역</text></g>';

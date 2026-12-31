@@ -136,6 +136,8 @@ em.u,em.s{font-style:normal}em.u{color:var(--u-ink)}em.s{color:var(--s-ink)}
 #metro-map .stop .t{font-size:20px;font-weight:750;letter-spacing:-.03em;opacity:0;transition:opacity .25s}
 #metro-map .stop.on circle{stroke:var(--k)}
 #metro-map .stop.on text{fill:var(--ink)}#metro-map .stop.on .t{opacity:1;fill:var(--k)}
+#metro-map .trs{opacity:.3;transition:opacity .3s}#metro-map .stop.on .trs{opacity:1}
+#metro-map .stop .tr{font-size:13px;font-weight:700;letter-spacing:-.03em;text-anchor:middle}
 #metro-map .hub rect{fill:var(--ink)}#metro-map .hub text{fill:#fff;font-size:16px;font-weight:700;text-anchor:middle}
 #metro-map .no{fill:#fff;font-size:15px;font-weight:750;text-anchor:middle}
 .js .metro-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
