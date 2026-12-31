@@ -36,10 +36,10 @@
   <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="image/hero.webp" media="(min-width:701px)">
   <link rel="preload" as="image" href="image/hero-m.webp" media="(max-width:700px)">
-  <link rel="stylesheet" href="font/pretendard.css?v=20261231-6">
-  <link rel="stylesheet" href="css/style.css?v=20261231-6">
-  <script src="js/geo.js?v=20261231-6" defer></script>
-  <script src="js/main.js?v=20261231-6" defer></script>
+  <link rel="stylesheet" href="font/pretendard.css?v=20261231-8">
+  <link rel="stylesheet" href="css/style.css?v=20261231-8">
+  <script src="js/geo.js?v=20261231-8" defer></script>
+  <script src="js/main.js?v=20261231-8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#part1">본문으로 바로가기</a>
@@ -79,9 +79,9 @@
     <section class="scrolly" id="model" aria-label="수락리버시티 3D 배치도">
       <div class="stage">
         <canvas id="model-canvas" role="img" aria-label="수락리버시티 40개 동의 입체 배치도. 벽천 북쪽 1·2단지는 의정부, 남쪽 3·4단지는 서울이다"></canvas>
-        <iframe id="m3" title="수락리버시티 3D 모형" data-src="model/index.html?v=20261231-6"></iframe>
+        <iframe id="m3" title="수락리버시티 3D 모형" data-src="model/index.html?v=20261231-8"></iframe>
         <p class="stage-hint">좌우로 끌면 돌려 볼 수 있다</p>
-        <button type="button" class="m3-open" data-m3="">모형 직접 둘러보기</button>
+        <button type="button" class="m3-open" data-m3=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>모형 직접 둘러보기</button>
         <div class="m3-bar" id="m3-bar" hidden><b>수락리버시티 3D 모형</b><button type="button" id="m3-close">기사로 돌아가기</button></div>
         <p class="m3-wait" id="m3-wait" hidden>모형을 불러오는 중이다</p>
       </div>
@@ -103,7 +103,7 @@
 
     <section class="wrap ways" aria-label="역과 학교, 상가까지 가는 길">
       <article class="way">
-        <div class="way-tx"><h3>역까지 12~17분</h3><p>1단지에서 도봉산역까지 12분 남짓 걸렸다. 지하보도로 동부간선도로 밑을 지나 중랑천을 건너고, 서울창포원 옆을 따라간다. 서울 쪽 3·4단지에서는 15~17분이 걸린다.</p><button type="button" class="go3d" data-m3="c">도봉산역까지 3D로 걸어보기</button></div>
+        <div class="way-tx"><h3>역까지 12~15분</h3><p>1단지에서 도봉산역까지 12분 남짓 걸렸다. 1·2단지에서는 지하보도로 동부간선도로 밑을 지나 중랑천을 건너고, 서울창포원 옆을 따라간다. 서울 쪽 3·4단지에서는 누원초 가는 길에 있는 상도교로 중랑천을 건넌다. 15분쯤 걸린다.</p><div class="go3ds"><button type="button" class="go3d" data-m3="c">1·2단지에서 3D로 걸어보기</button><button type="button" class="go3d" data-m3="d">3·4단지에서 3D로 걸어보기</button></div></div>
         <div class="walk k" aria-hidden="true" data-min="12" data-from="1단지" data-to="도봉산역" data-at="26,41,64,96" data-mark="34,48,중랑천" style="--len:1"></div>
         <div class="shots n4"><figure><img src="image/underpass-gate.webp" width="1280" height="960" alt="지하보도 출입구" loading="lazy" decoding="async"><figcaption>동부간선도로 아래 지하보도</figcaption></figure><figure><img src="image/jungnang-bridge.webp" width="1280" height="960" alt="중랑천을 건너는 보행 다리와 도봉산" loading="lazy" decoding="async"><figcaption>중랑천 다리</figcaption></figure><figure><img src="image/changpo-path.webp" width="1280" height="960" alt="억새 사이로 난 서울창포원 산책길" loading="lazy" decoding="async"><figcaption>서울창포원</figcaption></figure><figure><img src="image/station.webp" width="1280" height="960" alt="도봉산역 1번 출입구" loading="lazy" decoding="async"><figcaption>1·7호선 도봉산역</figcaption></figure></div>
       </article>
@@ -161,7 +161,7 @@
             <tr><th scope="col">항목</th><th scope="col">1단지</th><th scope="col">2단지</th><th scope="col">3단지</th><th scope="col">4단지</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">도봉산역까지 도보</th><td><b>12분</b><i class="tb u" style="--w:0.706"></i>752m</td><td><b>13분</b><i class="tb u" style="--w:0.765"></i>875m</td><td><b>17분</b><i class="tb s" style="--w:1.000"></i>1.1㎞</td><td><b>15분</b><i class="tb s" style="--w:0.882"></i>901m</td></tr>
+            <tr><th scope="row">도봉산역까지 도보</th><td><b>12분</b><i class="tb u" style="--w:0.8"></i>752m</td><td><b>13분</b><i class="tb u" style="--w:0.867"></i>875m</td><td><b>15분</b><i class="tb s" style="--w:1.000"></i>1.1㎞</td><td><b>15분</b><i class="tb s" style="--w:1.000"></i>901m</td></tr>
             <tr><th scope="row">상가</th><td>편의점, 세탁소</td><td>편의점, 미용실, 카페, 피아노학원</td><td>편의점, 정육점, 세탁소, 부동산, 미용실, 음악·미술학원</td><td>마트, 약국, 병원, 학원, 카페</td></tr>
             <tr><th scope="row">초등학교</th><td colspan="2">서울누원초<br>중랑천 다리를 건넌다</td><td colspan="2">서울수락초<br>육교를 건넌다</td></tr>
             <tr><th scope="row">가구당 주차</th><td><b>1.07대</b>총 729대</td><td><b>1.18대</b>총 560대</td><td><b>1.07대</b>총 751대</td><td><b>1.06대</b>총 581대</td></tr>
@@ -207,7 +207,7 @@
       </div>
       <div class="steps">
         <article class="step" data-step="0"><div class="card"><h3>규제 전에는 서울이 두 배</h3><p>대책 직전 같은 기간에는 서울 쪽이 36건, 의정부 쪽이 18건 팔렸다.</p><blockquote>“토지거래허가구역 지정 전에는 봄부터 가을까지 3·4단지가 많이 움직였다.”<cite>A공인중개사무소 관계자</cite></blockquote></div></article>
-        <article class="step" data-step="1"><div class="card"><h3>규제 뒤에는 의정부가 앞섰다</h3><p>대출 규제가 시행된 지난해 10월 16일부터는 의정부 쪽이 45건, 서울 쪽이 28건이다.</p><blockquote>대출 금액이 줄자 대책 직후 겨울부터 1·2단지를 보러 오는 손님이 늘었다.<cite>A공인중개사무소 관계자 설명</cite></blockquote></div></article>
+        <article class="step" data-step="1"><div class="hold"><div class="card"><h3>규제 뒤에는 의정부가 앞섰다</h3><p>대출 규제가 시행된 지난해 10월 16일부터는 의정부 쪽이 45건, 서울 쪽이 28건이다.</p><blockquote>대출 금액이 줄자 대책 직후 겨울부터 1·2단지를 보러 오는 손님이 늘었다.<cite>A공인중개사무소 관계자 설명</cite></blockquote></div></div></article>
       </div>
     </section>
     <p class="wrap note after-scene">국토교통부 실거래가 공개시스템, 12월 21일까지 신고된 거래 기준. 신고 기한이 계약 뒤 30일이어서 최근 건수는 늘어날 수 있다.</p>
