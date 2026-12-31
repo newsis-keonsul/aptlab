@@ -37,12 +37,12 @@ const rise = (el, delay = 0) => calm || el.animate([{ opacity: 0, transform: 'tr
   });
   const draw = (w, p) => {
     w.el.style.setProperty('--p', p); w.tx.textContent = Math.round(p * w.min) + '분';
-    const sw = p === 0 || p === 1 ? 10 : Math.sin(p * w.min * 5) * 30;
+    const sw = p === 0 || p === 1 ? 10 : Math.sin(p * w.len * 25) * 30;
     w.legs.forEach((g, i) => g.setAttribute('transform', `rotate(${(i % 2 ? -1 : 1) * (i < 2 ? 1 : -1) * sw} 13 ${i < 2 ? 25 : 14})`));
     w.figs.forEach((f, i) => f.classList.toggle('lit', p >= w.at[i]));
   };
-  /* 화면에 들어오면 알아서 한 번 걷는다. 1분에 0.48초라 두 학교의 시간 차이가 그대로 보인다 */
-  for (const w of L) { draw(w, calm ? 1 : 0); if (!calm) enter(w.el, () => play(w.el, w.min * 480, p => draw(w, p)), 1, '0px 0px -22% 0px'); }
+  /* 화면에 들어오면 알아서 한 번 걷는다. 모두 상가 가는 길과 같은 2.4초, 짧은 수락초 길만 길이만큼 덜 걸린다 */
+  for (const w of L) { draw(w, calm ? 1 : 0); if (!calm) enter(w.el, () => play(w.el, w.len * 2400, p => draw(w, p)), 1, '0px 0px -22% 0px'); }
 })();
 
 /* ---------- 지하철 노선도 ---------- */
