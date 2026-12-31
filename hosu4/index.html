@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) / APTLAB -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EJXNGBHGZW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EJXNGBHGZW');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>역세권에 호수공원까지…장나라가 25년째 사는 일산 아파트 가보니[임장로그] | 비주얼 뉴시스</title>
+<meta name="description" content="호수공원과 마두역 사이, 전용 84㎡가 없는 1994년생 아파트. 일산 호수마을 4단지의 입지와 햇빛, 실거래가, 재건축 상황을 3D 모형으로 살펴봅니다.">
+<meta name="author" content="뉴시스">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f4ef">
+<link rel="canonical" href="https://aptlab.newsis.com/hosu4/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="APTLAB · 뉴시스">
+<meta property="og:title" content="역세권에 호수공원까지…장나라가 25년째 사는 일산 아파트 가보니[임장로그] | 비주얼 뉴시스">
+<meta property="og:description" content="호수공원과 마두역 사이, 전용 84㎡가 없는 1994년생 아파트. 일산 호수마을 4단지의 입지와 햇빛, 실거래가, 재건축 상황을 3D 모형으로 살펴봅니다.">
+<meta property="og:url" content="https://aptlab.newsis.com/hosu4/">
+<meta property="og:image" content="https://aptlab.newsis.com/hosu4/image/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="하늘에서 내려다본 일산 호수마을 4단지 3D 모형">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="역세권에 호수공원까지…장나라가 25년째 사는 일산 아파트 가보니[임장로그] | 비주얼 뉴시스">
+<meta name="twitter:description" content="호수공원과 마두역 사이, 전용 84㎡가 없는 1994년생 아파트. 일산 호수마을 4단지의 입지와 햇빛, 실거래가, 재건축 상황을 3D 모형으로 살펴봅니다.">
+<meta name="twitter:image" content="https://aptlab.newsis.com/hosu4/image/og.jpg">
+<link rel="icon" href="image/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=20261231-2">
+</head>
+<body>
+<header class="bar"><a href="../" class="logo">NEWSIS</a><span>호수마을 4단지 임장로그</span><button type="button" data-enter="site">3D로 둘러보기</button></header>
+<main>
+<section class="story" aria-label="3D 모형으로 보는 호수마을 4단지">
+ <div id="stage" data-mode="story">
+  <canvas id="gl" aria-label="호수마을 4단지 3D 모형"></canvas><div id="labels"></div>
+  <div id="load"><p>단지를 짓고 있습니다</p><div><i id="lbar"></i></div></div>
+  <p class="nogl-msg">이 브라우저에서는 3D 화면을 열 수 없습니다. 아래 사진과 표로 단지를 볼 수 있습니다.</p>
+  <div class="ui">
+   <button id="exit" type="button">기사로 돌아가기</button><button id="back" type="button" hidden>위에서 보기</button>
+   <div id="tools"><button id="compass" type="button" aria-label="북쪽을 위로"><svg id="needle" viewBox="0 0 40 40"><path d="M20 4l6 16h-12z" fill="#e60012"/><path d="M20 36l-6-16h12z" fill="#b9bbc0"/></svg><b>N</b></button><button id="zin" type="button" aria-label="확대">+</button><button id="zout" type="button" aria-label="축소">−</button></div>
+   <div id="card" class="panel" hidden></div>
+   <div id="find" class="panel sheet" hidden><h3>동·시설 찾기</h3><div id="flist"></div></div>
+   <div id="films" class="panel sheet" hidden><h3>영상으로 걸어보기</h3><p>직접 찍은 영상 속을 걷습니다. 누르고 있는 동안 앞으로 가고, 모형이 같은 자리를 따라갑니다.</p><div id="filmlist"></div></div>
+   <div id="routes" class="panel sheet" hidden><h3>따라 걷기</h3><div id="rlist"></div></div>
+   <div id="sunp" class="panel sheet" hidden><h3>햇빛과 그림자</h3><div class="seg" id="days"><button type="button" data-d="dec">동지</button><button type="button" data-d="mar">춘·추분</button><button type="button" data-d="june">하지</button></div><p><b id="clock"></b> <span id="alt"></span></p><input id="time" type="range" min="420" max="1200" step="5" aria-label="시각"><button type="button" id="play">하루 재생</button><small>실제 태양 위치로 계산한 그림자입니다. 건물 높이가 추정이라 길이는 다를 수 있습니다.</small></div>
+   <div id="layers" class="panel sheet" hidden><h3>보기 설정</h3><button type="button" data-t="labels" aria-pressed="true">이름표</button><button type="button" data-t="around" aria-pressed="true">주변 건물</button><button type="button" data-t="pins" aria-pressed="false">촬영 사진 위치</button><button type="button" data-t="season" aria-pressed="false">겨울 나무</button></div>
+   <p id="cap" hidden></p>
+   <div id="rbar" hidden><b id="rname"></b><i><i id="rprog"></i></i><button id="rpause" type="button">멈춤</button><button id="rspeed" type="button">2배속</button><button id="rvid" type="button">실제 영상</button><button id="rstop" type="button">끝내기</button></div>
+   <canvas id="mini" width="300" height="300" aria-hidden="true"></canvas>
+   <div id="pad"><button data-k="f" type="button" aria-label="앞으로">▲</button><button data-k="l" type="button" aria-label="왼쪽">◀</button><button data-k="b" type="button" aria-label="뒤로">▼</button><button data-k="r" type="button" aria-label="오른쪽">▶</button></div>
+   <p id="hint">화면을 끌어 둘러보고, 바닥을 누르면 그곳까지 걸어갑니다. PC에서는 방향키나 WASD로 걷습니다.</p>
+   <nav id="dock" aria-label="보기 바꾸기"><div><button type="button" data-v="bird">조감</button><button type="button" data-v="site">단지</button><button type="button" data-v="plan">평면</button><button type="button" data-v="lake">호수 쪽</button><button type="button" data-v="walk" class="hot">걸어보기</button><button type="button" data-v="rot" aria-pressed="false">회전</button></div><div><button type="button" data-sheet="find">찾기</button><button type="button" data-sheet="films" class="hot2">영상 길</button><button type="button" data-sheet="routes">따라 걷기</button><button type="button" data-sheet="sunp">햇빛</button><button type="button" data-sheet="layers">설정</button></div></nav>
+   <div id="film" hidden><video id="fv" muted playsinline preload="auto"></video><p id="fcap"></p><div id="fctl"><div id="fpick"></div><input id="fseek" type="range" min="0" step="0.05" value="0" aria-label="영상 위치"><div class="frow"><button id="fback" type="button">뒤로</button><button id="hold" type="button">누르고 있으면 걷기</button><button id="fauto" type="button">자동 재생</button></div><div class="frow sub"><b id="fname"></b><button id="fbig" type="button">영상 크게</button><button id="fview" type="button">모형 위에서 보기</button><button id="fend" type="button">끝내기</button></div></div></div>
+  </div>
+ </div>
+ <div class="steps">
+  <!-- 제목. 필자 표기는 .by 에서 고친다 -->
+  <article class="step hero" data-view="hero" data-sun="june 17.6"><p class="kick">임장로그 · 호수마을 4단지</p><h1>역세권에 호수공원까지…<br>장나라가 25년째 사는<br>일산 아파트 가보니</h1><p>마두역과 일산호수공원 사이, 준공 30년이 넘은 1기 신도시 아파트는 어떤 주거 경쟁력을 갖추고 있을까. 직접 걸은 길을 3D 단지 위에 옮겼다.</p><p class="by">한희승 인턴기자</p><div class="cta"><button type="button" data-enter="walk">정문부터 걸어보기</button><button type="button" class="ghost" data-enter="site">위에서 둘러보기</button></div><small>아래로 내리면 기사가 시작됩니다</small></article>
+  <article class="step" data-view="wide" data-sun="june 14.5" data-show="around"><h2>지도로는 모르는 것을 보러 갔다</h2><p>집을 사기 전 현장을 찾아 둘러보는 일을 부동산 시장에서는 ‘임장’이라고 부른다. 역까지 정말 걸을 만한지, 겨울 낮 거실에 해가 드는지, 놀이터는 어디에 있는지. 시세표에는 나오지 않는 것들이다.</p><p>최근 배우 장나라가 일산의 한 아파트에서 25년째 거주하고 있다는 소식이 전해지면서 일산신도시의 주거환경이 다시 주목받고 있다.</p><p>지난 24일 경기 고양시 일산동구 장항동 호수마을 4단지를 걸었다. 주민과 공인중개사에게 이곳에 누가 살고 누가 찾아오는지도 들었다. 기사 뒤로 보이는 단지는 그날 찍은 사진과 배치도, 건축물대장을 바탕으로 만든 3D 모형이다. 글을 따라 내려가면 모형도 함께 움직인다.</p></article>
+  <article class="step" data-view="site" data-sun="june 14.5"><h2>숫자로 본 4단지</h2><dl class="nums"><div><dt>가구</dt><dd>472</dd></div><div><dt>동</dt><dd>8</dd></div><div><dt>최고 층수</dt><dd>18</dd></div><div><dt>사용승인</dt><dd>1994<small>년 7월</small></dd></div><div><dt>주차</dt><dd>857<small>대</small></dd></div><div><dt>용적률</dt><dd>183<small>%</small></dd></div></dl><p>8개 동에 472가구. 대지 3만7883㎡에 건물이 덮은 땅은 16%다. 주차는 가구당 1.8대꼴, 난방은 지역난방이다. 1989년 발표된 1기 신도시 개발에 따라 분당, 평촌, 산본, 중동과 함께 들어섰다.</p><div id="toc"><button type="button" data-go="c1">두 회사가 지은 단지</button><button type="button" data-go="c2">84㎡가 없다</button><button type="button" data-go="c3">호수는 몇 층부터</button><button type="button" data-go="c4">겨울 햇빛</button><button type="button" data-go="c5">역과 공원 사이</button><button type="button" data-go="c6">초·중·고가 가까운 동네</button><button type="button" data-go="c7">누가 사나</button><button type="button" data-go="c8">얼마에 팔렸나</button><button type="button" data-go="c9">재건축은 어디까지</button><button type="button" data-go="c10">나에게 맞는 동</button></div></article>
+  <!-- 1장 단지 -->
+  <article class="step chap" id="c1" data-view="gate" data-sun="june 15" data-show="fac" data-mark="gate"><p class="no">1</p><h2>두 회사가 지은 단지</h2><p>정문 표지석에는 ‘럭키·롯데’라고 새겨져 있다. 시공사가 둘이었다는 뜻이다.</p></article>
+  <article class="step" data-view="south2" data-sun="june 14.5" data-paint="brand"><h2>남쪽은 럭키, 북쪽은 롯데</h2><ul class="key"><li><i style="background:#2a78d6"></i><b>럭키개발</b> 401~404동</li><li><i style="background:#eb6834"></i><b>롯데건설</b> 405~408동</li></ul><p>단지 배치도에는 가운데를 가로지르는 선이 그어져 있고, 한쪽에 럭키개발, 다른 쪽에 롯데건설이라고 적혀 있다. 지금도 실거래 자료에는 ‘호수마을럭키’와 ‘호수마을롯데’가 따로 올라온다. 시세를 찾을 때 둘을 모두 봐야 하는 이유다.</p></article>
+  <article class="step" data-view="back" data-sun="june 9" data-mark="402"><h2>회색과 남색으로 칠한 외벽</h2><p>겉모습에서 두 회사의 차이를 찾기는 어렵다. 흰색, 회색, 남색 띠가 세로로 이어지고 아래 세 개 층은 진회색이다. 한 동에 현관은 둘, 현관마다 두 집이 마주 본다.</p><button type="button" class="mini-ph" data-photo="asset005"><img src="image/asset005.jpg" alt="403동 현관 쪽 외벽" loading="lazy">403동 사진</button></article>
+  <article class="step" data-view="parking" data-sun="june 14" data-show="fac"><h2>동과 동 사이는 주차장</h2><p>넓은 마당은 대부분 지상 주차장이다. 최근 단지들이 차를 지하로 내리고 지상을 정원으로 꾸미는 것과 다른 풍경이다. 404동과 406동 사이에는 지하주차장으로 내려가는 경사로가 있다.</p><p>숫자로는 가구당 1.8대다. 낮에 찍은 사진만으로 저녁 사정까지 알 수는 없다.</p><button type="button" class="mini-ph" data-photo="asset057"><img src="image/asset057.jpg" alt="지하주차장 입구" loading="lazy">지하주차장 입구 사진</button></article>
+  <article class="step" data-view="center" data-sun="june 11" data-show="fac" data-mark="play"><h2>놀이터는 그 자리에</h2><p>놀이터는 단지 가장 안쪽, 406동과 407동 사이에 있다. 배치도에도 같은 자리에 ‘어린이놀이터’라고 적혀 있다. 뒤로는 낙민공원 숲이다.</p><p>관리사무소와 경로당이 함께 든 2층 관리동은 단지 한가운데 있다.</p><button type="button" class="mini-ph" data-photo="asset016"><img src="image/asset016.jpg" alt="모래 놀이터" loading="lazy">놀이터 사진</button></article>
+  <article class="step" data-view="site" data-sun="june 14.5" data-show="fac" data-paint="oldnew"><h2>32년이 남긴 것, 새로 온 것</h2><p>하나씩 누르면 있는 자리로 간다.</p><div class="seg" id="onpick"></div><div id="onout" class="out"></div></article>
+  <article class="step" data-view="green" data-sun="june 16.5" data-show="fac" data-mark="walk"><h2>호수로 쪽 숲길</h2><p>403·405동과 호수로 사이에는 나무가 빽빽한 녹지가 있다. 그 안으로 산책로가 나 있고 의자와 탁자가 놓여 있다. 도로와 집 사이의 완충지대다.</p><button type="button" class="mini-ph" data-photo="asset018"><img src="image/asset018.jpg" alt="동 옆 산책로" loading="lazy">산책로 사진</button></article>
+  <!-- 2장 집 -->
+  <article class="step chap" id="c2" data-view="planS" data-sun="june 13"><p class="no">2</p><h2>84㎡가 없다</h2><p>전용 59㎡도, ‘국민평형’이라 불리는 84㎡도 이 단지에서는 찾을 수 없다. 가장 작은 집이 99㎡다.</p></article>
+  <article class="step" data-view="site" data-sun="june 14.5" data-paint="size"><h2>열 집 중 여섯 집이 134㎡</h2><p>면적을 누르면 그 집이 있는 동이 물든다.</p><div id="sizes"></div><p id="sizeout" class="out"></p><p>가장 많은 전용 134㎡는 공급면적으로 48평이다. 가장 작은 99㎡도 37평이다.</p><p>B씨는 집이 크다 보니 “경제적 여력이 있는 중장년층이 주류를 이룬다”고 설명했다.</p></article>
+  <!-- 3장 조망: 층수는 공인중개사 설명 -->
+  <article class="step chap" id="c3" data-view="lake" data-sun="june 18.3" data-show="around"><p class="no">3</p><h2>호수는 몇 층부터 보이나</h2><p>이름은 호수마을이지만 모든 집에서 호수가 보이지는 않는다. 방향과 층이 가른다.</p></article>
+  <article class="step" data-view="viewfl" data-sun="june 17.5" data-paint="lakeview"><h2>37평은 거실로, 48평은 뒤 베란다로</h2><div class="seg" id="lakepick"></div><p id="lakeout" class="out"></p><p class="out">창밖을 열어 층마다 견줘 보자.</p><div class="row" id="lakego"></div><p style="margin-top:18px">같은 평형이라도 층수와 조망, 내부 수리 상태에 따라 값이 갈린다.</p><blockquote><p>“공원 쪽에 있는 라인이 상대적으로 비싸요.”</p><cite>단지 안 공인중개사 B씨</cite></blockquote><p>B씨는 앞쪽 동보다 뒤쪽 동이 비싸고, 호수공원이 보이는 고층의 선호도가 높다고 했다.</p><p class="fine">물든 층은 공인중개사가 설명한 높이다. 이날 집 안에 들어가 조망을 확인하지는 못했다. 같은 층이라도 앞 건물과 나무에 가려 보이지 않는 집이 있다. 창밖 화면은 모형으로 추정한 모습이다.</p></article>
+  <!-- 4장 햇빛: Solex 자료는 게재 허락 확인 필요 -->
+  <article class="step chap" id="c4" data-view="south" data-sun="dec 9" data-sweep="1"><p class="no">4</p><h2>겨울 햇빛은 공평하지 않다</h2><p>동지에는 노루목로 건너 남쪽 단지의 그림자가 401동과 402동 아래층까지 들어온다. 뒤에서 움직이는 그림자가 동짓날 하루다.</p></article>
+  <article class="step" data-view="south2" data-sun="dec 12" data-paint="sun"><h2>같은 단지, 39분과 6시간 19분</h2><label class="fl" for="sunfl">층 고르기 <b id="sunq"></b></label><input id="sunfl" type="range" min="1" max="14" value="1"><div id="sunbars"></div><p>동짓날 1층에 해가 드는 시간은 402동이 평균 39분, 405동이 6시간 19분이다. 402동도 14층까지 올라가면 7시간 35분으로 늘어난다. 호수로를 보는 403동은 어느 층이든 5시간 45분이다. 앞을 가리는 건물이 없는 대신 거실이 서쪽을 향해 오전 해가 늦다.</p><p class="fine">Solex 일조 분석(동지, 오전 8시~오후 4시)의 동별 4개 지점 평균. 창 위치를 가정한 계산값으로 실제와 다를 수 있다. 모형의 색이 짙을수록 해가 오래 든다.</p><button type="button" data-enter="sun">그림자 시각 바꿔 보기</button></article>
+  <!-- 5장 위치 -->
+  <article class="step chap" id="c5" data-view="wide" data-sun="june 14.5" data-show="around"><p class="no">5</p><h2>역과 공원 사이</h2><p>단지 서쪽은 호수로, 남쪽은 노루목로다. 북쪽에는 띠 모양의 낙민공원이 붙어 있다. 역도 도서관도 호수도 이 공원길에서 갈라진다.</p></article>
+  <article class="step" data-view="toMadu" data-sun="june 14.5" data-show="around" data-mark="madu"><h2>걸어서 얼마나 걸릴까</h2><p>가 보고 싶은 곳을 누르면 모형이 그쪽을 비춘다.</p><div class="seg" id="way"></div><div id="wayout" class="out"></div><p class="fine">기자가 직접 걸으며 스톱워치로 쟀다. 걸음이 느리거나 신호에 걸리면 더 걸린다. 출발하고 도착한 곳은 길마다 다르다.</p></article>
+  <article class="step" data-view="toMadu" data-sun="june 14.5" data-show="around" data-mark="madu"><h2>호수마을 안에서도 가까운 자리</h2><blockquote><p>“호수공원과 마두역이 모두 도보 5분 이내에 있다는 점이에요. 마두역 2번 출구와 호수공원 접근성이 좋다 보니 호수마을에서는 4단지 입지가 가장 좋다고 봐요.”</p><cite>단지 안 공인중개사 B씨</cite></blockquote><p>기자가 마두역 3번 출구에서 407동과 408동 사이 입구까지 직접 걸어 재 보니 3분 49초가 걸렸다. 호수공원은 단지 남쪽 정문에서 출발하면 6분 48초였다.</p><p>급한 비탈이 없는 평지여서 어린 자녀를 둔 가구나 고령층이 걷기에 유리하다.</p></article>
+  <article class="step" data-view="toMadu" data-sun="june 14.5" data-show="around" data-mark="madu"><h2>종로도 압구정도 한 번에</h2><p>마두역에서 3호선을 타면 종로와 을지로, 압구정, 신사, 고속터미널까지 갈아타지 않고 간다. 두 정거장 떨어진 대곡역에서는 GTX-A와 경의중앙선, 서해선으로 갈아탈 수 있다.</p><p>GTX-A 운정중앙~서울역 구간은 2024년 12월 열렸다. 다만 역까지 걸어갈 수 있는 거리는 아니어서 갈아타는 시간을 따져야 한다.</p><blockquote><p>“마두역에서 대곡역까지 이동하면 GTX-A를 이용할 수 있으니까 앞으로 추가 개통이 이뤄지면 이쪽에도 긍정적인 영향이 있겠죠.”</p><cite>단지 안 공인중개사 B씨</cite></blockquote></article>
+  <article class="step" data-view="lake" data-sun="june 18.3" data-show="around" data-mark="lake"><h2>호수까지 신호등 없이</h2><p>호수로를 건너는 육교가 낙민공원 끝에서 바로 이어진다. 올라가는 길은 계단이 아니라 비탈길이다.</p><p>건너편 일산호수공원은 1996년 문을 열었다. 전체 약 103만4000㎡ 가운데 30만㎡가 호수다. 호수를 중심으로 자전거도로 4.7㎞와 산책로 9.1㎞가 나 있고 메타세쿼이아길과 자연학습장이 있다. 고양국제꽃박람회도 이곳에서 열린다.</p><button type="button" class="mini-ph" data-photo="asset050"><img src="image/asset050.jpg" alt="호숫가 전경" loading="lazy">호숫가 파노라마 보기</button></article>
+  <article class="step" data-view="toLib" data-sun="june 14.5" data-show="around" data-mark="lib"><h2>법원도서관이 옆 동네 도서관</h2><p>낙민공원 북쪽에는 법원도서관이 있다. 판사와 변호사만 쓰는 곳처럼 들리지만 열람실 ‘법마루’는 만 16세가 넘으면 회원으로 등록해 이용할 수 있다.</p><p>평일은 오전 9시부터 오후 6시까지, 주말은 오전 9시30분부터 오후 5시30분까지다. 매월 마지막 월요일과 공휴일은 쉰다. 안에서는 이용증 발급기와 자료 대출기, 사물함을 볼 수 있었다.</p><button type="button" class="mini-ph" data-photo="asset033"><img src="image/asset033.jpg" alt="법원도서관 1층" loading="lazy">법원도서관 1층 사진</button></article>
+  <!-- 6장 교육·생활: 주민 A씨 인터뷰와 기사 초안 -->
+  <article class="step chap" id="c6" data-view="school" data-sun="june 14.5" data-show="around" data-mark="school"><p class="no">6</p><h2>초·중·고가 가까운 동네</h2><p>교육환경은 주민들이 이곳을 고른 이유 가운데 하나다.</p></article>
+  <article class="step" data-view="school" data-sun="june 14.5" data-show="around" data-mark="school"><h2>50대 주민 A씨가 고른 이유</h2><p>이날 만난 50대 남성 주민 A씨는 초·중·고등학교가 가깝고 주변에 학원이 많아 자녀를 키우기에 좋은 환경이라고 했다. 공원과 녹지가 풍부하고 주변이 안전하다는 점도 꼽았다. 부부의 직장 사이에 있어 출퇴근하기도 편하다.</p><p>호수초등학교와 낙민초등학교가 단지 가까이에 있고 백신중학교와 백신고등학교도 같은 생활권이다. 마두역 일대에는 학원가가 있다.</p></article>
+  <article class="step" data-view="toMadu" data-sun="june 14.5" data-show="around" data-mark="sports"><h2>30년 동안 쌓인 생활권</h2><p>마두역 주변에는 뉴코아아울렛과 일산올림픽스포츠센터, 음식점과 카페, 약국, 은행이 모여 있다. 일산차병원도 가깝다. 정발산역 쪽으로 가면 라페스타와 웨스턴돔이 있다.</p><p>새 택지지구라면 입주한 뒤 몇 해를 기다려야 하는 것들이다.</p><button type="button" class="mini-ph" data-photo="asset045"><img src="image/asset045.jpg" alt="올림픽스포츠센터" loading="lazy">올림픽스포츠센터 사진</button></article>
+  <!-- 7장 주민: 2026.12.24 공인중개사 인터뷰 (한희승) -->
+  <article class="step chap" id="c7" data-view="site" data-sun="june 18" data-show="fac"><p class="no">7</p><h2>50대에 들어와 80대가 됐다</h2><p>입주 32년. 아파트와 함께 주민도 나이를 먹었다.</p></article>
+  <article class="step" data-view="office" data-sun="june 14.5" data-show="fac" data-mark="office"><h2>떠나지 않은 사람들</h2><blockquote><p>“1기 신도시니까 고령층이 많은 편이에요. 입주 당시 50대였던 분들도 30년이 지났으니 지금은 80대가 된 거죠. 오래 거주하신 분들이 많아요.”</p><cite>단지 안 공인중개사 B씨</cite></blockquote><p>단지 한가운데 관리동에는 관리사무소와 경로당이 함께 들어 있다.</p><button type="button" class="mini-ph" data-photo="asset013"><img src="image/asset013.jpg" alt="관리동 안 경로당" loading="lazy">경로당 사진</button></article>
+  <article class="step" data-view="wide" data-sun="june 14.5" data-show="around"><h2>압구정에서 집을 팔고 온 사람들</h2><p>자녀를 다 키워 독립시킨 뒤 넘어오는 사람들도 있다고 했다.</p><blockquote><p>“서울이나 강남에서 집을 팔고 노후에 편하게 생활하려고 이쪽으로 오시는 분들이 있어요. 압구정에서 집을 팔고 오는 분들도 있고요. 병원도 가깝고 공원도 가까워서 주변에서 대부분 해결할 수 있으니까요.”</p><cite>단지 안 공인중개사 B씨</cite></blockquote></article>
+  <article class="step" data-view="kid" data-sun="june 14.5" data-show="around" data-mark="kid"><h2>학원 차가 줄어든 동네</h2><blockquote><p>“지금은 당시 입주민들의 자녀들도 다 성장했고 어린아이들이 줄어들면서 학원 차량도 많이 줄었어요.”</p><cite>단지 안 공인중개사 B씨</cite></blockquote><p>신혼부부나 젊은 층의 매수 수요는 가끔 있는 정도다. B씨는 이들이 자금 사정 때문에 24~32평 아파트를 많이 찾는다고 했다. 4단지에는 그 크기의 집이 없다. 학생과 아이들은 인근 호수초등학교와 어린이집을 이용한다.</p><button type="button" class="mini-ph" data-photo="asset054"><img src="image/asset054.jpg" alt="호수어린이집 놀이터" loading="lazy">어린이집 놀이터 사진</button></article>
+  <!-- 8장 가격: 게재 전 국토부 실거래가 공개시스템에서 재확인 -->
+  <article class="step chap" id="c8" data-view="facade" data-sun="june 16.5"><p class="no">8</p><h2>얼마에 팔렸나</h2><p>생활환경에 대한 평가와 달리 집값 상승세는 더딘 편이다. 국토교통부 실거래가 공개시스템에서 지난 21일 조회한 올해 매매는 11건. 한 달에 한 건꼴이다.</p></article>
+  <article class="step" data-view="site" data-sun="june 14.5" data-paint="deal"><h2>같은 면적도 2억원 차이</h2><div class="seg" id="dealpick"></div><div id="deal"></div><p id="dealtip" aria-live="polite"></p><p id="dealtxt"></p><p>거래가 드물면 한 건이 시세처럼 보이기 쉽다. 층과 향, 수리 상태가 다르고 직거래도 섞여 있어 점 하나보다 흩어진 범위를 보는 편이 낫다.</p><details><summary>거래 목록 보기</summary><table><thead><tr><th>계약일</th><th>층</th><th>금액</th></tr></thead><tbody id="dealrows"></tbody></table></details><p class="fine">2024년 3월 이후 국토교통부 실거래 신고분 33건을 럭키와 롯데를 합쳐 정리. 지난해까지는 1000만원 단위로 반올림. 신고 기한이 남은 최근 거래는 빠질 수 있다. 빈 점은 직거래.</p></article>
+  <article class="step" data-view="facade" data-sun="june 16.5"><h2>20년 전에도 8억원대였다는 집</h2><blockquote><p>“2021년에는 가격이 잠깐 올랐다가 이후 조정을 받았어요. 지금 8억원대 가격이 2006년에도 8억원대였어요.”</p><cite>단지 안 공인중개사 B씨</cite></blockquote><p>실거래 자료에서도 오르내림이 보인다. 전용 99㎡는 2021년 7억9000만~8억4000만원에 거래됐고, 지난해와 올해는 6억8000만~7억8000만원에 팔렸다.</p><p>B씨는 과거 분당과 일산의 집값 차이가 지금처럼 크지 않았다고 했다. 강남에서도 일산이 살기 좋다며 찾아왔지만 이후 일산 집값이 상대적으로 오르지 않았다는 설명이다.</p></article>
+  <!-- 9장 재건축: 절차는 바뀔 수 있어 게재일 기준으로 재확인 -->
+  <article class="step chap" id="c9" data-view="hero" data-sun="june 17"><p class="no">9</p><h2>재건축은 어디까지</h2><p>사용승인을 받은 지 32년. 재건축을 이야기할 나이지만 일산에서 먼저 움직인 곳은 다른 마을이다.</p></article>
+  <article class="step" data-view="site" data-sun="june 14.5"><h2>용적률 183%, 기준은 300%</h2><div class="fars"><div><span>중동 평균</span><i><i style="width:72.0%"></i></i><b>216%</b></div><div><span>산본 평균</span><i><i style="width:69.0%"></i></i><b>207%</b></div><div><span>평촌 평균</span><i><i style="width:68.0%"></i></i><b>204%</b></div><div><span>분당 평균</span><i><i style="width:61.3%"></i></i><b>184%</b></div><div><span>일산 평균</span><i><i style="width:57.3%"></i></i><b>172%</b></div><div class="me"><span>호수마을 4단지</span><i><i style="width:61%"></i></i><b>183%</b></div><div><span>일산 재건축 기준</span><i><i style="width:100%"></i></i><b>300%</b></div></div><p>용적률은 땅 넓이에 견준 건물 연면적의 비율이다. 일산 아파트의 평균은 172%로 1기 신도시 가운데 가장 낮다. 4단지는 183%다. 기준용적률 300%와 차이가 있는 만큼 주택 규모를 늘릴 여지가 있다.</p><p>다만 기준용적률이 개별 단지의 확정 용적률은 아니다. 공공기여와 공사비, 일반분양 물량, 주민 분담금에 따라 사업성은 달라진다.</p></article>
+  <article class="step" data-view="wide" data-sun="june 14.5" data-show="around"><h2>먼저 움직인 마을들</h2><ol class="tl"><li><b>2024년 11월</b>백송·후곡·강촌·정발마을 9174가구, 재건축 선도지구 선정</li><li><b>2025년 5월</b>일산 노후계획도시 정비기본계획 승인</li><li><b>2026년 11월</b>기준용적률을 다시 검토하는 기본계획 재정비 착수</li><li><b>12월 18일</b>백송마을 1·2·3·5단지, 일산 첫 특별정비구역 지정</li><li><b>12월 23일</b>후곡마을 3·4·10·15단지, 강촌·백마마을 1·2단지 심의 조건부 통과</li><li class="next"><b>2027년</b>특별정비구역 지정 가능 물량 3만1012가구. 10월께 기본계획 변경 마무리 예정</li></ol><p>내년 지정이 가능할 것으로 거론된 구역은 강촌, 문촌, 후곡, 백마, 흰돌, 백송마을이다. 최근 보도와 고양시 발표에서 호수마을의 이름은 찾지 못했다.</p></article>
+  <article class="step" data-view="hero" data-sun="june 17"><h2>동의율 조사 뒤, 지금은 조용하다</h2><blockquote><p>“추가 지정이 이뤄지려면 주민 동의율이 높아야 해요. 이전에 일부 동의율 조사를 하다가 지금은 조용한 상황이에요.”</p><cite>단지 안 공인중개사 B씨</cite></blockquote><p>4단지는 2024년 선도지구에 들지 못했다. 앞으로 재건축을 할 수 없다는 뜻은 아니지만 속도와 시기는 불확실하다. B씨는 재건축으로 층수가 높아지면 호수공원 조망이 가능해지는 가구도 늘어날 것으로 봤다.</p></article>
+  <!-- 10장 고르기 -->
+  <article class="step chap" id="c10" data-view="site" data-sun="june 14.5"><p class="no">10</p><h2>나에게 맞는 동</h2><p>모두에게 좋은 동은 없다. 해가 잘 드는 동과 호수를 보는 동, 역이 가까운 동이 서로 다르다.</p></article>
+  <article class="step" data-view="site" data-sun="june 14.5" data-paint="pick"><h2>무엇이 가장 중요한가</h2><div class="seg" id="pick"></div><div id="pickout" class="out"></div></article>
+  <article class="step" data-view="lake" data-sun="june 18.3"><h2>모형이 말해 주지 않는 것</h2><p>모형은 층수와 방향, 그림자를 보여 준다. 소리와 냄새, 물의 세기는 보여 주지 못한다. 현장에 가면 이 여덟 가지를 확인해 보자.</p><div id="check"></div><p id="checkn" class="out" aria-live="polite">8가지 중 0가지 확인</p></article>
+  <article class="step" data-view="wide" data-sun="dec 14.5" data-show="around"><h2>찍어 온 길을 그대로 걷기</h2><p>마두역, 법원도서관, 호수공원과 단지를 잇는 길을 영상으로 남겼다. 영상은 걸은 시간을 빠르게 줄인 것이다. 버튼을 누르고 있으면 영상 속을 걸어가고, 모형에서도 같은 자리를 따라간다.</p><div class="films"><button type="button" data-film="madu"><img src="image/asset025_p.jpg" alt="" loading="lazy">마두역 3번 출구에서 단지까지 <b>3분 49초</b></button><button type="button" data-film="lib"><img src="image/asset026_p.jpg" alt="" loading="lazy">법원도서관에서 단지까지 <b>2분 49초</b></button><button type="button" data-film="lake"><img src="image/asset012_p.jpg" alt="" loading="lazy">정문에서 호수공원까지 <b>6분 48초</b></button></div></article>
+  <article class="step" data-view="hero" data-sun="june 18.6"><h2>오래 산 사람들의 아파트</h2><p>서른두 해를 넘긴 단지에는 공중전화부스와 전기차 충전기가 함께 있다. 50대에 입주한 주민은 80대가 됐고, 그 곁으로 노후를 보낼 집을 찾는 사람들이 들어온다. 재건축은 아직 이웃 마을의 이야기다.</p><p>숫자는 비교를 돕지만 고르는 일은 결국 걸어 본 사람의 몫이다. 화면에서 한 바퀴 돌아본 뒤, 해가 낮은 겨울 오전에 한 번 직접 걸어 보기를 권한다.</p><div class="cta"><button type="button" data-enter="walk">단지 걸어보기</button><button type="button" class="ghost" data-enter="route">길 고르기</button></div></article>
+ </div>
+</section>
+<section class="body"><h2>동별로 보기</h2><div class="tw"><table><thead><tr><th>동</th><th>최고 층수</th><th>연면적</th><th>거실 방향</th><th>동지 1층 총일조</th></tr></thead><tbody id="tb"></tbody></table></div><p class="note">층수와 연면적은 건축물대장 정리 자료, 일조는 Solex 일조 분석 자료다.</p></section>
+<section class="body"><h2>현장 사진 54장</h2><p class="lead">2026년 12월 24일에 찍었다. 사진을 열고 <b>모형에서 이 자리 보기</b>를 누르면 찍은 곳에 서서 견줘 볼 수 있다.</p><div id="gal"></div></section>
+<section class="body"><h2>영상으로 걸어보기</h2><div class="vids"><button type="button" data-film="madu"><img src="image/asset025_p.jpg" alt="" loading="lazy">마두역 3번 출구에서 단지까지 <b>3분 49초</b></button><button type="button" data-film="lib"><img src="image/asset026_p.jpg" alt="" loading="lazy">법원도서관에서 단지까지 <b>2분 49초</b></button><button type="button" data-film="lake"><img src="image/asset012_p.jpg" alt="" loading="lazy">정문에서 호수공원까지 <b>6분 48초</b></button></div></section>
+<section class="body src"><h2>자료와 모형</h2><dl class="srcs"><dt>단지 현황</dt><dd>토지이음 건축물 정보, K-apt, KB부동산(주차 대수)</dd><dt>면적별 가구 수와 시공 구분</dt><dd>단지 종합배치도. 건축물대장의 동별 연면적과 맞춰 확인</dd><dt>인터뷰</dt><dd>50대 주민 A씨와 단지 안 공인중개사 B씨, 2026년 12월 24일 현장 취재</dd><dt>실거래가</dt><dd>올해 거래 건수와 면적별 최근 거래는 국토교통부 실거래가 공개시스템(12월 21일 조회). 이전 거래는 국토교통부 실거래가 신고 자료(<a href="https://dapt.kr/apt/BcA086.html">럭키</a>, <a href="https://dapt.kr/apt/BcA087.html">롯데</a> 단지정보 화면 참고)</dd><dt>일조</dt><dd>Solex 일조 분석</dd><dt>재건축</dt><dd><a href="https://www.mygoyang.com/news/articleView.html?idxno=84351">고양신문</a>, <a href="https://www.hankyung.com/article/2026120126281">한국경제</a>, <a href="https://www.kyeonggi.com/article/20261223580515">경기일보</a>, <a href="https://www.arunews.com/news/articleView.html?idxno=71250">위클리한국주택경제신문</a> 보도</dd><dt>호수공원·법원도서관</dt><dd><a href="https://m.dailian.co.kr/news/view/1714392/">데일리안</a>, <a href="https://library.scourt.go.kr/eng/introduction/aboutLib/timeInstruction">법원도서관</a> 이용 안내</dd></dl><p>동 배치는 브이월드 건물 윤곽을, 라인별 층수는 배치도에 적힌 층수와 가구 수를 따랐다. 405동과 406동은 자료마다 층수가 한 층씩 달라 추정이 섞여 있다. 외벽 색과 시설은 직접 찍은 사진을 보고 옮겼고, 사진에 남은 촬영 위치로 자리를 잡아 몇 미터 어긋날 수 있다. 영상 길은 장면을 보고 모형 위에 맞춘 경로다.</p><p>층 높이 2.8m, 405동 외관, 나무의 위치, 이웃 건물의 층수와 모양은 추정이다. 먼 곳의 건물은 거리감을 보이기 위해 단순하게 채웠다. 측량이나 매매 판단에 쓸 수 있는 도면이 아니다.</p></section>
+</main>
+<footer class="credit"><dl><dt>취재·사진</dt><dd>한희승 인턴기자</dd><dt>자료</dt><dd>국토교통부 실거래가 공개시스템, 토지이음 건축물 정보, K-apt, Solex 일조 분석, 현장 취재(2026년 12월 24일)</dd><dt>지도</dt><dd>동 배치 <a href="https://www.vworld.kr/">브이월드</a> 건물 윤곽</dd><dt>제작</dt><dd>APTLAB · 비주얼 뉴시스</dd></dl></footer>
+<dialog id="dlg"><button id="dx" type="button" aria-label="닫기">×</button><div id="dbody"></div><div class="dn"><button id="dprev" type="button">이전</button><p><span id="dcap"></span> <small id="dcount"></small></p><button id="dstand" type="button">모형에서 이 자리 보기</button><button id="dnext" type="button">다음</button></div></dialog>
+<script src="js/page.js?v=20261231-2"></script>
+<script src="js/app.js?v=20261231-2"></script>
+</body>
+</html>
