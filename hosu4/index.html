@@ -33,12 +33,13 @@
 <meta name="twitter:description" content="호수공원과 마두역 사이, 전용 84㎡가 없는 1994년생 아파트. 일산 호수마을 4단지의 입지와 햇빛, 실거래가, 재건축 상황을 3D 모형으로 살펴봅니다.">
 <meta name="twitter:image" content="https://aptlab.newsis.com/hosu4/image/og.jpg">
 <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=20261231-6">
+<link rel="stylesheet" href="css/style.css?v=20261231-8">
 </head>
 <body>
 <header class="bar"><a href="../" class="logo">NEWSIS</a><span>호수마을 4단지 임장로그</span><button type="button" data-enter="site">3D로 둘러보기</button></header>
 <main>
 <section class="story" aria-label="3D 모형으로 보는 호수마을 4단지">
+ <div id="season" role="group" aria-label="계절 바꾸기"><button type="button" data-season="summer" aria-pressed="true">여름</button><button type="button" data-season="autumn" aria-pressed="false">가을</button><button type="button" data-season="winter" aria-pressed="false">겨울</button></div>
  <div id="stage" class="first" data-mode="story">
   <canvas id="gl" aria-label="호수마을 4단지 3D 모형"></canvas><div id="labels"></div>
   <div id="load"><i id="lbar"></i></div>
@@ -51,7 +52,7 @@
    <div id="films" class="panel sheet" hidden><h3>영상으로 걸어보기</h3><p>직접 찍은 영상 속을 걷습니다. 누르고 있는 동안 앞으로 가고, 모형이 같은 자리를 따라갑니다.</p><div id="filmlist"></div></div>
    <div id="routes" class="panel sheet" hidden><h3>따라 걷기</h3><div id="rlist"></div></div>
    <div id="sunp" class="panel sheet" hidden><h3>햇빛과 그림자</h3><div class="seg" id="days"><button type="button" data-d="dec">동지</button><button type="button" data-d="mar">춘·추분</button><button type="button" data-d="june">하지</button></div><p><b id="clock"></b> <span id="alt"></span></p><input id="time" type="range" min="420" max="1200" step="5" aria-label="시각"><button type="button" id="play">하루 재생</button><small>실제 태양 위치로 계산한 그림자입니다. 건물 높이가 추정이라 길이는 다를 수 있습니다.</small></div>
-   <div id="layers" class="panel sheet" hidden><h3>보기 설정</h3><button type="button" data-t="labels" aria-pressed="true">이름표</button><button type="button" data-t="around" aria-pressed="true">주변 건물</button><button type="button" data-t="pins" aria-pressed="false">촬영 사진 위치</button><button type="button" data-t="season" aria-pressed="false">겨울 나무</button></div>
+   <div id="layers" class="panel sheet" hidden><h3>보기 설정</h3><button type="button" data-t="labels" aria-pressed="true">이름표</button><button type="button" data-t="around" aria-pressed="true">주변 건물</button><button type="button" data-t="pins" aria-pressed="false">촬영 사진 위치</button></div>
    <p id="cap" hidden></p>
    <div id="rbar" hidden><b id="rname"></b><i><i id="rprog"></i></i><button id="rpause" type="button">멈춤</button><button id="rspeed" type="button">2배속</button><button id="rvid" type="button">실제 영상</button><button id="rstop" type="button">끝내기</button></div>
    <canvas id="mini" width="300" height="300" aria-hidden="true"></canvas>
@@ -123,10 +124,10 @@
 </main>
 <footer class="credit"><dl><dt>취재·사진</dt><dd>한희승 인턴기자</dd><dt>자료</dt><dd>국토교통부 실거래가 공개시스템, dapt.kr 단지별 실거래 자료, 토지이음 건축물 정보, K-apt, Solex 일조 분석, 현장 취재(2026년 12월 24일)</dd><dt>지도</dt><dd>동 배치 <a href="https://www.vworld.kr/">브이월드</a> 건물 윤곽</dd><dt>제작</dt><dd>APTLAB · 비주얼 뉴시스</dd></dl></footer>
 <dialog id="dlg"><button id="dx" type="button" aria-label="닫기">×</button><div id="dbody"></div><div class="dn"><button id="dprev" type="button">이전</button><p><span id="dcap"></span> <small id="dcount"></small></p><button id="dstand" type="button">모형에서 이 자리 보기</button><button id="dnext" type="button">다음</button></div></dialog>
-<script src="js/page.js?v=20261231-6"></script>
-<script src="js/real.js?v=20261231-6"></script>
-<script src="js/near.js?v=20261231-6"></script>
-<script src="js/look.js?v=20261231-6"></script>
-<script src="js/app.js?v=20261231-6"></script>
+<script src="js/page.js?v=20261231-8"></script>
+<script src="js/real.js?v=20261231-8"></script>
+<script src="js/near.js?v=20261231-8"></script>
+<script src="js/look.js?v=20261231-8"></script>
+<script src="js/app.js?v=20261231-8"></script>
 </body>
 </html>
