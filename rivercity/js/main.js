@@ -42,7 +42,7 @@ const rise = (el, delay = 0) => calm || el.animate([{ opacity: 0, transform: 'tr
     w.figs.forEach((f, i) => f.classList.toggle('lit', p >= w.at[i]));
   };
   /* 화면에 들어오면 알아서 한 번 걷는다. 모두 상가 가는 길과 같은 2.4초, 짧은 수락초 길만 길이만큼 덜 걸린다 */
-  for (const w of L) { draw(w, calm ? 1 : 0); if (!calm) enter(w.el, () => play(w.el, w.len * 2400, p => draw(w, p)), 1, '0px 0px -22% 0px'); }
+  for (const w of L) { draw(w, calm ? 1 : 0); if (!calm) enter(w.el, () => setTimeout(() => play(w.el, w.len * 2400, p => draw(w, p)), 350), 1, '0px 0px -42% 0px'); }
 })();
 
 /* ---------- 지하철 노선도 ---------- */
@@ -93,7 +93,7 @@ const rise = (el, delay = 0) => calm || el.animate([{ opacity: 0, transform: 'tr
       l.stops.forEach((e, k) => e.classList.toggle('on', m >= l.s[k][1] - .01));
     }
   }
-  const start = () => play(svg, 6000, t => draw(t * END));
+  const start = () => play(svg, 5000, t => draw(t * END));
   new ResizeObserver(() => { if (svg.clientWidth && svg.clientWidth !== W) build(); }).observe(box);
   build(); if (!calm) enter(box, start, .5);
   $('#metro-again').addEventListener('click', start);
