@@ -9,6 +9,6 @@ document.getElementById('gal').innerHTML=window.PHOTO_GROUPS.map(function(g){ret
 // 시점 고르기: [서는 곳 x, z, 보는 곳 x, z, 높이]
 (function(){var $=function(q){return document.querySelector(q)},D={401:[58,67,60,13,0],402:[-44,73.5,60,13,0],403:[-83,33,56,13,1],404:[-45,-10,64,14,0],405:[-84,-47,53,13,1],406:[-43,-90,60,13,0],407:[62,-88,61,13,0],408:[53,-17,66,14,0]};
 $('#views .vd').innerHTML=Object.keys(D).map(function(k){return '<button type="button" data-dv="'+k+'">'+k+'동</button>'}).join('');
-var V={all:function(H){H.setMode('explore');H.go(H.VIEWS.bird)},gate:function(H){H.walk(-13,122,-6,60,6)},eye:function(H){H.walk(-7,46,-8,-40,5)},green:function(H){H.walk(-93,30,-96,-40,3)},lake:function(H){H.win('405','5',13)},shore:function(H){H.setMode('explore');H.go(H.VIEWS.lake)}};
+var V={all:function(H){H.setMode('explore');H.go(H.VIEWS.bird)},gate:function(H){H.walk(-13,122,-6,60,6)},eye:function(H){H.walk(-7,46,-8,-40,5)},green:function(H){H.walk(-93,30,-96,-40,3)},lake:function(H){H.win('405','5',13)},shore:function(H){H.walk(-200,-198,-330,-285,2)}};
 $('#views').addEventListener('click',function(e){var b=e.target.closest('button'),H=window.HOSU;if(!b||!H)return;if(b.dataset.vw)V[b.dataset.vw](H);else{var q=D[b.dataset.dv],a=-q[2]*.42,c=52,v=q[4]?{p:[q[0]-c,15,q[1]+a],t:[q[0],19,q[1]+3],f:52}:{p:[q[0]+a,15,q[1]+c],t:[q[0]+3,19,q[1]],f:52};H.setMode('explore');H.go(v)}H.sheet(null)});
 new IntersectionObserver(function(e){$('#viz').classList.toggle('off',!e[0].isIntersecting)}).observe($('#stage'))})();
