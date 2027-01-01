@@ -1,5 +1,5 @@
-(function(){var Et=function(E,m,T){return T=Math.max(0,Math.min(1,(T-E)/(m-E))),T*T*(3-2*T)};window.TERR=function(E,m){var T=(E+333)/130,et=(m+258)/140;T*=T,et*=et;var O=Math.sqrt(Math.sqrt(T*T+et*et));return .7*(Et(-130,60,E)-1)-4.6*Math.max(1-Et(1.02,1.42,O),1-Et(-430,-330,E))};var Kt=window.REAL;window.REAL=function(E){var m=E.T,T=m.ShaderChunk,et=E.small,O=new m.Color;T.common+=`
-float terr(vec2 p){vec2 e=(p-vec2(-333.,-258.))/vec2(130.,140.);e*=e;float d=sqrt(sqrt(dot(e,e)));return .7*(smoothstep(-130.,60.,p.x)-1.)-4.6*max(1.-smoothstep(1.02,1.42,d),1.-smoothstep(-430.,-330.,p.x));}
+(function(){var Et=function(E,m,T){return T=Math.max(0,Math.min(1,(T-E)/(m-E))),T*T*(3-2*T)};window.TERR=function(E,m){var T=(E+333)/130,et=(m+258)/140;T*=T,et*=et;var O=Math.sqrt(Math.sqrt(T*T+et*et));return .7*(Et(-130,60,E)-1)-4.6*Math.max(1-Et(1.1,1.48,O),1-Et(-430,-330,E))};var Kt=window.REAL;window.REAL=function(E){var m=E.T,T=m.ShaderChunk,et=E.small,O=new m.Color;T.common+=`
+float terr(vec2 p){vec2 e=(p-vec2(-333.,-258.))/vec2(130.,140.);e*=e;float d=sqrt(sqrt(dot(e,e)));return .7*(smoothstep(-130.,60.,p.x)-1.)-4.6*max(1.-smoothstep(1.1,1.48,d),1.-smoothstep(-430.,-330.,p.x));}
 `,T.project_vertex=T.project_vertex.replace("mvPosition = modelViewMatrix * mvPosition;",`mvPosition = modelMatrix * mvPosition;
 mvPosition.y += terr(mvPosition.xz);
 mvPosition = viewMatrix * mvPosition;`),T.worldpos_vertex=T.worldpos_vertex.replace("worldPosition = modelMatrix * worldPosition;",`worldPosition = modelMatrix * worldPosition;
