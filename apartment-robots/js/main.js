@@ -133,19 +133,18 @@
  const data={
   yeongdeungpo:{region:'서울 · 영등포구',title:'한화 포레나 영등포',desc:'한화건설이 2021년 7월 국내 아파트 최초로 실내 배달로봇 서비스를 시작했다고 발표한 단지입니다. 현재 운영 여부는 확인하지 못했습니다.',tags:['연혁','배송로봇'],chapter:'#timeline'},
   banpo:{region:'서울 · 서초구',title:'반포 래미안 트리니원',desc:'상가와 세대 현관을 연결하는 로봇 친화형 건축 구상.',tags:['R2I','미래 기술'],chapter:'#robot-simulation'},
-  apgujeong:{region:'서울 · 강남구',title:'압구정2·3구역',desc:'현대건설이 재건축 사업에 주차로봇 도입을 제안한 곳입니다. 2구역은 단지 내 상가 주차장에 현대위아 발렛 주차로봇을 적용하는 안이 2025년 9월 발표됐습니다.',tags:['주차로봇','도입 계획'],chapter:'#parking-robot-cases'},
+  apgujeong:{region:'서울 · 강남구',title:'압구정2·3구역',desc:'현대건설이 재건축 사업에 주차로봇 도입을 제안한 곳입니다. 2구역은 단지 내 상가 주차장에 현대위아 발렛 주차로봇을 적용하는 안이 2025년 9월 발표됐으며, 상용화 시기는 정해지지 않았습니다.',tags:['주차로봇','도입 계획'],chapter:'#parking-robot-cases'},
   gocheok:{region:'서울 · 구로구',title:'고척 아이파크',desc:'단지 내·외 상가와 연계한 자율주행 음식 배송로봇. 실제 서비스 운행 및 이용을 취재한 아파트입니다.',tags:['배송로봇','운영 사례'],chapter:'#ch1'},
   raemian:{region:'서울 · 서초구',title:'래미안 리더스원',desc:'엘리베이터 연동 음식 배송이 소개됐지만 취재 당시 로봇을 확인하지 못했습니다. 서비스 현황은 관리 주체의 확인이 필요합니다.',tags:['배송로봇','현장 미확인'],chapter:'#ch2'},
   hoban:{region:'서울 · 서초구',title:'호반써밋 양재',desc:'입주민의 짐을 지하주차장부터 세대 앞까지 운반하는 자율주행 로봇 운영 현장을 취재했습니다.',tags:['화물 운송','현장 확인'],chapter:'#ch1'},
   dh:{region:'서울 · 강남구',title:'디에이치 대치 에델루이',desc:'모빈과 공동 개발한 D2D 자율주행 배송로봇을 적용한 단지다. 배송로봇과 별도로 사족보행 순찰로봇의 실증 기술도 공개됐다.',tags:['D2D 배송','순찰 실증'],chapter:'#ch2'},
-  jangwi:{region:'서울 · 성북구',title:'래미안 장위 퍼스트하이',desc:'단지 커뮤니티에 들어선 로봇 바리스타 카페를 확인한 사례입니다.',tags:['로봇 바리스타','커뮤니티'],chapter:'#ch3'},
-  songpa:{region:'서울 · 송파구',title:'송파한양2차 재건축',desc:'HL로보틱스와 HDC현대산업개발이 2025년 파키(PARKIE) 적용 업무협약을 발표했습니다. 최종 설계·설치 확정 여부는 미확인입니다.',tags:['주차로봇','MOU','확정 여부 확인 필요'],chapter:'#parking-robot-cases'}
+  jangwi:{region:'서울 · 성북구',title:'래미안 장위 퍼스트하이',desc:'단지 커뮤니티에 들어선 로봇 바리스타 카페를 확인한 사례입니다.',tags:['로봇 바리스타','커뮤니티'],chapter:'#ch3'}
  };
  const title=root.querySelector('#mapTitle'),desc=root.querySelector('#mapDesc'),region=root.querySelector('#mapRegion'),
        tags=root.querySelector('#mapTags'),go=root.querySelector('#mapGo'),results=root.querySelector('#district-result-list');
  const activeDistricts={
   '구로구':['gocheok'],'서초구':['hoban','raemian','banpo'],'강남구':['dh','apgujeong'],'영등포구':['yeongdeungpo'],
-  '성북구':['jangwi'],'송파구':['songpa']
+  '성북구':['jangwi']
  };
  let lastPlace=null;
  function renderPlace(id){
@@ -182,7 +181,7 @@
 (()=>{
  const root=document.getElementById('future-cutaway');if(!root)return;
  const data={
-  parking:{status:'실증·시범운영',color:'pilot',eyebrow:'01 / PARKING ROBOT',title:'주차로봇 · AI 주차관제',desc:'운전자가 입차 구역에서 내리면 얇은 로봇 두 대가 차량 하부로 들어가 바퀴를 들어 올리고 빈 주차면으로 옮긴다. 출차는 키오스크나 세대 월패드로 호출하는 방식이다.',tags:['힐스테이트 더웨이브시티','시흥 공동주택 실증','차량 리프팅·자동 이송','AI 관제'],source:'자료: 현대자동차그룹 공식 보도자료·현장 취재(2026.10.30, 11.06). 아파트 내 로봇 운영은 2026.9.7~10.30 진행된 실증으로, 상시 서비스 운영과 구분.',link:'https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-group-apartment-parking-robot-demonstration',video:''},
+  parking:{status:'실증·시범운영',color:'pilot',eyebrow:'01 / PARKING ROBOT',title:'주차로봇 · AI 주차관제',desc:'운전자가 입차 구역에서 내리면 얇은 로봇 두 대가 차량 하부로 들어가 바퀴를 들어 올리고 빈 주차면으로 옮긴다. 출차는 키오스크나 세대 월패드로 호출하는 방식이다.',tags:['힐스테이트 더웨이브시티','시흥 공동주택 실증','차량 리프팅·자동 이송','AI 관제'],source:'자료: 현대자동차그룹 공식 보도자료·저널(2026.10.30, 11.06). 아파트 내 로봇 운영은 2026.9.7~10.30 진행된 실증으로, 상시 서비스 운영과 구분.',link:'https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-group-apartment-parking-robot-demonstration',video:''},
   delivery:{status:'도입 사례 확인',color:'live',eyebrow:'02 / DELIVERY & BUILDING LINK',title:'공동현관·복도·엘리베이터',desc:'로봇이 공동현관 자동문과 연동한 뒤 승강기를 호출하고 목적층으로 이동해 세대 현관 앞에 도착한다. 현대건설은 모빈과 공동 개발한 D2D 배송로봇에 무인 승하차·자동 호출 기능을 적용했다.',tags:['고척 아이파크','래미안 리더스원','디에이치 대치 에델루이','승강기·자동문 연동'],source:'자료: 현대건설 2025.01.14 D2D 배송 공식 발표. 아래 그림은 이동 원리를 단순화한 개념도이며 실제 단지 배치와는 다르다.',link:'https://newsroom.hdec.kr/kr/newsroom/news_view.aspx?NewsListType=news_list&NewsSeq=1199&NewsType=BRAND',video:'<div class="lift-explain" role="img" aria-label="공동현관 자동문 통과, 승강기 호출 및 탑승, 세대 현관 도착 순서"><div class="lift-scene"><div class="lift-door"><i></i><i></i></div><div class="lift-shaft"><div class="lift-cab"><i></i><i></i></div></div><div class="lift-home"><i></i></div><div class="lift-bot"><i></i></div></div><ol><li>공동현관 통과</li><li>승강기 호출·이동</li><li>세대 현관 도착</li></ol><small>승강기 연동 배송 원리 · 개념 애니메이션</small></div>'},
   community:{status:'도입 발표 확인',color:'live',eyebrow:'03 / COMMUNITY & SMART FARM',title:'로봇 바리스타 · AI 스마트팜',desc:'커뮤니티에서는 로봇 바리스타가 음료를 만들고, 스마트팜은 빛·온도·습도 등 재배 환경을 제어해 작물을 기른다. AI 체형 분석·동작 인식 운동 코칭도 주거 서비스로 확장되고 있다. 스마트팜과 헬스케어는 로봇 자체라기보다 AI·자동화 설비에 해당한다.',tags:['래미안 장위 퍼스트하이','힐스테이트 봉담 H 클린팜','H 헬시플레져','커뮤니티 생활서비스'],source:'자료: 현대건설 H 시리즈 공식 발표(2024.11.04). 힐스테이트 봉담 적용 발표 기준이며 현재 가동 여부는 별도 확인 필요.',link:'https://www.hyundaimotorgroup.com/ko/news/CONT0000000000163966',video:'<video autoplay muted loop playsinline controls poster="image/coffee-selected-poster.jpg"><source src="video/coffee-selected.mp4" type="video/mp4"></video>'},
   smartfarm:{status:'공식 도입 발표 확인 · 현재 가동 여부 별도 확인',color:'live',eyebrow:'03B / SMART FARM & WELLNESS',title:'AI 스마트팜 · 헬스케어 미러',desc:'스마트팜은 센서와 자동제어를 이용해 빛·온도·습도 등 재배 환경을 관리하는 설비다. AI 헬스케어 미러와 운동 코칭 시스템은 거주자의 신체 상태·동작을 분석해 건강관리 정보를 제공하는 방향으로 확장될 수 있다. 이들 기술은 로봇과 구분되는 AI·스마트 설비다.',tags:['힐스테이트 봉담 H 클린팜','AI 재배환경 제어','스마트 헬스케어 미러','AI 운동 코칭'],source:'자료: 현대건설 H 시리즈 공식 발표 및 LH 스마트건설 엑스포 전시 취재. H 클린팜은 도입 발표 사례이며 현재 가동 여부는 별도 확인 필요. 스마트 헬스케어 미러는 전시 기술로 실제 단지 운영과 구분.',link:'https://www.hyundaimotorgroup.com/ko/news/CONT0000000000163966',video:'<div class="motion-smartfarm"><div class="smartfarm-rack"><i></i><i></i><i></i><i></i></div><div class="health-mirror"><b>WELLNESS AI</b><span>POSTURE · HEART · MOTION</span><em>●</em></div><small>재배환경 자동 제어 · AI 건강정보 시각화 / 개념 애니메이션</small></div>'},
@@ -345,8 +344,7 @@
   '구로구':['고척 아이파크'],
   '서초구':['호반써밋 양재','래미안 리더스원','반포 래미안 트리니원'],
   '강남구':['디에이치 대치 에델루이','압구정 재건축'],
-  '영등포구':['한화 포레나 영등포'],
-  '송파구':['송파한양2차 · 도입 제안']
+  '영등포구':['한화 포레나 영등포']
  };
  const ns='http://www.w3.org/2000/svg';
  const make=(tag,attributes={})=>{
@@ -399,8 +397,7 @@
       '영등포구':[34,-38],
       '구로구':[34,-36],
       '서초구':[34,-36],
-      '강남구':[32,-42],
-      '송파구':[34,-38]
+      '강남구':[32,-42]
      };
      const [dx,dy]=pinOffsets[name]||[30,-36];
      const px=tx+dx, py=ty+dy;
@@ -506,4 +503,61 @@
   }),{threshold:.08});
   document.querySelectorAll('.lh-exp-head > *, .lh-exp-copy > *, .lh-exp-secondary h4, .lh-exp-secondary p, .lh-modular-note h4, .lh-modular-note p').forEach(el=>observer.observe(el));
  };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+
+/* Animated history stage. Text and links come from the .rail-year articles in index.html. */
+(()=>{
+ const section=document.getElementById('timeline');
+ const cards=[...(section?.querySelectorAll('.history-rail .rail-year')||[])];
+ if(!cards.length)return;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const bot=(x,y,s=1,cls='')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}"><rect x="-26" y="-46" width="52" height="38" rx="9" fill="#fff" stroke="#385345" stroke-width="3"/><rect x="-19" y="-38" width="38" height="14" rx="7" fill="#26342b"/><circle cx="-8" cy="-31" r="3" fill="#c9ee7b"/><circle cx="8" cy="-31" r="3" fill="#c9ee7b"/><circle cx="-14" cy="-6" r="7" fill="#26342b"/><circle cx="14" cy="-6" r="7" fill="#26342b"/></g></g>`;
+ const tower=(x,y,w,h,c='#fff')=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c}" stroke="#8ea392" stroke-width="2"/>`;for(let r=y+16;r<y+h-28;r+=28)for(let q=x+14;q<x+w-20;q+=26)s+=`<rect x="${q}" y="${r}" width="13" height="15" rx="2" fill="#bdd0c0"/>`;return s};
+ const ground='<rect y="300" width="520" height="60" fill="#c6d3c1"/>';
+ const wrap=s=>`<svg viewBox="0 0 520 360" aria-hidden="true">${s}</svg>`;
+ const scenes=[
+  // 2020: a proposal, so everything is drawn as a dashed plan
+  `${ground}<g fill="none" stroke="#6d8a75" stroke-width="3" class="a a-dash"><rect x="70" y="90" width="380" height="210" rx="10"/><path d="M330 300V170h80v130"/></g><g class="a a-blink" opacity=".8">${bot(210,300,1.7)}</g><g class="a a-pop"><path d="M232 112h112a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12h-78l-22 20v-20h-12a12 12 0 0 1-12-12v-44a12 12 0 0 1 12-12z" fill="#385345"/><g fill="#fff"><circle cx="262" cy="146" r="6"/><circle cx="288" cy="146" r="6"/><circle cx="314" cy="146" r="6"/></g></g>`,
+  // 2021: indoor delivery by lift
+  `${ground}<rect x="90" y="44" width="340" height="256" rx="8" fill="#f8faf5" stroke="#8ea392" stroke-width="2"/><path d="M90 182H300M390 182h40" stroke="#8ea392" stroke-width="3"/><rect x="300" y="44" width="90" height="256" fill="#d3dfd2"/><path d="M345 44v256" stroke="#9db2a1" stroke-width="2"/><rect x="130" y="102" width="52" height="80" rx="3" fill="#8aa891"/><circle cx="172" cy="144" r="3" fill="#fff"/><rect x="130" y="220" width="52" height="80" rx="3" fill="#b9cbb9"/><g class="a a-lift"><rect x="306" y="210" width="78" height="90" rx="4" fill="#fbfff4" stroke="#385345" stroke-width="3"/>${bot(345,297,1.15)}</g>`,
+  // 2023: outdoor sidewalk travel
+  `<circle cx="430" cy="70" r="26" fill="#f0dfa0"/>${tower(330,110,110,190,'#eef3ea')}${ground}<rect y="312" width="520" height="22" fill="#eef1e9"/><g fill="#7f9f82"><circle cx="80" cy="236" r="34"/><circle cx="270" cy="246" r="26"/><rect x="76" y="260" width="8" height="42" fill="#7d6b55"/><rect x="267" y="264" width="7" height="38" fill="#7d6b55"/></g><g transform="translate(40 0)"><rect x="118" y="196" width="6" height="106" fill="#5d7465"/><circle cx="121" cy="184" r="25" fill="#2f6db0"/>${bot(121,197,.5)}</g>${bot(130,322,1.35,'a a-walk')}`,
+  // 2024: shop to apartment
+  `${ground}<rect x="44" y="190" width="130" height="110" rx="5" fill="#fff" stroke="#8ea392" stroke-width="2"/><path d="M36 190h146l-12-34H48z" fill="#d59a4b"/><rect x="62" y="216" width="50" height="40" rx="3" fill="#bdd0c0"/><rect x="124" y="222" width="34" height="78" rx="3" fill="#8aa891"/>${tower(370,70,112,230)}<path d="M120 326H430" stroke="#385345" stroke-width="4" fill="none" class="a a-dash"/>${bot(160,326,1.3,'a a-walk')}`,
+  // 2025: to the household door
+  `${ground}<rect x="60" y="50" width="400" height="250" rx="8" fill="#f8faf5" stroke="#8ea392" stroke-width="2"/><rect x="316" y="104" width="96" height="196" fill="#f3dd9a"/><g class="a a-door"><rect x="316" y="104" width="96" height="196" rx="3" fill="#4d7a5f"/><circle cx="398" cy="208" r="5" fill="#fff"/></g><rect x="316" y="104" width="96" height="196" fill="none" stroke="#385345" stroke-width="4"/><rect x="428" y="180" width="16" height="26" rx="3" fill="#385345"/>${bot(150,300,1.6,'a a-arrive')}`,
+  // 2026: parking robot lifts the car
+  `<rect width="520" height="300" fill="#dbe4d8"/>${ground}<g fill="#b9c8b8"><rect x="40" y="0" width="34" height="300"/><rect x="446" y="0" width="34" height="300"/></g><rect x="20" y="60" width="480" height="10" fill="#c9d5c7"/><path d="M100 330H420" stroke="#f3f7ee" stroke-width="5"/><g class="a a-car"><path d="M118 262c0-22 14-30 44-34l42-38c8-7 16-9 28-9h72c14 0 22 4 31 13l32 34c30 4 42 12 42 34v18H118z" fill="#fff" stroke="#385345" stroke-width="3"/><path d="M190 226l28-26c5-4 9-5 16-5h22v31zM268 195h34c9 0 14 2 20 8l22 23h-76z" fill="#a9c1c6"/><circle cx="184" cy="280" r="25" fill="#26342b"/><circle cx="184" cy="280" r="10" fill="#cfd8cb"/><circle cx="352" cy="280" r="25" fill="#26342b"/><circle cx="352" cy="280" r="10" fill="#cfd8cb"/></g><g class="a a-under"><rect x="146" y="294" width="244" height="13" rx="6" fill="#385345"/><g fill="#c9ee7b"><rect x="156" y="298" width="20" height="4" rx="2"/><rect x="360" y="298" width="20" height="4" rx="2"/></g></g>`
+ ];
+ const el=(t,c,h='')=>{const e=document.createElement(t);e.className=c;e.innerHTML=h;return e};
+ const root=el('div','hs');root.style.setProperty('--n',cards.length);root.setAttribute('role','group');root.setAttribute('aria-label',section.querySelector('.history-rail').getAttribute('aria-label'));
+ const track=el('div','hs-track',`<div class="hs-line"><div class="hs-fill"></div><div class="hs-bot"><svg viewBox="-30 -50 60 52" aria-hidden="true"><rect x="-26" y="-46" width="52" height="36" rx="9" fill="#fff" stroke="#385345" stroke-width="3"/><rect x="-19" y="-38" width="38" height="14" rx="7" fill="#26342b"/><circle cx="-8" cy="-31" r="3" fill="#c9ee7b"/><circle cx="8" cy="-31" r="3" fill="#c9ee7b"/><g class="hs-wheel"><circle cx="-14" cy="-6" r="7" fill="#26342b"/><path d="M-19-6h10" stroke="#cfd8cb" stroke-width="2"/></g><g class="hs-wheel"><circle cx="14" cy="-6" r="7" fill="#26342b"/><path d="M9-6h10" stroke="#cfd8cb" stroke-width="2"/></g></svg></div></div>`);
+ const panels=el('div','hs-panels'),botEl=track.querySelector('.hs-bot');
+ const years=[],views=[];
+ cards.forEach((c,i)=>{
+  const year=c.querySelector('.rail-date').textContent,y=el('button','hs-year',year);y.type='button';y.addEventListener('click',()=>{stop();show(i)});track.append(y);years.push(y);
+  const v=el('div','hs-panel',`<div class="hs-art">${wrap(scenes[i]||'')}</div>`),copy=el('div','hs-copy'),num=el('div','hs-num',`${year}<span>${c.querySelector('.rail-label').textContent}</span>`);
+  copy.append(num,c.querySelector('h3').cloneNode(true),c.querySelector('.rail-detail p').cloneNode(true),c.querySelector('.rail-detail a').cloneNode(true));
+  [...copy.children].forEach((e,k)=>e.style.setProperty('--i',k));v.append(copy);panels.append(v);views.push(v);
+ });
+ const bar=el('div','hs-controls','<button class="hs-play" type="button"></button><button class="hs-prev" type="button" aria-label="이전 연도로 이동">←</button><button class="hs-next" type="button" aria-label="다음 연도로 이동">→</button>'),play=bar.querySelector('.hs-play');
+ root.append(track,panels,bar);section.querySelector('.history-rail').after(root);section.classList.add('has-stage');
+ let now=0,timer=0,moving=0,playing=false,seen=false,visible=false;const HOLD=6500,last=cards.length-1;
+ const label=()=>{play.textContent=playing?'❚❚ 멈춤':now===last?'↻ 처음부터 보기':'▶ 자동으로 보기'};
+ function show(i){
+  if(i!==now){botEl.classList.add('is-moving');clearTimeout(moving);moving=setTimeout(()=>botEl.classList.remove('is-moving'),1100)}
+  now=i;track.style.setProperty('--p',i/last);
+  years.forEach((y,k)=>{y.classList.toggle('is-on',k===i);y.classList.toggle('is-past',k<i);k===i?y.setAttribute('aria-current','step'):y.removeAttribute('aria-current')});
+  views.forEach((v,k)=>v.classList.toggle('is-on',k===i));label();
+ }
+ function queue(){clearTimeout(timer);if(playing&&visible)timer=setTimeout(()=>{show(now+1);if(now===last)stop();else queue()},HOLD)}
+ function stop(){playing=false;clearTimeout(timer);panels.setAttribute('aria-live','polite');label()}
+ function start(){if(now===last)show(0);playing=true;panels.setAttribute('aria-live','off');label();queue()}
+ play.addEventListener('click',()=>playing?stop():start());
+ bar.querySelector('.hs-prev').addEventListener('click',()=>{stop();show(Math.max(0,now-1))});
+ bar.querySelector('.hs-next').addEventListener('click',()=>{stop();show(Math.min(last,now+1))});
+ panels.addEventListener('focusin',()=>{if(playing)stop()});
+ show(0);stop();
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!seen&&!reduce){seen=true;start()}else queue()},{threshold:.35}).observe(panels);else visible=true;
 })();
