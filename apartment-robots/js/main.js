@@ -138,14 +138,13 @@
   raemian:{region:'서울 · 서초구',title:'래미안 리더스원',desc:'엘리베이터 연동 음식 배송이 소개됐지만 취재 당시 로봇을 확인하지 못했습니다. 서비스 현황은 관리 주체의 확인이 필요합니다.',tags:['배송로봇','현장 미확인'],chapter:'#ch2'},
   hoban:{region:'서울 · 서초구',title:'호반써밋 양재',desc:'입주민의 짐을 지하주차장부터 세대 앞까지 운반하는 자율주행 로봇 운영 현장을 취재했습니다.',tags:['화물 운송','현장 확인'],chapter:'#ch1'},
   dh:{region:'서울 · 강남구',title:'디에이치 대치 에델루이',desc:'모빈과 공동 개발한 D2D 자율주행 배송로봇을 적용한 단지다. 배송로봇과 별도로 사족보행 순찰로봇의 실증 기술도 공개됐다.',tags:['D2D 배송','순찰 실증'],chapter:'#ch2'},
-  jangwi:{region:'서울 · 성북구',title:'래미안 장위 퍼스트하이',desc:'단지 커뮤니티에 들어선 로봇 바리스타 카페를 확인한 사례입니다.',tags:['로봇 바리스타','커뮤니티'],chapter:'#ch3'},
-  songpa:{region:'서울 · 송파구',title:'송파한양2차 재건축',desc:'HL로보틱스와 HDC현대산업개발이 2025년 파키(PARKIE) 적용 업무협약을 발표했습니다. 최종 설계·설치 확정 여부는 미확인입니다.',tags:['주차로봇','MOU','확정 여부 확인 필요'],chapter:'#parking-robot-cases'}
+  jangwi:{region:'서울 · 성북구',title:'래미안 장위 퍼스트하이',desc:'단지 커뮤니티에 들어선 로봇 바리스타 카페를 확인한 사례입니다.',tags:['로봇 바리스타','커뮤니티'],chapter:'#ch3'}
  };
  const title=root.querySelector('#mapTitle'),desc=root.querySelector('#mapDesc'),region=root.querySelector('#mapRegion'),
        tags=root.querySelector('#mapTags'),go=root.querySelector('#mapGo'),results=root.querySelector('#district-result-list');
  const activeDistricts={
   '구로구':['gocheok'],'서초구':['hoban','raemian','banpo'],'강남구':['dh','apgujeong'],'영등포구':['yeongdeungpo'],
-  '성북구':['jangwi'],'송파구':['songpa']
+  '성북구':['jangwi']
  };
  let lastPlace=null;
  function renderPlace(id){
@@ -345,8 +344,7 @@
   '구로구':['고척 아이파크'],
   '서초구':['호반써밋 양재','래미안 리더스원','반포 래미안 트리니원'],
   '강남구':['디에이치 대치 에델루이','압구정 재건축'],
-  '영등포구':['한화 포레나 영등포'],
-  '송파구':['송파한양2차 · 도입 제안']
+  '영등포구':['한화 포레나 영등포']
  };
  const ns='http://www.w3.org/2000/svg';
  const make=(tag,attributes={})=>{
@@ -399,8 +397,7 @@
       '영등포구':[34,-38],
       '구로구':[34,-36],
       '서초구':[34,-36],
-      '강남구':[32,-42],
-      '송파구':[34,-38]
+      '강남구':[32,-42]
      };
      const [dx,dy]=pinOffsets[name]||[30,-36];
      const px=tx+dx, py=ty+dy;
